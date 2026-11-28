@@ -120,7 +120,8 @@ const EQUIPE = [
     {nome: "Marcelo Vicentini Coelho", gv: "Ivan", gr: "Gustavo"},
     {nome: "Rickelle Quirino de Oliveira", gv: "Ivan", gr: "Gustavo"},
     {nome: "Roseli Sampaio Bastos Ferreira", gv: "Ivan", gr: "Gustavo"},
-    {nome: "Taíssa Ayane Oliveira da Silva", gv: "Ivan", gr: "Gustavo"}
+    {nome: "Taíssa Ayane Oliveira da Silva", gv: "Ivan", gr: "Gustavo"},
+  {nome: "Elton Fagundes Merzete", gv: "Débora", gr: "Gustavo"},
 ];
 // nomes da folha que não estão na base de corretores ativos: GV/GR como escrito na folha
 const FORA_BASE = {"Marlene Santana Corrêa dos Santos": {gv: "Bruno", gr: "Patricia"}, "José Carlos de Faria": {gv: "Pina", gr: "Takeashi"}};
