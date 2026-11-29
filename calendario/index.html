@@ -99,14 +99,6 @@ dialog h2{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 1
 .day.fora .ev{opacity:.55}
 .day .num{font-size:16px}
 .grdom{font-size:12px;font-weight:700;color:#7fe0c2;border:1px solid #2c6b5d;background:rgba(61,220,151,.10);border-radius:7px;padding:3px 7px;align-self:flex-start}
-.escala-sec{display:flex;flex-direction:column;gap:12px;margin-top:6px}
-.escala-sec h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.03em;text-transform:uppercase;margin:0}
-.escala-sec .sub2{color:var(--muted);font-size:14px;margin:-6px 0 0}
-.escala{display:flex;flex-wrap:wrap;gap:10px}
-.escala div{background:var(--panel,#12224a);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
-.escala div b{display:block;font-size:13px;color:var(--muted);font-weight:600}
-.escala div span{font-size:18px;font-weight:700}
-.escala div.prox{border-color:#3ddc97}
 </style>
 </head>
 <body>
@@ -138,11 +130,6 @@ dialog h2{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 1
   </div>
   <div class="agenda" id="agenda"></div>
 
-  <section class="escala-sec" aria-label="Escala dos GRs aos domingos">
-    <h2>🗓️ Escala dos GRs aos domingos</h2>
-    <p class="sub2">Rodízio no stand a partir de 22/11: GR Paty → GR Take → GR Guga, repetindo.</p>
-    <div class="escala" id="escala"></div>
-  </section>
 
   <section class="aniv-sec" aria-label="Aniversariantes">
     <h2>🎂 Aniversariantes</h2>
@@ -318,19 +305,6 @@ function grDomingo(s) {
   if (t < ESCALA_INICIO || new Date(t).getUTCDay() !== 0) return null;
   return ESCALA_GR[Math.round((t - ESCALA_INICIO) / 864e5 / 7) % 3];
 }
-function escala() {
-  const box = $("escala"); box.replaceChildren();
-  const d = new Date(ANO, mesSel - 1, 1); let prox = false;
-  while (d.getMonth() === mesSel - 1) {
-    const s = iso(d), g = grDomingo(s);
-    if (g) {
-      const c = el("div", !prox && s >= hoje ? "prox" : null); if (!prox && s >= hoje) prox = true;
-      c.append(el("b", null, "Domingo " + ddmm(s)), el("span", null, "GR " + g)); box.appendChild(c);
-    }
-    d.setDate(d.getDate() + 1);
-  }
-  if (!box.children.length) box.appendChild(el("p", "note", "A escala começa em 22/11/2026."));
-}
 function desenhar() {
   const weeks = $("weeks"); weeks.replaceChildren();
   const ag = $("agenda"); ag.replaceChildren();
@@ -364,7 +338,6 @@ function desenhar() {
   $("titulo").textContent = mesSel === 11 ? "Black November CPS" : "Calendário CPS · " + nome[0].toUpperCase() + nome.slice(1);
   $("subtitulo").textContent = "Calendário de ações · " + nome + " de " + ANO;
   [...$("mes-bar").children].forEach((b, k) => b.setAttribute("aria-pressed", k + 1 === mesSel ? "true" : "false"));
-  escala();
 }
 function escolherMes(m) {
   mesSel = m;
