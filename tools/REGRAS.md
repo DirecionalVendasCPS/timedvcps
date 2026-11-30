@@ -288,3 +288,6 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 
 ## Corujão: meta batida
 - Quando o total feito >= total prometido, a página do corujão troca a corujinha pelo GIF galeria/arquivos/corujinha-chave-na-mao.gif (automático no JS das páginas do corujão; ao criar página nova a partir do index, a regra já vem junto).
+
+### Post de aniversariantes do mês (WhatsApp)
+- Pedido de 30/11: `python3 tools/aniversariantes_post.py MES PASTA` gera `aniversariantes-MM.png` (1080x1350) e `aniversariantes-MM.txt` (texto pronto) a partir da lista ANIVERSARIOS do calendário. Mandar os dois na conversa; o usuário posta.
