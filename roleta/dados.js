@@ -1,6 +1,6 @@
 // Dados da Roleta do Stand (usados por index.html e semana.html)
 // ===== Dados: uma linha por folha fotografada (data, turno M/T/I = integral em feriado, GR da folha, nomes do squad e de fora do squad) =====
-const ATUALIZADO = "28/11 às 10:00";
+const ATUALIZADO = "30/11/2026 09:45";
 const REGISTROS = [
   {data: "2026-11-16", turno: "M", gr: "Takeashi", squad: ["Roseli Martim Tibiriça", "Luciana Lemes", "Teresinha Aparecida Crivelaro Lopes", "Isabella Garcia Silva"], fora: []},
   {data: "2026-11-16", turno: "T", gr: "Takeashi", squad: ["Robson de Oliveira", "Isabella Garcia Silva", "Roseli Martim Tibiriça", "Teresinha Aparecida Crivelaro Lopes"], fora: ["Mauro de Pinho Micaela", "Paola Cassanelli da Rocha"]},
@@ -65,6 +65,9 @@ const REGISTROS = [
   {data: "2026-11-28", turno: "I", gr: "Takeashi", squad: ["Robson de Oliveira", "Luciana Lemes", "Teresinha Aparecida Crivelaro Lopes", "Isabella Garcia Silva", "Ana Luiza Martins", "Roseli Martim Tibiriça"], fora: ["Roberto Oliveira da Silva Souza", "Mauro de Pinho Micaela"]},
   {data: "2026-11-28", turno: "I", gr: "Patricia", squad: ["Jorge Luiz de Lima", "Flavia Maria Ramos", "Ellen Cassia Pereira Cassemiro de Campos", "Amekion Ferreira Cruz", "Claudio Sena Borges"], fora: ["Márcio Antônio Custódio"]},
   {data: "2026-11-28", turno: "I", gr: "Gustavo", squad: [], fora: ["Lincoln Farah", "Ana Paula de Souza Leite Aguiar"]},
+  {data: "2026-11-30", turno: "M", gr: "Takeashi", squad: ["Teresinha Aparecida Crivelaro Lopes", "Robson de Oliveira", "Isabella Garcia Silva", "Luis Fernando Maestro"], fora: ["Ronaldo Luis de Souza Chaves", "José Luis Gomes de Araujo"]},
+  {data: "2026-11-30", turno: "M", gr: "Patricia", squad: ["Fabiana Sertori de Oliveira", "Ellen Cassia Pereira Cassemiro de Campos", "Claudio Sena Borges", "Fabio Carlo da Silva", "Amekion Ferreira Cruz", "Flavia Maria Ramos", "Jorge Luiz de Lima"], fora: []},
+  {data: "2026-11-30", turno: "M", gr: "Gustavo", squad: ["Marcelo Vicentini Coelho", "Sirlene Aparecida da Silva"], fora: ["Larissa Gabriele Vitor", "Lincoln Farah"]},
 ];
 const EQUIPE = [
     {nome: "Ana Luiza Martins", gv: "Aldinei", gr: "Takeashi"},
