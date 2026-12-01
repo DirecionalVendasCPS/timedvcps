@@ -293,7 +293,7 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Pedido de 30/11: `python3 tools/aniversariantes_post.py MES PASTA` gera `aniversariantes-MM.png` (1080x1350) e `aniversariantes-MM.txt` (texto pronto) a partir da lista ANIVERSARIOS do calendário. Mandar os dois na conversa; o usuário posta.
 
 ### Saída do GV Ivan (pedido de 01/12/2026)
-- O GV Ivan de Aguiar Nascimento saiu. A partir de 01/12/2026 a equipe dele fica com o **GR Gustavo**, que passa a aparecer também como gestor (GV) desses corretores: Ana Paula, Daniel, Larissa, Marcelo, Rickelle, Roseli Sampaio, Taíssa.
+- O GV Ivan de Aguiar Nascimento saiu (removido de tudo a partir de 01/12: aniversário tirado do calendário; `SAIRAM` em base_atualizar.py impede que ele volte pela base). A partir de 01/12/2026 a equipe dele fica com o **GR Gustavo**, que passa a aparecer também como gestor (GV) desses corretores: Ana Paula, Daniel, Larissa, Marcelo, Rickelle, Roseli Sampaio, Taíssa.
 - Feito: `tools/gv.json` (Ivan → Gustavo) e a lista de corretores (`gv: "Gustavo"`) em agendamentos, corretores, visitas, conversão, roleta (EQUIPE) e corujão atual. Corujões arquivados de novembro ficam como estavam.
 - Vendas: venda do proprietário Ivan com mês ≥ 2026-12 entra como equipe "Gustavo" (vendas_atualizar.py); novembro e antes continuam "Ivan".
 - Gestão semanal: novembro (aba Novembro/26) fica com "Ivan". Quando a aba Dezembro/26 for configurada, a linha "EQUIPE IVAN AGUIAR" (ou a que vier no lugar) entra como gv "Gustavo", gr "Gustavo", e a meta de dezembro vai para "Gustavo". Ativações de 2026-12 em diante idem.

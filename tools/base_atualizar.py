@@ -13,11 +13,14 @@ sys.path.insert(0, 'tools'); from comum import *
 ATIVOS = {'ATIVO', 'REATIVADO'}
 GRS = {'TAKEASHI': 'Takeashi', 'PATRICIA': 'Patricia', 'GUSTAVO': 'Gustavo'}
 gvmap = {norm(k): v for k, v in json.load(open('tools/gv.json')).items()}
+# quem saiu e não deve mais aparecer (pedido de 01/12/2026: Ivan de Aguiar Nascimento, ex-GV)
+SAIRAM = {norm('Ivan de Aguiar Nascimento')}
 linhas, ignorados = [], []
 for l in sys.stdin.read().splitlines():
     m = re.match(r'\s*(.+?)\s+(\S+)\s+(\d{1,2})/(\d{1,2})/(\d{4})\s+(.+?)\s*$', l)
     if not m: continue
     nome, status, d, mo, _, dono = m.groups()
+    if norm(nome) in SAIRAM: continue
     if norm(status) not in ATIVOS: ignorados.append((nome, status)); continue
     gr = next((v for k, v in GRS.items() if k in norm(dono)), dono.split()[0].title())
     linhas.append((nome, gr, f'{int(mo):02d}-{int(d):02d}'))
@@ -47,7 +50,7 @@ open(P, 'w').write(s)
 if len(sys.argv) > 1:
     for l in open(sys.argv[1]).read().splitlines():
         m = re.match(r'\s*(.+?)\s+(\S+)\s+(\d{1,2})/(\d{1,2})/(\d{4})\s+(.+?)\s*$', l)
-        if m: aniv.append({'nome': bonito(m.group(1)), 'dia': f'{int(m.group(4)):02d}-{int(m.group(3)):02d}', 'papel': 'GV'})
+        if m and norm(m.group(1)) not in SAIRAM: aniv.append({'nome': bonito(m.group(1)), 'dia': f'{int(m.group(4)):02d}-{int(m.group(3)):02d}', 'papel': 'GV'})
 for x in json.load(open('tools/aniversarios_extra.json')): aniv.append(x)
 # calendário: troca o bloco ANIVERSARIOS
 P2 = 'calendario/index.html'; c = open(P2).read()
