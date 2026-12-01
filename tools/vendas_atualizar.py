@@ -23,7 +23,7 @@ base = base_corretores()
 DONO = {'MADELEINE BORGES': 'Mada', 'BRUNO MICCOLI DE OLIVEIRA': 'Bruno', 'ALDINEI REZENDE FAGUNDES': 'Aldinei', 'ICARO ZIVKO MIRANDA': 'Ícaro',
         'IVAN DE AGUIAR NASCIMENTO': 'Ivan', 'SHIRLEY DO NASCIMENTO PINA': 'Pina', 'SANDRO ANTONIO DA SILVA': 'Sandro', 'LAIS SILVA BASTOS PASLAUSKI': 'Lais',
         'GIANLUCCA VASCONCELOS PUGLIESI': 'Gianlucca', 'ARTHUR SIMAS ANDRIACA': 'Arthur'}
-GR = {'Aldinei': 'Takeashi', 'Ícaro': 'Takeashi', 'Pina': 'Takeashi', 'Mada': 'Patricia', 'Bruno': 'Patricia', 'Sandro': 'Patricia', 'Ivan': 'Gustavo', 'Débora': 'Gustavo'}
+GR = {'Aldinei': 'Takeashi', 'Ícaro': 'Takeashi', 'Pina': 'Takeashi', 'Mada': 'Patricia', 'Bruno': 'Patricia', 'Sandro': 'Patricia', 'Ivan': 'Gustavo', 'Gustavo': 'Gustavo', 'Débora': 'Gustavo'}
 s0 = open(P).read()
 inicio = re.search(r'  inicio: "(\d{4}-\d{2})"', s0).group(1)
 def mes(txt):
@@ -50,6 +50,7 @@ for op, resto in partes['SW'].items():
     tipo = 'Comercial' if fid or t else 'Facilitada'
     dono = partes['D'].get(op, '')
     gv = DONO.get(norm(dono), dono.split()[0].title() if dono else '?')
+    if gv == 'Ivan' and ym >= '2026-12': gv = 'Gustavo'  # pedido de 01/12: Ivan saiu; a equipe fica com o GR Gustavo a partir de 01/12/2026
     v = {'mes': ym, 'nome': nome_bonito(partes['P'].get(op, '?'), base), 'gv': gv, 'projeto': partes['M'].get(op, '?'), 'tipo': tipo}
     if gv in GR: v['gr'] = GR[gv]
     vendas.append(v)
