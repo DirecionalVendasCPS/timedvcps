@@ -116,7 +116,7 @@ dialog h2{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 1
     </div>
   </header>
   <div class="legend" aria-label="Legenda">
-    <span><i style="background:var(--black);border:1px solid #3a4a72"></i>Evento Black</span>
+    <span id="leg-black"><i style="background:var(--black);border:1px solid #3a4a72"></i>Evento Black</span>
     <span><i style="background:var(--stand)"></i>Evento Stand</span>
     <span><i style="background:var(--coruja)"></i>Corujão</span>
     <span><i style="background:var(--dalben)"></i>PDV</span>
@@ -328,7 +328,15 @@ function grDomingo(s) {
   if (t < ESCALA_INICIO || new Date(t).getUTCDay() !== 0) return null;
   return ESCALA_GR[Math.round((t - ESCALA_INICIO) / 864e5 / 7) % 3];
 }
+// Evento Black só existiu em novembro/2026: de dezembro em diante some da legenda e da lista de tipos (pedido de 02/12)
+const BLACK_ATE = "2026-11-30";
+function ajustaBlack() {
+  const leg = $("leg-black"); if (leg) leg.style.display = (ANO + "-" + String(mesSel).padStart(2, "0") + "-01") > BLACK_ATE ? "none" : "";
+  const op = document.querySelector('#f-tipo option[value="black"]'), dt = $("f-data").value;
+  if (op) { const sem = !!dt && dt > BLACK_ATE; op.hidden = sem; op.disabled = sem; if (sem && $("f-tipo").value === "black") $("f-tipo").value = "divul"; }
+}
 function desenhar() {
+  ajustaBlack();
   const weeks = $("weeks"); weeks.replaceChildren();
   const ag = $("agenda"); ag.replaceChildren();
   // mesma formatação em todos os meses: semanas de domingo a sábado
@@ -391,7 +399,7 @@ function editar(a) {
 function abrir(data) {
   editando = null; $("dlg-titulo").textContent = "Nova atividade"; $("btn-del").hidden = true;
   $("f-data").value = data || (hoje.slice(5, 7) === String(mesSel).padStart(2, "0") ? hoje : ANO + "-" + String(mesSel).padStart(2, "0") + "-01");
-  $("f-titulo").value = ""; $("f-tipo").value = "divul";
+  $("f-titulo").value = ""; $("f-tipo").value = "divul"; ajustaBlack();
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   $("f-titulo").focus();
 }
@@ -459,6 +467,7 @@ function aniversariantes() {
 }
 desenhar();
 aniversariantes();
+$("f-data").addEventListener("change", ajustaBlack);
 </script>
 </body>
 </html>
