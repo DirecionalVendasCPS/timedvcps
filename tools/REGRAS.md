@@ -297,3 +297,9 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Feito: `tools/gv.json` (Ivan → Gustavo) e a lista de corretores (`gv: "Gustavo"`) em agendamentos, corretores, visitas, conversão, roleta (EQUIPE) e corujão atual. Corujões arquivados de novembro ficam como estavam.
 - Vendas: venda do proprietário Ivan com mês ≥ 2026-12 entra como equipe "Gustavo" (vendas_atualizar.py); novembro e antes continuam "Ivan".
 - Gestão semanal: novembro (aba Novembro/26) fica com "Ivan". Quando a aba Dezembro/26 for configurada, a linha "EQUIPE IVAN AGUIAR" (ou a que vier no lugar) entra como gv "Gustavo", gr "Gustavo", e a meta de dezembro vai para "Gustavo". Ativações de 2026-12 em diante idem.
+
+### Corujão: qual corujinha aparece (pedido de 02/12/2026)
+- Em andamento (até a data `ate` do corujão): GIF do celular ou do headset (o que a página já usa).
+- Meta batida (feito ≥ prometido): `galeria/arquivos/corujinha-chave-na-mao.gif`.
+- Prazo encerrado sem bater a meta: `galeria/arquivos/corujinha-nao-bateu-meta.gif` (também está na galeria).
+- A troca é automática no JS das páginas do corujão (atual e arquivadas).

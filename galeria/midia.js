@@ -1,6 +1,7 @@
 // Fotos e GIFs guardados no site. Para incluir: copiar o arquivo para galeria/arquivos/ (ou usar um que já está no site)
 // e acrescentar uma linha aqui. data = AAAA-MM-DD em que entrou.
 const MIDIA = [
+  {arquivo: "arquivos/corujinha-nao-bateu-meta.gif", nome: "Corujinha · não bateu a meta", tipo: "gif", data: "2026-12-02"},
   {arquivo: "arquivos/corujinha-headset.gif", nome: "Corujinha headset", tipo: "gif", data: "2026-11-27"},
   {arquivo: "arquivos/corujinha-chave-na-mao.gif", nome: "Corujinha chave na mão", tipo: "gif", data: "2026-11-27"},
   {arquivo: "https://agenciaforus.alboompro.com/proof/pt-BR/s/selecao-d-direcional-spi-outubro-2026", nome: "Seleção D+ · 3º trimestre", tipo: "link", data: "2026-11-27"},
