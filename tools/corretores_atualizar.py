@@ -27,18 +27,20 @@ for l in sys.stdin.read().splitlines():
 semanas = sorted(semanas)
 out = {n: {et: [dados[n][et].get(s, 0) for s in semanas] for et in ('ops', 'ag', 'vis', 'pas')} for n in sorted(dados)}
 vs = open('vendas/index.html').read()
-vendas = collections.Counter(nome_bonito(n, base) for n in re.findall(r'\{"mes": "' + mes + r'", "nome": "([^"]+)"', vs))
+vendas = collections.defaultdict(collections.Counter)  # por mês: {"AAAA-MM": {nome: n}} (a página compara os meses)
+for ym, n in re.findall(r'\{"mes": "(\d{4}-\d{2})", "nome": "([^"]+)"', vs): vendas[ym][nome_bonito(n, base)] += 1
+vendas = {ym: dict(c) for ym, c in sorted(vendas.items())}
 equipe = re.search(r'  equipe: \[\n(.*?)\n  \],', open('agendamentos/index.html').read(), re.S).group(1)
 refresh = sys.argv[1] if len(sys.argv) > 1 else ''
 s = open(P).read()
 s = re.sub(r'  semanas: \[.*\],\n', lambda _: '  semanas: ' + json.dumps(semanas) + ',\n', s, count=1)
 s = re.sub(r'  dados: \{.*\},\n', lambda _: '  dados: ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ',\n', s, count=1)
-s = re.sub(r'  vendas: \{.*\},\n', lambda _: '  vendas: ' + json.dumps(dict(vendas), ensure_ascii=False) + ',\n', s, count=1)
+s = re.sub(r'  vendas: \{.*\},\n', lambda _: '  vendas: ' + json.dumps(vendas, ensure_ascii=False) + ',\n', s, count=1)
 s = re.sub(r'  equipe: \[\n.*?\n  \],', lambda _: '  equipe: [\n' + equipe + '\n  ],', s, count=1, flags=re.S)
 s = re.sub(r'  mes: "[^"]+",', f'  mes: "{mes}",', s, count=1)
 s = re.sub(r'  refresh: "[^"]*",', f'  refresh: "{refresh}",', s, count=1)
 s = re.sub(r'  atualizado: "[^"]+",', f'  atualizado: "{agora().strftime("%Y-%m-%dT%H:%M:00-03:00")}",', s, count=1)
 open(P, 'w').write(s)
 tot = {et: sum(sum(v[et]) for v in out.values()) for et in ('ops', 'ag', 'vis', 'pas')}
-print('semanas:', semanas, '| ativos com dados:', len(out), 'de', len(ativos), '| totais:', tot, '| vendas:', dict(vendas))
+print('semanas:', semanas, '| ativos com dados:', len(out), 'de', len(ativos), '| totais:', tot, '| vendas:', {k: sum(v.values()) for k, v in vendas.items()})
 if fora: print('fora da base de ativos (ignorados):', dict(fora))

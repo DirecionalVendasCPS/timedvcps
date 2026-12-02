@@ -303,3 +303,8 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Meta batida (feito ≥ prometido): `galeria/arquivos/corujinha-chave-na-mao.gif`.
 - Prazo encerrado sem bater a meta: `galeria/arquivos/corujinha-nao-bateu-meta.gif` (também está na galeria).
 - A troca é automática no JS das páginas do corujão (atual e arquivadas). Em 02/12 o `src` fixo de 12/11, 19/11 e do corujão atual (corujinha 27/11) virou o "não bateu"; ao abrir um corujão NOVO em corujao/index.html, voltar o `src` do img.owl para corujinha-celular.gif ou galeria/arquivos/corujinha-headset.gif.
+
+### Gestão dos corretores: meses separados (pedido de 02/12/2026)
+- corretores/index.html tem calendário de meses no topo + "Comparativo por mês". Cada semana (domingo) entra no mês da quinta-feira dela (maioria dos dias): semana 29/11 → dezembro. Vendas por mês vêm do Contador (DADOS.vendas = {"AAAA-MM": {nome: n}}).
+- Para isso o semanas.txt precisa manter TODAS as semanas (não apagar semanas antigas). Setembro/outubro não têm dados semanais.
+- Endereço com #AAAA-MM abre direto o mês.
