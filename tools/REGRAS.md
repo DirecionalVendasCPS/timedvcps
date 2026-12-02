@@ -302,4 +302,4 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Em andamento (até a data `ate` do corujão): GIF do celular ou do headset (o que a página já usa).
 - Meta batida (feito ≥ prometido): `galeria/arquivos/corujinha-chave-na-mao.gif`.
 - Prazo encerrado sem bater a meta: `galeria/arquivos/corujinha-nao-bateu-meta.gif` (também está na galeria).
-- A troca é automática no JS das páginas do corujão (atual e arquivadas).
+- A troca é automática no JS das páginas do corujão (atual e arquivadas). Em 02/12 o `src` fixo de 12/11, 19/11 e do corujão atual (corujinha 27/11) virou o "não bateu"; ao abrir um corujão NOVO em corujao/index.html, voltar o `src` do img.owl para corujinha-celular.gif ou galeria/arquivos/corujinha-headset.gif.
