@@ -119,7 +119,7 @@ dialog h2{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 1
     <span><i style="background:var(--black);border:1px solid #3a4a72"></i>Evento Black</span>
     <span><i style="background:var(--stand)"></i>Evento Stand</span>
     <span><i style="background:var(--coruja)"></i>Corujão</span>
-    <span><i style="background:var(--dalben)"></i>Ativo Dalben</span>
+    <span><i style="background:var(--dalben)"></i>PDV</span>
     <span><i style="background:var(--divul)"></i>Divulgação</span>
     <span><i style="background:var(--outro)"></i>Outra atividade</span>
   </div>
@@ -152,7 +152,7 @@ dialog h2{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 1
         <option value="black">Evento Black</option>
         <option value="stand">Evento Stand</option>
         <option value="coruja">Corujão</option>
-        <option value="dalben">Ativo Dalben</option>
+        <option value="dalben">PDV</option>
         <option value="divul">Divulgação</option>
         <option value="outro">Outra atividade</option>
       </select>
@@ -277,7 +277,7 @@ const ANIVERSARIOS = [
   {"nome": "Mariana Lazaretti Salomão", "dia": "12-17"}
 ];
 const ORDEM = {aniv: -1, black: 0, stand: 1, coruja: 2, dalben: 2.5, divul: 3, outro: 4};
-const NOMES = {aniv: "Aniversário", black: "Evento Black", stand: "Evento Stand", coruja: "Corujão", dalben: "Ativo Dalben", divul: "Divulgação", outro: "Outra atividade"};
+const NOMES = {aniv: "Aniversário", black: "Evento Black", stand: "Evento Stand", coruja: "Corujão", dalben: "PDV", divul: "Divulgação", outro: "Outra atividade"};
 const CHAVE = "dvcps-calendario-novas";
 const $ = (id) => document.getElementById(id);
 const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
