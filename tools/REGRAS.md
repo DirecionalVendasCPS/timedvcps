@@ -308,3 +308,9 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - corretores/index.html tem calendário de meses no topo + "Comparativo por mês". Cada semana (domingo) entra no mês da quinta-feira dela (maioria dos dias): semana 29/11 → dezembro. Vendas por mês vêm do Contador (DADOS.vendas = {"AAAA-MM": {nome: n}}), SEM as facilitadas migradas de meses anteriores.
 - Para isso o semanas.txt precisa manter TODAS as semanas (não apagar semanas antigas). Setembro/outubro não têm dados semanais.
 - Endereço com #AAAA-MM abre direto o mês.
+
+### Gestão dos GVs em DEZEMBRO (virada feita em 02/12/2026)
+- gestao/index.html: MES_ATUAL = "2026-12", SEMANAS_ATUAL = 29/11, 06/12, 13/12, 20/12, 27/12 (a aba Dezembro/26 começa na semana de 29/11). Novembro foi para HISTORICO["2026-11"] (5 semanas 01/11–29/11, metas e realizado de novembro).
+- Metas de dezembro (aba Dezembro/26, colunas "Total Mês" e "Meta Vendas"): Aldinei 120/60/20/8/2, Ícaro 120/60/20/8/2, Pina 60/30/10/4/1, Mada 480/240/80/32/8, Bruno 240/120/40/16/4, Débora 60/30/10/4/1. Sem Ivan e sem Sandro.
+- Atualização: ler 'Dezembro/26'!A25:AY34 (Realizado Semanal; linhas com nome) → /tmp/a/mes.txt no formato "Realizado Semanal\n<linha com os valores separados por espaço>\nMeta GRs" e rodar `gestao_atualizar.py "DD/MM/AAAA HH:MM" /tmp/a/mes.txt < /tmp/a/calc.txt` (+ reaplicar vn da HEAD). A regra das vendas migradas (Mada 10, Bruno 2) só vale para novembro.
+- Calc_Data: a semana 29/11 é a 1ª de dezembro; em 'Dezembro/26' a OPs da semana fica na coluna E.

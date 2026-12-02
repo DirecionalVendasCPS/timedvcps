@@ -3,7 +3,7 @@
 # uso (na raiz do repo): python3 tools/gestao_atualizar.py "DD/MM HH:MM" mes.txt < calc.txt
 #   mes.txt  = get_page_text de .../gviz/tq?tqx=out:html&sheet=Novembro/26
 #   calc.txt = get_page_text de .../gviz/tq?tqx=out:html&sheet=Calc_Data
-# - Realizado: bloco "Realizado Semanal" (uma linha por GV: nome curto, GR, 4 grupos OPs/AG/VIS/PAS com
+# - Realizado: bloco "Realizado Semanal" da aba do mês (Novembro/26, Dezembro/26…). As semanas do mês vêm de SEMANAS_ATUAL da página.
 #   6 semanas + % + 2 totais, depois 6 semanas de vendas). Usa as 5 primeiras semanas (01/11 a 29/11).
 # - Regra do usuário: as vendas migradas de meses anteriores (lançadas em 10/11) NÃO contam: 10 da Mada e 2 do Bruno, semana 08/11.
 # - Tendência: semanas de novembro da Calc_Data (OPs AG VIS PAS VN), com a mesma regra das vendas migradas na semana 08/11.
@@ -11,13 +11,15 @@
 import re, sys, json
 sys.path.insert(0, 'tools'); from comum import *
 P = 'gestao/index.html'
-SEM = ["2026-11-01", "2026-11-08", "2026-11-15", "2026-11-22", "2026-11-29"]
 MIG = {"Mada": 10, "Bruno": 2}  # vendas de 10/11 migradas de meses anteriores (aba Vendas: Mada 10, Bruno 2)
 NOME = {"Icaro": "Ícaro", "Debora": "Débora"}
 GRS = ("Takeashi", "Patricia", "Gustavo")
 mes = open(sys.argv[2], encoding='utf-8').read()
 calc = sys.stdin.read()
 s = open(P, encoding='utf-8').read()
+SEM = json.loads(re.search(r'const SEMANAS_ATUAL = (\[.*?\]);', s).group(1))  # semanas do mês atual (da página)
+MES_ATUAL = re.search(r'const MES_ATUAL = "([^"]+)";', s).group(1)
+if MES_ATUAL != '2026-11': MIG = {}  # vendas migradas: só a regra de novembro
 m = re.search(r'const DADOS = (\{.*?\});\n', s)
 D = json.loads(m.group(1))
 
@@ -33,21 +35,21 @@ for l in bloco.splitlines():
         g[k] = [int(x) for x in v[i:i + 6]]; i += 9
     g["vn"] = [int(x) for x in v[i:i + 6]]
     g["vn"][1] = max(0, g["vn"][1] - MIG.get(gv, 0))
-    for w in range(5):
+    for w in range(len(SEM)):
         real.append({"gv": gv, "gr": gr, "semana": SEM[w], **{k: g[k][w] for k in g}})
     for k in g: tot[k] += sum(g[k])
-if len(real) < 5 * 6: sys.exit("realizado: poucas linhas lidas (%d) — nada mudado" % len(real))
+if len(real) < len(SEM) * 5: sys.exit("realizado: poucas linhas lidas (%d) — nada mudado" % len(real))
 gvs_meta = {x["gv"] for x in D["metas"]}
 novos = {r["gv"] for r in real} - gvs_meta
 if novos: print("GVs na planilha sem meta na página (ignorados):", novos)
 D["realizado"] = [r for r in real if r["gv"] in gvs_meta]
 
 T = {t["semana"]: t for t in D["tendencia"]}
-for mm in re.finditer(r'^(\d\d)/(11) (\d+) (\d+) (\d+) (\d+) (\d+) ', calc, re.M):
+for mm in re.finditer(r'^(\d\d)/(\d\d) (\d+) (\d+) (\d+) (\d+) (\d+) ', calc, re.M):
     sem = "2026-%s-%s" % (mm.group(2), mm.group(1))
     ops, ag, vis, pas, vn = map(int, mm.groups()[2:])
-    if sem == "2026-11-08": vn = max(0, vn - sum(MIG.values()))
-    if sem in SEM and (ops or ag or vis or pas or vn or sem in T):
+    if sem == "2026-11-08": vn = max(0, vn - sum({"Mada": 10, "Bruno": 2}.values()))
+    if (sem in SEM or sem in T) and (ops or ag or vis or pas or vn or sem in T):
         T[sem] = {"semana": sem, "ops": ops, "ag": ag, "vis": vis, "pas": pas, "vn": vn}
 hoje_sem = max(x for x in T if any(T[x][k] for k in ("ops", "vis", "pas")))
 D["tendencia"] = sorted((T[x] for x in T if x <= hoje_sem), key=lambda t: t["semana"])[-6:]
