@@ -50,7 +50,7 @@ for op, resto in partes['SW'].items():
     tipo = 'Comercial' if fid or t else 'Facilitada'
     dono = partes['D'].get(op, '')
     gv = DONO.get(norm(dono), dono.split()[0].title() if dono else '?')
-    if gv == 'Ivan' and ym >= '2026-12': gv = 'Gustavo'  # pedido de 01/12: Ivan saiu; a equipe fica com o GR Gustavo a partir de 01/12/2026
+    if gv == 'Ivan' and ym >= '2026-12': gv = 'Débora'  # 02/12: equipe do Ivan foi para a Débora (segue a planilha)
     v = {'mes': ym, 'nome': nome_bonito(partes['P'].get(op, '?'), base), 'gv': gv, 'projeto': partes['M'].get(op, '?'), 'tipo': tipo}
     if gv in GR: v['gr'] = GR[gv]
     vendas.append(v)

@@ -71,7 +71,7 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 
 ### Equipes
 - **GRs:** Takeashi, Patricia (Paty) e Gustavo (Gustavo Moura).
-- **GVs:** Aldinei, Ícaro, Pina → Takeashi · Mada (Madeleine Borges), Bruno (Bruno Miccoli), Sandro → Patricia · Ivan, Débora → Gustavo.
+- **GVs:** Aldinei, Ícaro, Pina → Takeashi · Mada (Madeleine Borges), Bruno (Bruno Miccoli), Sandro → Patricia · Débora → Gustavo (a equipe do Ivan foi para a Débora em 01/12/2026).
 - **Corretor → GV:** `tools/gv.json`, conferido com a **coluna AK "Nome da conta" da BaseAtivos** ("DIRECIONAL VENDAS SPI – EQUIPE <GV>"), que é a fonte oficial desde 19/11 (ex.: Lincoln Farah é da Débora, não do Ivan). A cada atualização da base, comparar AK com o gv.json e corrigir. Quem não está lá aparece como **"A definir"**; para achar o GV, procurar o corretor na aba Oportunidades (coluna B "EQUIPE X") ou Agendamentos (coluna B). José Carlos de Faria = GV Pina (16/11).
 - **BaseAtivos (desde 19/11):** inclui os GVs; coluna **D Atividade** = "Gerente de Vendas" separa os GVs (não contam como corretores; entram só nos aniversários). Rodar `base_atualizar.py gvs.txt < base.txt`. GRs e outras pessoas fora do relatório ficam em `tools/aniversarios_extra.json` (só dia/mês).
 - **Corretores ativos:** status **Ativo** ou **Reativado** na "base de corretores" (53 em 14/11/2026). Quem tem movimento mas não está ativo aparece como "fora da base".
@@ -296,6 +296,7 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - O GV Ivan de Aguiar Nascimento saiu (removido de tudo a partir de 01/12: aniversário tirado do calendário; `SAIRAM` em base_atualizar.py impede que ele volte pela base). A partir de 01/12/2026 a equipe dele fica com o **GR Gustavo**, que passa a aparecer também como gestor (GV) desses corretores: Ana Paula, Daniel, Larissa, Marcelo, Rickelle, Roseli Sampaio, Taíssa.
 - Feito: `tools/gv.json` (Ivan → Gustavo) e a lista de corretores (`gv: "Gustavo"`) em agendamentos, corretores, visitas, conversão, roleta (EQUIPE) e corujão atual. Corujões arquivados de novembro ficam como estavam.
 - Vendas: venda do proprietário Ivan com mês ≥ 2026-12 entra como equipe "Gustavo" (vendas_atualizar.py); novembro e antes continuam "Ivan".
+- **Atualização 02/12/2026:** o usuário mandou seguir a planilha: a equipe do Ivan foi para a **GV Débora** (GR Gustavo). Trocado `gv: "Gustavo"` → `"Débora"` em tudo (gv.json, páginas, roleta EQUIPE, vendas ≥ 2026-12, ativações ≥ 2026-12). Gustavo continua só como GR. As linhas acima sobre "Gustavo como GV" ficam só como histórico.
 - Gestão semanal: novembro (aba Novembro/26) fica com "Ivan". Quando a aba Dezembro/26 for configurada, a linha "EQUIPE IVAN AGUIAR" (ou a que vier no lugar) entra como gv "Gustavo", gr "Gustavo", e a meta de dezembro vai para "Gustavo". Ativações de 2026-12 em diante idem.
 
 ### Corujão: qual corujinha aparece (pedido de 02/12/2026)
