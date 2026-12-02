@@ -15,7 +15,7 @@
 :root{
   --bg:#0b1630; --panel:#12224a; --panel2:#0f1d40; --line:#22376b;
   --ink:#eef2fb; --muted:#93a3c8; --accent:#ffb627;
-  --black:#05070d; --stand:#ffd23f; --coruja:#a9c8ea; --divul:#9fdcb4; --outro:#c7b8ff; --aniv:#ff9ec7;
+  --black:#05070d; --stand:#ffd23f; --coruja:#a9c8ea; --divul:#9fdcb4; --outro:#c7b8ff; --dalben:#ffb27a; --aniv:#ff9ec7;
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
@@ -53,6 +53,7 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(36px,6vw,60px);lin
 .ev.t-coruja{background:var(--coruja)}
 .ev.t-divul{background:var(--divul)}
 .ev.t-outro{background:var(--outro)}
+.ev.t-dalben{background:var(--dalben)}
 .ev.t-aniv{background:transparent;color:var(--aniv);border:1px dashed var(--aniv);font-weight:700}
 .aniv-sec{display:flex;flex-direction:column;gap:12px}
 .aniv-sec h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.03em;text-transform:uppercase;margin:0}
@@ -118,6 +119,7 @@ dialog h2{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 1
     <span><i style="background:var(--black);border:1px solid #3a4a72"></i>Evento Black</span>
     <span><i style="background:var(--stand)"></i>Evento Stand</span>
     <span><i style="background:var(--coruja)"></i>Corujão</span>
+    <span><i style="background:var(--dalben)"></i>Ativo Dalben</span>
     <span><i style="background:var(--divul)"></i>Divulgação</span>
     <span><i style="background:var(--outro)"></i>Outra atividade</span>
   </div>
@@ -150,6 +152,7 @@ dialog h2{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 1
         <option value="black">Evento Black</option>
         <option value="stand">Evento Stand</option>
         <option value="coruja">Corujão</option>
+        <option value="dalben">Ativo Dalben</option>
         <option value="divul">Divulgação</option>
         <option value="outro">Outra atividade</option>
       </select>
@@ -188,7 +191,22 @@ const ATIVIDADES = [
   {data: "2026-12-12", titulo: "EVENTO - COMIDA DE BUTECO", tipo: "stand"},
   {data: "2026-12-17", titulo: "CORUJÃO", tipo: "coruja"},
   {data: "2026-12-18", titulo: "Formatura das turmas Novatos - Nov e Dez", tipo: "outro"},
-  {data: "2026-12-19", titulo: "EVENTO - FOOD TRUCK (A CONFIRMAR VISITA OBRA)", tipo: "stand"}
+  {data: "2026-12-19", titulo: "EVENTO - FOOD TRUCK (A CONFIRMAR VISITA OBRA)", tipo: "stand"},
+  {data: "2026-12-05", titulo: "Ativo Dalben · Take", tipo: "dalben"},
+  {data: "2026-12-06", titulo: "Ativo Dalben · Guga", tipo: "dalben"},
+  {data: "2026-12-07", titulo: "Ativo Dalben · Paty", tipo: "dalben"},
+  {data: "2026-12-08", titulo: "Ativo Dalben · Take", tipo: "dalben"},
+  {data: "2026-12-09", titulo: "Ativo Dalben · Guga", tipo: "dalben"},
+  {data: "2026-12-10", titulo: "Ativo Dalben · Paty", tipo: "dalben"},
+  {data: "2026-12-11", titulo: "Ativo Dalben · Take", tipo: "dalben"},
+  {data: "2026-12-12", titulo: "Ativo Dalben · Guga", tipo: "dalben"},
+  {data: "2026-12-13", titulo: "Ativo Dalben · Paty", tipo: "dalben"},
+  {data: "2026-12-14", titulo: "Ativo Dalben · Take", tipo: "dalben"},
+  {data: "2026-12-15", titulo: "Ativo Dalben · Guga", tipo: "dalben"},
+  {data: "2026-12-16", titulo: "Ativo Dalben · Paty", tipo: "dalben"},
+  {data: "2026-12-17", titulo: "Ativo Dalben · Take", tipo: "dalben"},
+  {data: "2026-12-18", titulo: "Ativo Dalben · Guga", tipo: "dalben"},
+  {data: "2026-12-19", titulo: "Ativo Dalben · Paty", tipo: "dalben"}
 ];
 // Aniversários dos corretores ativos (aba "base de corretores"; só dia e mês)
 const ANIVERSARIOS = [
@@ -258,8 +276,8 @@ const ANIVERSARIOS = [
   {"nome": "Patricia Regina dos Santos", "dia": "12-15", "papel": ""},
   {"nome": "Mariana Lazaretti Salomão", "dia": "12-17"}
 ];
-const ORDEM = {aniv: -1, black: 0, stand: 1, coruja: 2, divul: 3, outro: 4};
-const NOMES = {aniv: "Aniversário", black: "Evento Black", stand: "Evento Stand", coruja: "Corujão", divul: "Divulgação", outro: "Outra atividade"};
+const ORDEM = {aniv: -1, black: 0, stand: 1, coruja: 2, dalben: 2.5, divul: 3, outro: 4};
+const NOMES = {aniv: "Aniversário", black: "Evento Black", stand: "Evento Stand", coruja: "Corujão", dalben: "Ativo Dalben", divul: "Divulgação", outro: "Outra atividade"};
 const CHAVE = "dvcps-calendario-novas";
 const $ = (id) => document.getElementById(id);
 const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
