@@ -168,6 +168,7 @@ h2{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.05e
 .chip .vn{color:#3ddc97;font-size:12px;margin-left:2px}
 .chip.com-venda{border-color:#3ddc97}
 .insight{border-left:4px solid var(--accent);padding:10px 14px;background:#0f1d40;border-radius:0 12px 12px 0;font-size:15px;line-height:1.5}
+.cal-d.outro{opacity:.5}.cal-d.outro .n{font-size:.78em}
 </style>
 </head>
 <body>
@@ -370,13 +371,13 @@ function calendario() {
   const grid = $("cal-grid"); grid.replaceChildren();
   ["D","S","T","Q","Q","S","S"].forEach((x) => grid.append(el("div", "cal-dow", x)));
   const ini = new Date(a, m - 1, 1).getDay(), n = new Date(a, m, 0).getDate();
-  for (let i = 0; i < ini; i++) grid.append(el("div", "cal-d fora"));
-  for (let d = 1; d <= n; d++) {
-    const iso = calYm + "-" + String(d).padStart(2, "0");
+  const TOT = Math.ceil((ini + n) / 7) * 7; // semana completa com dias do mês vizinho (apagados)
+  for (let k = 0; k < TOT; k++) {
+    const dt0 = new Date(a, m - 1, 1 - ini + k), iso = dt0.getFullYear() + "-" + String(dt0.getMonth() + 1).padStart(2, "0") + "-" + String(dt0.getDate()).padStart(2, "0"), d = dt0.getDate(), outro = dt0.getMonth() !== m - 1;
     const regs = REGISTROS.filter((r) => r.data === iso);
     const v = new Set(regs.flatMap((r) => [...r.squad, ...r.fora])).size;
     const b = el("button", "cal-d" + (regs.length ? " tem" : "") + (naSel(iso) ? (sel.tipo === "dia" ? " sel" : " semana sel") : "")); b.type = "button";
-    b.append(el("span", "n", d)); if (v) b.append(el("span", "v", v));
+    b.append(el("span", "n", outro ? d + "/" + String(dt0.getMonth() + 1).padStart(2, "0") : d)); if (v) b.append(el("span", "v", v)); if (outro) b.classList.add("outro");
     b.addEventListener("click", () => clicar(iso)); if (!regs.length && sel.tipo === "dia") b.disabled = true;
     grid.append(b);
   }

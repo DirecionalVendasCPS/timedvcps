@@ -148,6 +148,7 @@ h2{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.04e
 .btn-upd svg{width:16px;height:16px}
 .upd-ok{font-size:12px;color:var(--done)}
 footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
+.cal-d.outro{opacity:.5}
 </style>
 </head>
 <body>
@@ -564,15 +565,15 @@ function BD_ag(lista) {
     const g = $("cal-grid"); g.textContent = "";
     ["D", "S", "T", "Q", "Q", "S", "S"].forEach((w) => { const e = document.createElement("div"); e.className = "cal-w"; e.textContent = w; g.appendChild(e); });
     const dow = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
-    for (let i = 0; i < dow; i++) g.appendChild(document.createElement("div"));
     const n = new Date(Date.UTC(y, m, 0)).getUTCDate();
-    for (let dd = 1; dd <= n; dd++) {
-      const iso = visto + "-" + String(dd).padStart(2, "0");
+    const TOT = Math.ceil((dow + n) / 7) * 7; // semana completa com dias do mês vizinho (apagados)
+    for (let k = 0; k < TOT; k++) {
+      const dt0 = new Date(Date.UTC(y, m - 1, 1 - dow + k)), iso = dt0.toISOString().slice(0, 10), dd = dt0.getUTCDate(), outro = iso.slice(0, 7) !== visto;
       const c = porDia[iso];
       const passou = c && iso <= HOJE;
       const el = document.createElement(passou ? "a" : "div");
       el.className = "cal-d" + (c ? " cor" : "") + (passou ? " tem" : "") + (iso === HOJE ? " hoje" : "") + (iso === DADOS.dia ? " sel" : "");
-      el.appendChild(document.createTextNode(dd));
+      el.appendChild(document.createTextNode(outro ? dd + "/" + iso.slice(5, 7) : dd)); if (outro) el.classList.add("outro");
       if (c) {
         const sm = document.createElement("small"); sm.textContent = c.placar || (c.feito != null ? c.feito : "🦉"); el.appendChild(sm);
         el.title = c.rotulo + (c.placar ? " · " + c.placar + " agendamentos" : iso > HOJE ? " · programado" : c.pagina ? " · " + c.feito + " agendamentos" : " · ver na comparação");

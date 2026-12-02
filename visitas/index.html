@@ -187,6 +187,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
 .p-top{color:var(--bg);background:var(--accent)}
 .hbar .ht i.top{background:var(--accent)}
 .aviso{background:#14264f;border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:14px}
+.cal-d.outro{opacity:.5}
 </style>
 </head>
 <body>
@@ -493,12 +494,13 @@ function calendario() {
   const g = $("cal-grid"); g.textContent = "";
   ["D", "S", "T", "Q", "Q", "S", "S"].forEach((w) => g.appendChild(el("div", "cal-w", w)));
   const primeiroDow = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
-  for (let i = 0; i < primeiroDow; i++) g.appendChild(el("div"));
   const nDias = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  for (let dd = 1; dd <= nDias; dd++) {
-    const iso = mesVisto + "-" + String(dd).padStart(2, "0");
+  // semana completa: dias do mês anterior/seguinte aparecem apagados (para contar a semana inteira)
+  const TOT = Math.ceil((primeiroDow + nDias) / 7) * 7;
+  for (let k = 0; k < TOT; k++) {
+    const dt0 = new Date(Date.UTC(y, m - 1, 1 - primeiroDow + k)), iso = dt0.toISOString().slice(0, 10), dd = dt0.getUTCDate(), outro = iso.slice(0, 7) !== mesVisto;
     const b = el("button", "cal-d"); b.type = "button";
-    b.appendChild(document.createTextNode(dd));
+    b.appendChild(document.createTextNode(outro ? dd + "/" + iso.slice(5, 7) : dd)); if (outro) b.classList.add("outro");
     const ok = iso >= PRIMEIRO && iso <= ULTIMO;
     if (!ok) { b.disabled = true; }
     else {
