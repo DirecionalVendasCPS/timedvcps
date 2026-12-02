@@ -28,7 +28,10 @@ semanas = sorted(semanas)
 out = {n: {et: [dados[n][et].get(s, 0) for s in semanas] for et in ('ops', 'ag', 'vis', 'pas')} for n in sorted(dados)}
 vs = open('vendas/index.html').read()
 vendas = collections.defaultdict(collections.Counter)  # por mês: {"AAAA-MM": {nome: n}} (a página compara os meses)
-for ym, n in re.findall(r'\{"mes": "(\d{4}-\d{2})", "nome": "([^"]+)"', vs): vendas[ym][nome_bonito(n, base)] += 1
+# não conta as facilitadas migradas de meses anteriores (pedido de 02/12/2026)
+for ym, n, resto in re.findall(r'\{"mes": "(\d{4}-\d{2})", "nome": "([^"]+)"([^}]*)\}', vs):
+    if 'Migrada' in resto: continue
+    vendas[ym][nome_bonito(n, base)] += 1
 vendas = {ym: dict(c) for ym, c in sorted(vendas.items())}
 equipe = re.search(r'  equipe: \[\n(.*?)\n  \],', open('agendamentos/index.html').read(), re.S).group(1)
 refresh = sys.argv[1] if len(sys.argv) > 1 else ''
