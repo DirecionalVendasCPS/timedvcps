@@ -211,6 +211,7 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 
 ## 4. Ordem de atualização ("atualizar tudo")
 1. `base_atualizar.py < base.txt` (ativos, GR, aniversários; `select A,L,N,AI where A is not null`)
+1b. **Aniversários só de ativos (pedido de 02/12/2026, SEMPRE):** ler `BaseAtivos!A2:A200` (só a coluna A, nomes) → /tmp/a/ativos.txt e rodar `python3 tools/aniv_filtrar.py /tmp/a/ativos.txt`. Tira do calendário quem ficou inativo; ficam só os ativos da BaseAtivos (corretores e GVs) e as pessoas de `tools/aniversarios_extra.json` (GRs, Comercial, manuais). Corretor inativo nunca pode aparecer no calendário de aniversários.
 2. `agend_hoje.py < agend.txt`
 3. `vendas_atualizar.py < vendas.txt`
 4. `visitas_atualizar.py "DD/MM HH:MM" agendados.txt < realizadas.txt`
