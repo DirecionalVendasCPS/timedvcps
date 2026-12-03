@@ -231,14 +231,14 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
   <footer>Promessas feitas no grupo do WhatsApp "Time Corretores Direcional Campinas". Agendamentos contados pela data de criação no relatório do sistema (planilha "Contadores do mês e corujão").</footer>
 </div>
 
-<script src="datas.js?v=202612031700"></script>
+<script src="datas.js?v=202612031706"></script>
 <script>
 // ===== Dados (atualizar a cada leitura do relatório) =====
 const DADOS = {
   dia: "2026-12-03",
   ate: "2026-12-06", // só valem agendamentos marcados até esta data (regra do grupo)
   regra: "Só valem agendamentos até 06/12 (domingo).",
-  atualizado: "2026-12-03T17:00:00-03:00",
+  atualizado: "2026-12-03T17:06:00-03:00",
   refresh: "03/12/2026 17:00", // horário dos dados do último corujão
   corretores: [
     {nome: "Cláudio", prometido: 5, feito: 7},
@@ -273,7 +273,8 @@ const DADOS = {
     {nome: "Valda", prometido: 2, feito: 0},
     {nome: "Márcia", prometido: 2, feito: 0},
     {nome: "Eleno", prometido: 1, feito: 1},
-    {nome: "Lucas", prometido: 3, feito: 1}
+    {nome: "Lucas", prometido: 3, feito: 1},
+    {nome: "Mauro", prometido: 1, feito: 0}
   ],
   // base de corretores por GR e GV (lista = nome usado na promessa do grupo)
   equipe: [
@@ -284,7 +285,7 @@ const DADOS = {
     {nome: "Roberto Oliveira da Silva Souza", gv: "Aldinei", gr: "Takeashi", lista: "Roberto"},
     {nome: "Wanderson de Carvalho Coutinho", gv: "Aldinei", gr: "Takeashi", lista: null},
     {nome: "José Luis Gomes de Araujo", gv: "Pina", gr: "Takeashi", lista: null},
-    {nome: "Mauro de Pinho Micaela", gv: "Pina", gr: "Takeashi", lista: null},
+    {nome: "Mauro de Pinho Micaela", gv: "Pina", gr: "Takeashi", lista: "Mauro"},
     {nome: "Paola Cassanelli da Rocha", gv: "Pina", gr: "Takeashi", lista: null},
     {nome: "Vanessa Ribeiro de Lima", gv: "Pina", gr: "Takeashi", lista: "Vanessa"},
     {nome: "José Eleno Martins Filho", gv: "Pina", gr: "Takeashi", lista: "Eleno"},
