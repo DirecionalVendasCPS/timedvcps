@@ -231,14 +231,14 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
   <footer>Promessas feitas no grupo do WhatsApp "Time Corretores Direcional Campinas". Agendamentos contados pela data de criação no relatório do sistema (planilha "Contadores do mês e corujão").</footer>
 </div>
 
-<script src="datas.js?v=202612031615"></script>
+<script src="datas.js?v=202612031626"></script>
 <script>
 // ===== Dados (atualizar a cada leitura do relatório) =====
 const DADOS = {
   dia: "2026-12-03",
   ate: "2026-12-06", // só valem agendamentos marcados até esta data (regra do grupo)
   regra: "Só valem agendamentos até 06/12 (domingo).",
-  atualizado: "2026-12-03T16:15:00-03:00",
+  atualizado: "2026-12-03T16:26:00-03:00",
   refresh: "03/12/2026 16:15", // horário dos dados do último corujão
   corretores: [
     {nome: "Cláudio", prometido: 5, feito: 5},
@@ -271,7 +271,9 @@ const DADOS = {
     {nome: "Amekion", prometido: 3, feito: 1},
     {nome: "Vanessa", prometido: 2, feito: 0},
     {nome: "Valda", prometido: 2, feito: 0},
-    {nome: "Márcia", prometido: 2, feito: 0}
+    {nome: "Márcia", prometido: 2, feito: 0},
+    {nome: "Eleno", prometido: 1, feito: 1},
+    {nome: "Lucas", prometido: 3, feito: 0}
   ],
   // base de corretores por GR e GV (lista = nome usado na promessa do grupo)
   equipe: [
@@ -285,7 +287,7 @@ const DADOS = {
     {nome: "Mauro de Pinho Micaela", gv: "Pina", gr: "Takeashi", lista: null},
     {nome: "Paola Cassanelli da Rocha", gv: "Pina", gr: "Takeashi", lista: null},
     {nome: "Vanessa Ribeiro de Lima", gv: "Pina", gr: "Takeashi", lista: "Vanessa"},
-    {nome: "José Eleno Martins Filho", gv: "Pina", gr: "Takeashi", lista: null},
+    {nome: "José Eleno Martins Filho", gv: "Pina", gr: "Takeashi", lista: "Eleno"},
     {nome: "Robson de Oliveira", gv: "Pina", gr: "Takeashi", lista: "Robson"},
     {nome: "Ronaldo Luis de Souza Chaves", gv: "Pina", gr: "Takeashi", lista: "Ronaldo"},
     {nome: "Ana Lucia Menezes de Paula", gv: "Ícaro", gr: "Takeashi", lista: "Ana Lu"},
@@ -301,7 +303,7 @@ const DADOS = {
     {nome: "Jonathan Pereira da Silva", gv: "Bruno", gr: "Patricia", lista: "Jow"},
     {nome: "José Paulo Salvador Júnior", gv: "Bruno", gr: "Patricia", lista: "Paulo"},
     {nome: "João Gabriel Campos Carvalho da Silva", gv: "Bruno", gr: "Patricia", lista: "João Gabriel"},
-    {nome: "Lucas Vinícius Ferreira Chaves", gv: "Bruno", gr: "Patricia", lista: null},
+    {nome: "Lucas Vinícius Ferreira Chaves", gv: "Bruno", gr: "Patricia", lista: "Lucas"},
     {nome: "Márcio Antônio Custódio", gv: "Bruno", gr: "Patricia", lista: "Custódio"},
     {nome: "Aloisio Antonio Mache Tavares", gv: "Mada", gr: "Patricia", lista: "Aloísio"},
     {nome: "Amekion Ferreira Cruz", gv: "Mada", gr: "Patricia", lista: "Amekion"},
@@ -328,7 +330,7 @@ const DADOS = {
   ],
   // agendaram hoje sem ter feito promessa no grupo
   extras: [
-    {nome: "José Eleno Martins Filho", feito: 1}
+
   ]
 };
 // ==========================================================
