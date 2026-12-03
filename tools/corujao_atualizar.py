@@ -15,7 +15,7 @@ ate = (re.search(r'  ate: "([^"]+)"', bloco) or re.search(r'  dia: "([^"]+)"', b
 equipe = re.findall(r'\{nome: "([^"]+)", gv: "[^"]+", gr: "[^"]+", lista: (?:"([^"]+)"|null)\}', bloco)
 por_nome = {norm(n): (n, l) for n, l in equipe}
 base = base_corretores()
-cont, fora = {}, {}
+cont, fora, full = {}, {}, {}
 for l in sys.stdin.read().splitlines():
     m = re.match(r'\s*(\d{1,2})/(\d{1,2})/(\d{4})\s+(\d{1,2})/(\d{1,2})/(\d{4})\s+(.+?)\s*$', l)
     if not m: continue
@@ -23,6 +23,7 @@ for l in sys.stdin.read().splitlines():
     if f'{y}-{int(mo):02d}-{int(d):02d}' != dia or f'{y2}-{int(mo2):02d}-{int(d2):02d}' > ate: continue
     nb = nome_bonito(nome, base)
     n, lista = por_nome.get(norm(nb), (nb, None))
+    full[n] = full.get(n, 0) + 1
     if lista: cont[lista] = cont.get(lista, 0) + 1
     else: fora[n] = fora.get(n, 0) + 1
 def troca_feito(m):
@@ -61,3 +62,11 @@ v = agora().strftime('%Y%m%d%H%M')
 for f in glob.glob('corujao/*.html'):
     t = open(f).read(); t2 = re.sub(r'src="datas\.js(\?v=\w+)?"', 'src="datas.js?v=%s"' % v, t)
     if t2 != t: open(f, 'w').write(t2)
+
+# competição GV x GR (pedido de 03/12/2026): agendamentos válidos do dia ÷ corretores ativos da equipe → corujao/competicao.js
+eq = re.findall(r'\{nome: "([^"]+)", gv: "([^"]+)", gr: "([^"]+)", lista:', novo)
+comp = {'dia': dia, 'ate': ate, 'refresh': sys.argv[1],
+        'base': [{'nome': n, 'gv': gv, 'gr': gr} for n, gv, gr in eq],
+        'ag': {n: v for n, v in sorted(full.items())}}
+open('corujao/competicao.js', 'w').write('// gerado por tools/corujao_atualizar.py — não editar à mão\nconst COMP = ' + json.dumps(comp, ensure_ascii=False, indent=1) + ';\n')
+print('competição: base', len(eq), '| agendamentos válidos', sum(full.values()))

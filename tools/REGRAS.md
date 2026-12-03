@@ -326,3 +326,8 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - 27/11 arquivado em corujao/2026-11-27.html; corujao/ = 03/12, `ate` 06/12 (domingo, mesma regra dos anteriores), 17 promessas = 35 agendamentos.
 - Rose = Roseli Martim Tibiriça (Ícaro/Take); Ana Lu = Ana Lucia Menezes de Paula; Teca = Teresinha; Fábio = Fabio Carlo da Silva.
 - Atualizar com `tools/corujao_atualizar.py` (Agendamentos A,E,J criados em 03/12) em cada atualização do dia e mandar os prints (`tools/prints_corujao.py`).
+
+### Competição GVs × GRs no corujão (pedido de 03/12/2026)
+- Página corujao/competicao.html (botão 🏆 "GVs × GRs" fixo no canto superior direito do placar). Dados em corujao/competicao.js, gerado pelo `tools/corujao_atualizar.py` (não editar à mão).
+- % = agendamentos criados no dia do corujão com visita até `ate` ÷ corretores ativos da equipe (lista equipe do corujão = BaseAtivos sem gerentes). Maior % de GV leva R$ 200; maior % de GR leva R$ 200.
+- 03/12: o usuário faz refresh da planilha a cada 1 h → conferir e publicar de hora em hora (xx:10) até 22:05.

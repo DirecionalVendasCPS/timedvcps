@@ -149,9 +149,12 @@ h2{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.04e
 .upd-ok{font-size:12px;color:var(--done)}
 footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
 .cal-d.outro{opacity:.5}
+.comp-ic{position:fixed;top:14px;right:14px;z-index:50;display:flex;align-items:center;gap:6px;background:#ffb627;color:#1b1300;font-weight:800;font-size:13px;text-decoration:none;padding:8px 12px;border-radius:99px;box-shadow:0 6px 20px -6px rgba(255,182,39,.6)}
+.comp-ic span{font-size:18px;line-height:1}
 </style>
 </head>
 <body>
+<a class="comp-ic" href="competicao.html" title="Competição GVs e GRs"><span>🏆</span>GVs × GRs</a>
 <div class="wrap">
   <header>
     <div>
@@ -228,14 +231,14 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
   <footer>Promessas feitas no grupo do WhatsApp "Time Corretores Direcional Campinas". Agendamentos contados pela data de criação no relatório do sistema (planilha "Contadores do mês e corujão").</footer>
 </div>
 
-<script src="datas.js?v=202612031440"></script>
+<script src="datas.js?v=202612031445"></script>
 <script>
 // ===== Dados (atualizar a cada leitura do relatório) =====
 const DADOS = {
   dia: "2026-12-03",
   ate: "2026-12-06", // só valem agendamentos marcados até esta data (regra do grupo)
   regra: "Só valem agendamentos até 06/12 (domingo).",
-  atualizado: "2026-12-03T14:40:00-03:00",
+  atualizado: "2026-12-03T14:45:00-03:00",
   refresh: "03/12/2026 13:49", // horário dos dados do último corujão
   corretores: [
     {nome: "Cláudio", prometido: 5, feito: 3},
