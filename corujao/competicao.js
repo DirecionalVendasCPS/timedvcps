@@ -211,7 +211,7 @@ const COMP = {
   },
   {
    "nome": "Márcia Regina Masini Visibelli",
-   "gv": "Mada",
+   "gv": "Bruno",
    "gr": "Patricia"
   },
   {

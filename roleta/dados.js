@@ -133,7 +133,7 @@ const EQUIPE = [
     {nome: "Jorge Luiz de Lima", gv: "Mada", gr: "Patricia"},
     {nome: "Layane Silva Santos Bispo", gv: "Mada", gr: "Patricia"},
     {nome: "Sonia Maria de Oliveira Maruki", gv: "Mada", gr: "Patricia"},
-    {nome: "Márcia Regina Masini Visibelli", gv: "Mada", gr: "Patricia"},
+    {nome: "Márcia Regina Masini Visibelli", gv: "Bruno", gr: "Patricia"},
     {nome: "Lincoln Farah", gv: "Débora", gr: "Gustavo"},
     {nome: "Ademir Renaldini", gv: "Débora", gr: "Gustavo"},
     {nome: "Mariana Lazaretti Salomão", gv: "Débora", gr: "Gustavo"},

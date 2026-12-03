@@ -319,7 +319,7 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 
 ### Só ativos nas listas de equipe (pedido de 02/12/2026)
 - Corretor inativo sai das listas de equipe (roleta EQUIPE, agendamentos, visitas, conversão, corretores, corujão atual) e do calendário de aniversários. Em 02/12 saíram: Luciane, Ana Paula, Daniel, Rickelle, Taíssa, Elton. Entrou Antonio Duarte Lobo Neto (Débora/Gustavo).
-- GV Sandro não está mais ativo: Márcia Regina foi para a GV **Mada** (BaseAtivos AL). Toda a equipe do ex-GV Ivan = **Débora**.
+- GV Sandro não está mais ativo: Márcia Regina é da GV **Bruno** (corrigido pelo usuário em 03/12; a BaseAtivos AL ainda dizia Mada — manter Bruno). Toda a equipe do ex-GV Ivan = **Débora**.
 - **Bug de 02/12:** usar Python (não `perl -pi` com acento) para trocar texto com acento — o perl gravou "DÃ©bora" e a roleta mostrou duas Débora.
 
 ### Corujão de 03/12/2026 (quinta, p/ 05/12)
