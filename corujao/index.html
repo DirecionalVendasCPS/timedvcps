@@ -228,14 +228,14 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
   <footer>Promessas feitas no grupo do WhatsApp "Time Corretores Direcional Campinas". Agendamentos contados pela data de criação no relatório do sistema (planilha "Contadores do mês e corujão").</footer>
 </div>
 
-<script src="datas.js?v=202612031103"></script>
+<script src="datas.js?v=202612031124"></script>
 <script>
 // ===== Dados (atualizar a cada leitura do relatório) =====
 const DADOS = {
   dia: "2026-12-03",
   ate: "2026-12-06", // só valem agendamentos marcados até esta data (regra do grupo)
   regra: "Só valem agendamentos até 06/12 (domingo).",
-  atualizado: "2026-12-03T11:03:00-03:00",
+  atualizado: "2026-12-03T11:24:00-03:00",
   refresh: "03/12/2026 09:49", // horário dos dados do último corujão
   corretores: [
     {nome: "Cláudio", prometido: 5, feito: 3},
@@ -259,11 +259,14 @@ const DADOS = {
     {nome: "Antonio", prometido: 2, feito: 0},
     {nome: "Roseli", prometido: 2, feito: 0},
     {nome: "Aloísio", prometido: 5, feito: 0},
-    {nome: "João Gabriel", prometido: 2, feito: 0}
+    {nome: "João Gabriel", prometido: 2, feito: 0},
+    {nome: "Jow", prometido: 2, feito: 0},
+    {nome: "Paulo", prometido: 2, feito: 0},
+    {nome: "Ana Luiza", prometido: 2, feito: 0}
   ],
   // base de corretores por GR e GV (lista = nome usado na promessa do grupo)
   equipe: [
-    {nome: "Ana Luiza Martins", gv: "Aldinei", gr: "Takeashi", lista: null},
+    {nome: "Ana Luiza Martins", gv: "Aldinei", gr: "Takeashi", lista: "Ana Luiza"},
     {nome: "Isabella Garcia Silva", gv: "Aldinei", gr: "Takeashi", lista: "Isabella"},
     {nome: "João Eduardo de Moraes", gv: "Aldinei", gr: "Takeashi", lista: null},
     {nome: "Luis Fernando Maestro", gv: "Aldinei", gr: "Takeashi", lista: "Luís Fernando"},
@@ -286,8 +289,8 @@ const DADOS = {
     {nome: "Vanderlucia de Oliveira Batista Pereira", gv: "Ícaro", gr: "Takeashi", lista: null},
     {nome: "Flávio Henrique Peres Whiteman", gv: "Bruno", gr: "Patricia", lista: null},
     {nome: "Guilherme Garcia", gv: "Bruno", gr: "Patricia", lista: "Guilherme"},
-    {nome: "Jonathan Pereira da Silva", gv: "Bruno", gr: "Patricia", lista: null},
-    {nome: "José Paulo Salvador Júnior", gv: "Bruno", gr: "Patricia", lista: null},
+    {nome: "Jonathan Pereira da Silva", gv: "Bruno", gr: "Patricia", lista: "Jow"},
+    {nome: "José Paulo Salvador Júnior", gv: "Bruno", gr: "Patricia", lista: "Paulo"},
     {nome: "João Gabriel Campos Carvalho da Silva", gv: "Bruno", gr: "Patricia", lista: "João Gabriel"},
     {nome: "Lucas Vinícius Ferreira Chaves", gv: "Bruno", gr: "Patricia", lista: null},
     {nome: "Márcio Antônio Custódio", gv: "Bruno", gr: "Patricia", lista: "Custódio"},
