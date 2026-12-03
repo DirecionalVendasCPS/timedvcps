@@ -1,6 +1,11 @@
 // Fotos e GIFs guardados no site. Para incluir: copiar o arquivo para galeria/arquivos/ (ou usar um que já está no site)
 // e acrescentar uma linha aqui. data = AAAA-MM-DD em que entrou.
 const MIDIA = [
+  {arquivo: "arquivos/corujinha-bora-vender.gif", nome: "Corujinha Bora Vender (app)", tipo: "gif", data: "2026-12-03"},
+  {arquivo: "arquivos/corujinha-bora-vender-2.gif", nome: "Corujinha Bora Vender (app, v2)", tipo: "gif", data: "2026-12-03"},
+  {arquivo: "arquivos/corujinha-bora-vender-app.jpg", nome: "Corujinha Bora Vender (imagem)", tipo: "foto", data: "2026-12-03"},
+  {arquivo: "arquivos/corujinha-whatsapp.gif", nome: "Corujinha no WhatsApp", tipo: "gif", data: "2026-12-03"},
+  {arquivo: "arquivos/corujinha-joinha.jpg", nome: "Corujinha joinha (imagem HD)", tipo: "foto", data: "2026-12-03"},
   {arquivo: "arquivos/corujinha-nao-bateu-meta.gif", nome: "Corujinha · não bateu a meta", tipo: "gif", data: "2026-12-02"},
   {arquivo: "arquivos/corujinha-headset.gif", nome: "Corujinha headset", tipo: "gif", data: "2026-11-27"},
   {arquivo: "arquivos/corujinha-chave-na-mao.gif", nome: "Corujinha chave na mão", tipo: "gif", data: "2026-11-27"},
@@ -14,5 +19,4 @@ const MIDIA = [
   {arquivo: "arquivos/corujinha-estilo-charlie-chaplin.gif", nome: "Corujinha estilo Charlie Chaplin", tipo: "gif", data: "2026-11-27"},
   {arquivo: "../corujao/corujinha-celular.gif", nome: "Corujinha no celular", tipo: "gif", data: "2026-11-27"},
   {arquivo: "../corujao/corujinha.gif", nome: "Corujinha joinha", tipo: "gif", data: "2026-11-26"},
-  {arquivo: "../corujao/corujinha.jpg", nome: "Corujinha (imagem)", tipo: "foto", data: "2026-11-26"},
 ];
