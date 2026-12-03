@@ -10,7 +10,7 @@ const CORUJOES = [
   {dia: "2026-11-19", rotulo: "Corujão p/ 21/11", feito: 48, prometido: 71, placar: "48/71", gr: {Takeashi: [6, 11], Patricia: [37, 45], Gustavo: [5, 15]}},
   {dia: "2026-11-26", rotulo: "Corujão p/ 28/11", feito: 95, prometido: 89, placar: "95/89", gr: {Takeashi: [21, 23], Patricia: [52, 45], Gustavo: [22, 21]}},
   {dia: "2026-11-27", rotulo: "Corujinha p/ 28/11", feito: 37, prometido: 54, placar: "37/54", gr: {Takeashi: [11, 15], Patricia: [20, 28], Gustavo: [6, 11]}},
-  {dia: "2026-12-03", rotulo: "Corujão p/ 05/12", feito: 90, prometido: 83, placar: "90/83", gr: {Takeashi: [23, 23], Patricia: [54, 52], Gustavo: [13, 8]}}
+  {dia: "2026-12-03", rotulo: "Corujão p/ 05/12", feito: 94, prometido: 83, placar: "94/83", gr: {Takeashi: [25, 23], Patricia: [56, 52], Gustavo: [13, 8]}}
 ];
 
 // corujão que está na página principal (corujao/index.html); os anteriores ficam em corujao/AAAA-MM-DD.html
