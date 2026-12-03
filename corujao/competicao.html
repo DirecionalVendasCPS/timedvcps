@@ -22,6 +22,9 @@ a.voltar{color:var(--muted);font-size:13px;text-decoration:none}
 h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,56px);line-height:.95;margin:6px 0 0;letter-spacing:.01em}
 h1 span{color:var(--accent)}
 .upd{font-size:13px;color:var(--muted);margin-top:8px}
+.cartazes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cartazes img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
+@media(max-width:640px){.cartazes{grid-template-columns:1fr}}
 .regra{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;line-height:1.55;font-size:15px}
 .regra b{color:var(--accent)}
 h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 12px}
@@ -53,6 +56,8 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:75ch}
     <div class="upd">Dados da planilha até <b id="refresh">—</b></div>
   </header>
 
+  <div class="cartazes"><img src="campanha-gv.jpg" alt="Campanha de agendamentos GV: R$ 200,00"><img src="campanha-gr.jpg" alt="Campanha de agendamentos GR: R$ 200,00"></div>
+
   <div class="regra" id="regra"></div>
 
   <section><h2>GVs</h2><div class="grid" id="gvs"></div></section>
@@ -75,7 +80,7 @@ document.getElementById("refresh").textContent = COMP.refresh;
 document.getElementById("regra").innerHTML =
   `Vale o <b>% de agendamentos por corretor ativo</b>: agendamentos criados no corujão (${fmtD(COMP.dia)}) ÷ corretores ativos da equipe. ` +
   `Só contam agendamentos marcados <b>até ${dow(COMP.ate)} ${fmtD(COMP.ate)}</b>. ` +
-  `O GV com o maior % leva <b>${PREMIO}</b> e o GR com o maior % leva <b>${PREMIO}</b>.`;
+  `O GV com o maior % leva <b>${PREMIO}</b> e o GR com o maior % leva <b>${PREMIO}</b>. Pagamento amanhã na roleta da tarde.`;
 
 function grupo(chave) {
   const m = {};

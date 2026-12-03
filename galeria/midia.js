@@ -1,6 +1,8 @@
 // Fotos e GIFs guardados no site. Para incluir: copiar o arquivo para galeria/arquivos/ (ou usar um que já está no site)
 // e acrescentar uma linha aqui. data = AAAA-MM-DD em que entrou.
 const MIDIA = [
+  {arquivo: "../corujao/campanha-gv.jpg", nome: "Campanha de agendamentos · GV", tipo: "foto", data: "2026-12-03"},
+  {arquivo: "../corujao/campanha-gr.jpg", nome: "Campanha de agendamentos · GR", tipo: "foto", data: "2026-12-03"},
   {arquivo: "arquivos/corujinha-bora-vender.gif", nome: "Corujinha Bora Vender (app)", tipo: "gif", data: "2026-12-03"},
   {arquivo: "arquivos/corujinha-bora-vender-2.gif", nome: "Corujinha Bora Vender (app, v2)", tipo: "gif", data: "2026-12-03"},
   {arquivo: "arquivos/corujinha-bora-vender-app.jpg", nome: "Corujinha Bora Vender (imagem)", tipo: "foto", data: "2026-12-03"},
