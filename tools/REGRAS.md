@@ -321,3 +321,8 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Corretor inativo sai das listas de equipe (roleta EQUIPE, agendamentos, visitas, conversão, corretores, corujão atual) e do calendário de aniversários. Em 02/12 saíram: Luciane, Ana Paula, Daniel, Rickelle, Taíssa, Elton. Entrou Antonio Duarte Lobo Neto (Débora/Gustavo).
 - GV Sandro não está mais ativo: Márcia Regina foi para a GV **Mada** (BaseAtivos AL). Toda a equipe do ex-GV Ivan = **Débora**.
 - **Bug de 02/12:** usar Python (não `perl -pi` com acento) para trocar texto com acento — o perl gravou "DÃ©bora" e a roleta mostrou duas Débora.
+
+### Corujão de 03/12/2026 (quinta, p/ 05/12)
+- 27/11 arquivado em corujao/2026-11-27.html; corujao/ = 03/12, `ate` 06/12 (domingo, mesma regra dos anteriores), 17 promessas = 35 agendamentos.
+- Rose = Roseli Martim Tibiriça (Ícaro/Take); Ana Lu = Ana Lucia Menezes de Paula; Teca = Teresinha; Fábio = Fabio Carlo da Silva.
+- Atualizar com `tools/corujao_atualizar.py` (Agendamentos A,E,J criados em 03/12) em cada atualização do dia e mandar os prints (`tools/prints_corujao.py`).
