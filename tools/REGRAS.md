@@ -329,5 +329,5 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 
 ### Competição GVs × GRs no corujão (pedido de 03/12/2026)
 - Página corujao/competicao.html (botão 🏆 "GVs × GRs" fixo no canto superior direito do placar). Dados em corujao/competicao.js, gerado pelo `tools/corujao_atualizar.py` (não editar à mão).
-- % = agendamentos criados no dia do corujão com visita até `ate` ÷ corretores ativos da equipe (lista equipe do corujão = BaseAtivos sem gerentes). Maior % de GV leva R$ 200; maior % de GR leva R$ 200.
+- % = corretores da equipe com ≥1 agendamento criado no dia do corujão (visita até `ate`) ÷ corretores ativos da equipe (lista equipe do corujão = BaseAtivos sem gerentes) — regra corrigida pelo usuário em 03/12 14:47: ganha quem tiver MAIS CORRETORES agendando. Desempate: total de agendamentos. Maior % de GV leva R$ 200; maior % de GR leva R$ 200.
 - 03/12: o usuário faz refresh da planilha a cada 1 h → conferir e publicar de hora em hora (xx:10) até 22:05.

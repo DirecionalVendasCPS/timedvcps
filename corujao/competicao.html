@@ -78,35 +78,35 @@ const curto = n => { const p = n.split(" "); if (p.length < 2) return n; const u
 document.getElementById("dia").textContent = fmtD(COMP.dia);
 document.getElementById("refresh").textContent = COMP.refresh;
 document.getElementById("regra").innerHTML =
-  `Vale o <b>% de agendamentos por corretor ativo</b>: agendamentos criados no corujão (${fmtD(COMP.dia)}) ÷ corretores ativos da equipe. ` +
+  `Vale o <b>% de corretores que agendaram</b>: corretores da equipe com pelo menos 1 agendamento criado no corujão (${fmtD(COMP.dia)}) ÷ corretores ativos da equipe. Ganha quem tiver mais gente agendando. Empate: desempata pelo total de agendamentos. ` +
   `Só contam agendamentos marcados <b>até ${dow(COMP.ate)} ${fmtD(COMP.ate)}</b>. ` +
   `O GV com o maior % leva <b>${PREMIO}</b> e o GR com o maior % leva <b>${PREMIO}</b>. Pagamento amanhã na roleta da tarde.`;
 
 function grupo(chave) {
   const m = {};
   for (const c of COMP.base) {
-    const g = m[c[chave]] ||= {nome: c[chave], base: 0, ag: 0, quem: []};
+    const g = m[c[chave]] ||= {nome: c[chave], base: 0, ag: 0, fez: 0, quem: []};
     g.base++;
     const n = COMP.ag[c.nome] || 0;
-    if (n) { g.ag += n; g.quem.push([c.nome, n]); }
+    if (n) { g.ag += n; g.fez++; g.quem.push([c.nome, n]); }
   }
-  const l = Object.values(m).map(g => ({...g, pct: g.base ? g.ag / g.base : 0}));
+  const l = Object.values(m).map(g => ({...g, pct: g.base ? g.fez / g.base : 0}));
   l.sort((a, b) => b.pct - a.pct || b.ag - a.ag || a.nome.localeCompare(b.nome));
   return l;
 }
 
 function desenha(id, lista, rot) {
   const max = Math.max(...lista.map(g => g.pct), 0);
-  const lideres = lista.filter(g => g.pct === max && max > 0).length;
+  const top = lista[0]; const lideres = lista.filter(g => max > 0 && g.pct === max && g.ag === top.ag).length;
   document.getElementById(id).innerHTML = lista.map((g, i) => {
-    const lider = max > 0 && g.pct === max;
+    const lider = max > 0 && g.pct === max && g.ag === top.ag;
     const pct = Math.round(g.pct * 100);
     const quem = g.quem.sort((a, b) => b[1] - a[1]).map(([n, v]) => `<span>${esc(curto(n))} · ${v}</span>`).join("");
     return `<div class="card${lider ? " lider" : ""}">
       ${lider ? `<div class="premio">🏆 ${lideres > 1 ? "Empate · " : ""}${PREMIO}</div>` : ""}
       <div class="top"><div class="pos">${i + 1}º</div><div class="nome">${esc(rot(g.nome))}</div><div class="pct">${pct}%</div></div>
       <div class="bar"><i style="width:${Math.min(100, pct)}%"></i></div>
-      <div class="sub"><b>${g.ag}</b> agendamento${g.ag === 1 ? "" : "s"} ÷ <b>${g.base}</b> corretor${g.base === 1 ? "" : "es"} ativo${g.base === 1 ? "" : "s"}</div>
+      <div class="sub"><b>${g.fez}</b> de <b>${g.base}</b> corretor${g.base === 1 ? "" : "es"} ativo${g.base === 1 ? "" : "s"} agendaram · ${g.ag} agendamento${g.ag === 1 ? "" : "s"}</div>
       ${quem ? `<div class="quem">${quem}</div>` : `<div class="quem">Nenhum agendamento ainda.</div>`}
     </div>`;
   }).join("");
