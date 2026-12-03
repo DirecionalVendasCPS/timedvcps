@@ -41,11 +41,29 @@ h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.03e
 .premio{position:absolute;top:-12px;right:16px;background:var(--accent);color:#1b1300;font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px}
 .quem{font-size:13px;color:var(--muted);line-height:1.6}
 .quem span{display:inline-block;background:#0b1630;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin:2px 4px 2px 0;color:var(--ink)}
+.lock{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lock-box{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 24px;width:min(420px,100%);display:grid;gap:12px}
+.lock-box h1{font-size:34px}
+.lock-box p{margin:0;color:var(--muted)}
+.lock-box input{background:#0f1d40;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:16px var(--body)}
+.lock-box button{background:var(--accent);color:var(--bg);border:none;border-radius:999px;padding:12px;font:700 15px var(--body);cursor:pointer}
+.erro{color:#ff5c7a;font-size:14px;min-height:18px}
+[hidden]{display:none!important}
 footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:75ch}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="lock" id="lock">
+  <form class="lock-box" id="lock-form" autocomplete="off">
+    <a class="voltar" href="./">← Placar do Corujão</a>
+    <h1>Competição <span style="color:var(--accent)">GVs</span> e <span style="color:var(--accent)">GRs</span></h1>
+    <p>Página restrita. Digite a senha.</p>
+    <input type="password" id="senha" placeholder="Senha" aria-label="Senha" required>
+    <button type="submit">Entrar</button>
+    <div class="erro" id="erro" role="alert"></div>
+  </form>
+</div>
+<div class="wrap" id="conteudo" hidden>
   <header>
     <a class="voltar" href="./">← Placar do Corujão</a>
     <div class="eyebrow">Direcional Vendas · Campinas · Corujão de <span id="dia">—</span></div>
@@ -62,6 +80,18 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:75ch}
 </div>
 <script>document.write('<script src="competicao.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
+// senha: a mesma da Análise de Presença da roleta (só o hash SHA-256 fica no código; vale enquanto a aba estiver aberta)
+const SENHA_HASH = "36bf03445a2cfa9ebc19b82aaa562958baa40415176ab0b52df51fd59873e7f6";
+async function hash(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+function liberar() { document.getElementById("lock").hidden = true; document.getElementById("conteudo").hidden = false; }
+document.getElementById("lock-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const i = document.getElementById("senha");
+  if (await hash(i.value) === SENHA_HASH) { try { sessionStorage.setItem("analise_ok", SENHA_HASH); } catch (x) {} liberar(); }
+  else { document.getElementById("erro").textContent = "Senha incorreta."; i.value = ""; i.focus(); }
+});
+try { if (sessionStorage.getItem("analise_ok") === SENHA_HASH) liberar(); } catch (x) {}
+if (document.getElementById("conteudo").hidden) document.getElementById("senha").focus();
 const PREMIO = "R$ 200,00";
 const fmtD = iso => iso.slice(8,10) + "/" + iso.slice(5,7);
 const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
