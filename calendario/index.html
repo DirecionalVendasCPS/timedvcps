@@ -145,7 +145,7 @@ dialog h2{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 1
 <dialog id="dlg">
   <form id="form" method="dialog">
     <h2 id="dlg-titulo">Nova atividade</h2>
-    <div class="f"><label for="f-data">Data</label><input id="f-data" type="date" min="2026-01-01" max="2026-12-31" required></div>
+    <div class="f"><label for="f-data">Data</label><input id="f-data" type="date" min="2026-01-01" max="2027-01-31" required></div>
     <div class="f"><label for="f-titulo">Atividade</label><input id="f-titulo" type="text" maxlength="80" placeholder="Ex.: Corujão p/ 05/12" required></div>
     <div class="f"><label for="f-tipo">Tipo</label>
       <select id="f-tipo">
@@ -319,8 +319,11 @@ function chip(a) {
   return c;
 }
 const MESES_N = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-const ANO = 2026;
-let mesSel = hoje.slice(0, 4) === String(ANO) ? Number(hoje.slice(5, 7)) : 11; // 1 a 12
+// meses do calendário: 2026 inteiro + janeiro/2027 (pedido de 04/12/2026); para abrir outro mês, acrescentar aqui
+const CAL = [...Array(12)].map((_, k) => [2026, k + 1]).concat([[2027, 1]]);
+const naCal = (a, m) => CAL.some(([x, y]) => x === a && y === m);
+let ANO = 2026, mesSel = 11; // mês aberto (1 a 12)
+if (naCal(+hoje.slice(0, 4), +hoje.slice(5, 7))) { ANO = +hoje.slice(0, 4); mesSel = +hoje.slice(5, 7); }
 // escala dos GRs aos domingos (pedido do usuário): rodízio Paty → Take → Guga a partir de 22/11/2026
 const ESCALA_GR = ["Paty", "Take", "Guga"], ESCALA_INICIO = Date.UTC(2026, 10, 22);
 function grDomingo(s) {
@@ -366,25 +369,27 @@ function desenhar() {
   }
   if (!ag.children.length) ag.appendChild(el("p", "note", "Nenhuma atividade em " + MESES_N[mesSel - 1] + "."));
   const nome = MESES_N[mesSel - 1];
-  $("titulo").textContent = mesSel === 11 ? "Black November CPS" : "Calendário CPS · " + nome[0].toUpperCase() + nome.slice(1);
+  $("titulo").textContent = mesSel === 11 && ANO === 2026 ? "Black November CPS" : "Calendário CPS · " + nome[0].toUpperCase() + nome.slice(1);
   document.title = $("titulo").textContent;
   $("subtitulo").textContent = "Calendário de ações · " + nome + " de " + ANO;
-  [...$("mes-bar").children].forEach((b, k) => b.setAttribute("aria-pressed", k + 1 === mesSel ? "true" : "false"));
+  [...$("mes-bar").children].forEach((b, k) => b.setAttribute("aria-pressed", CAL[k][0] === ANO && CAL[k][1] === mesSel ? "true" : "false"));
 }
-function escolherMes(m) {
+function escolherMes(m, a) {
+  if (a) ANO = a;
   mesSel = m;
   try { history.replaceState(null, "", "#" + ANO + "-" + String(m).padStart(2, "0")); } catch (e) {}
   desenhar(); aniversariantes();
 }
 (function () {
-  const bar = $("mes-bar"), mesHoje = hoje.slice(0, 4) === String(ANO) ? Number(hoje.slice(5, 7)) : 0;
-  MESES_N.forEach((n, k) => {
-    const b = el("button", "mes-btn" + (k + 1 === mesHoje ? " atual" : ""), n.slice(0, 3)); b.type = "button";
-    b.setAttribute("aria-label", n + " de " + ANO);
-    b.addEventListener("click", () => escolherMes(k + 1)); bar.appendChild(b);
+  const bar = $("mes-bar");
+  CAL.forEach(([a, mm]) => {
+    const n = MESES_N[mm - 1];
+    const b = el("button", "mes-btn" + (hoje.slice(0, 7) === a + "-" + String(mm).padStart(2, "0") ? " atual" : ""), n.slice(0, 3) + (a !== 2026 ? "/" + String(a).slice(2) : "")); b.type = "button";
+    b.setAttribute("aria-label", n + " de " + a);
+    b.addEventListener("click", () => escolherMes(mm, a)); bar.appendChild(b);
   });
   const m = /^#?(\d{4})-(\d{2})$/.exec(location.hash);
-  if (m && Number(m[1]) === ANO && +m[2] >= 1 && +m[2] <= 12) mesSel = +m[2];
+  if (m && naCal(+m[1], +m[2])) { ANO = +m[1]; mesSel = +m[2]; }
 })();
 
 const dlg = $("dlg");
@@ -399,7 +404,7 @@ function editar(a) {
 }
 function abrir(data) {
   editando = null; $("dlg-titulo").textContent = "Nova atividade"; $("btn-del").hidden = true;
-  $("f-data").value = data || (hoje.slice(5, 7) === String(mesSel).padStart(2, "0") ? hoje : ANO + "-" + String(mesSel).padStart(2, "0") + "-01");
+  $("f-data").value = data || (hoje.slice(0, 7) === ANO + "-" + String(mesSel).padStart(2, "0") ? hoje : ANO + "-" + String(mesSel).padStart(2, "0") + "-01");
   $("f-titulo").value = ""; $("f-tipo").value = "divul"; ajustaBlack();
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   $("f-titulo").focus();
