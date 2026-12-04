@@ -149,16 +149,18 @@ h2{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.04e
 .upd-ok{font-size:12px;color:var(--done)}
 footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
 .cal-d.outro{opacity:.5}
-.comp-ic{position:fixed;top:14px;right:14px;z-index:50;display:flex;align-items:center;gap:6px;background:#ffb627;color:#1b1300;font-weight:800;font-size:13px;text-decoration:none;padding:8px 12px;border-radius:99px;box-shadow:0 6px 20px -6px rgba(255,182,39,.6)}
-.comp-ic span{font-size:18px;line-height:1}
-@media (max-width:640px){body{padding-top:92px}}
-.an-ic{top:58px;background:#8fb8ff;color:#0b1630;box-shadow:0 6px 20px -6px rgba(143,184,255,.6)}
+.topo-ic{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:-6px}
+.comp-ic{display:inline-flex;align-items:center;gap:5px;background:#ffb627;color:#1b1300;font-weight:700;font-size:12px;text-decoration:none;padding:5px 10px;border-radius:99px;line-height:1.2}
+.comp-ic span{font-size:14px;line-height:1}
+.an-ic{background:#8fb8ff;color:#0b1630}
 </style>
 </head>
 <body>
-<a class="comp-ic" href="competicao.html" title="Competição GVs e GRs"><span>🏆</span>GVs × GRs</a>
-<a class="comp-ic an-ic" href="analise.html" title="Análises do Corujão"><span>📊</span>Análises do Corujão</a>
 <div class="wrap">
+  <nav class="topo-ic" aria-label="Páginas do corujão">
+    <a class="comp-ic" href="competicao.html" title="Competição GVs e GRs"><span>🏆</span>GVs × GRs</a>
+    <a class="comp-ic an-ic" id="an-ic" href="analise.html" title="Análises deste corujão"><span>📊</span>Análises</a>
+  </nav>
   <header>
     <div>
       <a href="../" style="color:var(--muted);font-size:13px;text-decoration:none;display:inline-block;margin-bottom:6px">← Direcional Vendas CPS</a>
@@ -619,5 +621,6 @@ function BD_ag(lista) {
 })();
 </script>
 <script src="../auto-refresh.js" data-minutos="60" defer></script>
+<script>try { document.getElementById("an-ic").href = "analise.html?c=" + DADOS.dia; } catch (e) {}</script>
 </body>
 </html>

@@ -149,7 +149,10 @@ try { if (sessionStorage.getItem("analise_ok") === SENHA_HASH) liberar(); } catc
 if (document.getElementById("conteudo").hidden) document.getElementById("senha").focus();
 
 let A = ANALISES[0];
-{ const h = decodeURIComponent(location.hash.slice(1)); const f = ANALISES.find(x => x.chave === h); if (f) A = f; }
+const CORUJAO_ATUAL_AN = (typeof BASE !== "undefined" && ANALISES.length) ? ANALISES[0].dias[0] : "";
+const SO = new URLSearchParams(location.search).get("c");  // botão do placar de cada corujão: só aquele corujão
+{ const h = SO || decodeURIComponent(location.hash.slice(1)); const f = ANALISES.find(x => x.chave === h || x.dias.includes(h)); if (f) A = f; }
+if (SO) document.getElementById("escolha").closest("section").hidden = true;
 const fmtD = iso => iso.slice(8,10) + "/" + iso.slice(5,7);
 const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const dow = iso => DIAS[new Date(iso + "T12:00:00").getDay()];
@@ -256,7 +259,9 @@ function comparativo() {
   document.querySelectorAll("#escolha button").forEach(b => b.onclick = () => {
     A = ANALISES.find(x => x.chave === b.dataset.c); history.replaceState(null, "", "#" + A.chave); tudo(); });
 }
-function tudo() { comparativo(); topo(); desenha(); }
+function tudo() { comparativo(); topo(); desenha();
+  const pl = A.dias[0] === CORUJAO_ATUAL_AN ? "./" : A.dias[0] + ".html";
+  document.querySelectorAll("a.voltar").forEach(a => a.href = pl); }
 tudo();
 document.getElementById("nota").textContent =
   `"Virou visita" vem da coluna Visita Realizada da aba Agendamentos, que às vezes é marcada algumas horas depois da visita. ` +
