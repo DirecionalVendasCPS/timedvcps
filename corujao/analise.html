@@ -261,10 +261,10 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
 });
 function comparativo() {
   const lin = ANALISES.map(x => { const v = x.ag.filter(y => y.data <= x.ate); const vis = v.filter(y => y.vis).length;
-    const fut = v.filter(y => !y.vis && y.data >= HOJE).length; return {x, n: v.length, vis, fut}; });
-  document.getElementById("comp").innerHTML = `<thead><tr><th>Corujão</th><th>Agend. válidos</th><th>Visitas</th><th>Conversão</th><th>Ainda vão acontecer</th></tr></thead><tbody>` +
-    lin.map(({x, n, vis, fut}) => { const p = pct(vis, n); return `<tr><td><span class="nm">${esc(x.rotulo)}</span><span class="sm">visitas até ${dow(x.ate)} ${fmtD(x.ate)}</span></td><td>${n}</td><td><b>${vis}</b></td>
-      <td><span class="conv"><span class="mini"><i style="width:${p}%"></i></span>${p}%</span></td><td>${fut}</td></tr>`; }).join("") + `</tbody>`;
+    const fut = v.filter(y => !y.vis && y.data >= HOJE).length; const sem = v.filter(y => !y.vis && y.data < HOJE).length; return {x, n: v.length, vis, fut, sem}; });
+  document.getElementById("comp").innerHTML = `<thead><tr><th>Corujão</th><th>Agend. válidos</th><th>Visitas</th><th>Conversão</th><th>Ainda vão acontecer</th><th>Sem visita</th></tr></thead><tbody>` +
+    lin.map(({x, n, vis, fut, sem}) => { const p = pct(vis, n); return `<tr><td><span class="nm">${esc(x.rotulo)}</span><span class="sm">visitas até ${dow(x.ate)} ${fmtD(x.ate)}</span></td><td>${n}</td><td><b>${vis}</b></td>
+      <td><span class="conv"><span class="mini"><i style="width:${p}%"></i></span>${p}%</span></td><td>${fut}</td><td>${sem}</td></tr>`; }).join("") + `</tbody>`;
   document.querySelectorAll("#comp tbody tr").forEach((tr, i) => tr.onclick = () => { location.href = "analise.html?c=" + encodeURIComponent(ANALISES[i].dias[0]); });
 }
 if (GERAL) {
