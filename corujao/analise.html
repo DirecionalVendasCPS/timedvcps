@@ -84,6 +84,11 @@ td .nm{font-weight:600} td .sm{display:block;font-size:12px;color:var(--muted);f
 .dia .t{font-weight:700} .dia .t span{color:var(--muted);font-weight:500;font-size:13px}
 .dia .n{font-family:var(--display);font-weight:900;font-size:32px;line-height:1}
 .dia.fora{opacity:.6}
+.geral-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:#8fb8ff;color:#0b1630;font-weight:700;font-size:13px;text-decoration:none;padding:6px 12px;border-radius:99px}
+#pordia{display:flex;flex-direction:column;gap:26px}
+#comp tbody tr{cursor:pointer}
+#comp tbody tr:hover td{background:#16295a}
+#comp a{color:inherit;text-decoration:none}
 .leg{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
 </style>
 </head>
@@ -104,14 +109,15 @@ td .nm{font-weight:600} td .sm{display:block;font-size:12px;color:var(--muted);f
     <div class="eyebrow">Direcional Vendas · Campinas · <span id="dia">—</span></div>
     <h1>Análises do <span>Corujão</span></h1>
     <div class="upd">Agendamentos x visitas · dados da planilha até <b id="refresh">—</b></div>
+    <a class="geral-btn" id="geral-btn" href="analise.html" hidden><span>📊</span>Análise geral</a>
   </header>
 
-  <section><h2>Corujões de fim de semana</h2>
-    <div class="tabs" role="group" aria-label="Escolha o corujão" id="escolha"></div>
-    <div style="height:12px"></div>
+  <section id="geral" hidden><h2>Corujões de fim de semana</h2>
+    <div class="regra" style="margin-bottom:14px">Do mais recente para o mais antigo. Em cada corujão contam os agendamentos criados no dia do corujão com visita até o domingo; conversão = visitas realizadas ÷ agendamentos válidos. Toque num corujão para ver a análise dele por GR, GV e corretor.</div>
     <div class="tbl"><table id="comp"></table></div>
   </section>
 
+  <div id="pordia">
   <div class="regra" id="regra"></div>
   <div class="kpis" id="kpis"></div>
 
@@ -130,6 +136,7 @@ td .nm{font-weight:600} td .sm{display:block;font-size:12px;color:var(--muted);f
     <div style="height:10px"></div>
     <div class="leg" id="leg" hidden><span class="dot v">05/12 ✓</span> virou visita <span class="dot a">06/12</span> ainda vai acontecer <span class="dot n">04/12 ✗</span> data passou sem visita <span class="dot f">15/12</span> fora do prazo</div>
   </section>
+  </div>
 
   <footer id="nota"></footer>
 </div>
@@ -151,8 +158,9 @@ if (document.getElementById("conteudo").hidden) document.getElementById("senha")
 let A = ANALISES[0];
 const CORUJAO_ATUAL_AN = (typeof BASE !== "undefined" && ANALISES.length) ? ANALISES[0].dias[0] : "";
 const SO = new URLSearchParams(location.search).get("c");  // botão do placar de cada corujão: só aquele corujão
-{ const h = SO || decodeURIComponent(location.hash.slice(1)); const f = ANALISES.find(x => x.chave === h || x.dias.includes(h)); if (f) A = f; }
-if (SO) document.getElementById("escolha").closest("section").hidden = true;
+{ const h = SO || decodeURIComponent(location.hash.slice(1)); const f = h && ANALISES.find(x => x.chave === h || x.dias.includes(h)); if (f) A = f; }
+// sem ?c= → análise geral (lista de todos os corujões, do mais recente ao mais antigo); com ?c= → só aquele corujão
+const GERAL = !SO && !location.hash.slice(1);
 const fmtD = iso => iso.slice(8,10) + "/" + iso.slice(5,7);
 const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const dow = iso => DIAS[new Date(iso + "T12:00:00").getDay()];
@@ -253,16 +261,22 @@ function comparativo() {
   const lin = ANALISES.map(x => { const v = x.ag.filter(y => y.data <= x.ate); const vis = v.filter(y => y.vis).length;
     const fut = v.filter(y => !y.vis && y.data >= HOJE).length; return {x, n: v.length, vis, fut}; });
   document.getElementById("comp").innerHTML = `<thead><tr><th>Corujão</th><th>Agend. válidos</th><th>Visitas</th><th>Conversão</th><th>Ainda vão acontecer</th></tr></thead><tbody>` +
-    lin.map(({x, n, vis, fut}) => { const p = pct(vis, n); return `<tr${x === A ? ' class="total"' : ""}><td><span class="nm">${esc(x.rotulo)}</span><span class="sm">visitas até ${dow(x.ate)} ${fmtD(x.ate)}</span></td><td>${n}</td><td><b>${vis}</b></td>
+    lin.map(({x, n, vis, fut}) => { const p = pct(vis, n); return `<tr><td><span class="nm">${esc(x.rotulo)}</span><span class="sm">visitas até ${dow(x.ate)} ${fmtD(x.ate)}</span></td><td>${n}</td><td><b>${vis}</b></td>
       <td><span class="conv"><span class="mini"><i style="width:${p}%"></i></span>${p}%</span></td><td>${fut}</td></tr>`; }).join("") + `</tbody>`;
-  document.getElementById("escolha").innerHTML = ANALISES.map(x => `<button data-c="${esc(x.chave)}" aria-pressed="${x === A}">${esc(diasTxt(x))}</button>`).join("");
-  document.querySelectorAll("#escolha button").forEach(b => b.onclick = () => {
-    A = ANALISES.find(x => x.chave === b.dataset.c); history.replaceState(null, "", "#" + A.chave); tudo(); });
+  document.querySelectorAll("#comp tbody tr").forEach((tr, i) => tr.onclick = () => { location.href = "analise.html?c=" + encodeURIComponent(ANALISES[i].dias[0]); });
 }
-function tudo() { comparativo(); topo(); desenha();
+if (GERAL) {
+  document.getElementById("geral").hidden = false; document.getElementById("pordia").hidden = true;
+  document.querySelector("#conteudo h1").innerHTML = "Análise <span>geral</span>";
+  document.getElementById("dia").textContent = "Corujões de fim de semana";
+  document.getElementById("refresh").textContent = ANALISES[0].refresh;
+  comparativo();
+} else {
+  document.getElementById("geral-btn").hidden = false;
+  topo(); desenha();
   const pl = A.dias[0] === CORUJAO_ATUAL_AN ? "./" : A.dias[0] + ".html";
-  document.querySelectorAll("a.voltar").forEach(a => a.href = pl); }
-tudo();
+  document.querySelectorAll("a.voltar").forEach(a => a.href = pl);
+}
 document.getElementById("nota").textContent =
   `"Virou visita" vem da coluna Visita Realizada da aba Agendamentos, que às vezes é marcada algumas horas depois da visita. ` +
   `Só aparecem corretor, equipe e data — nada do cliente. Mostra só os corujões de fim de semana. Atualiza junto com o placar do corujão; a página se recarrega sozinha a cada 5 minutos.`;
