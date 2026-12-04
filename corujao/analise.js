@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-03"
   ],
   "ate": "2026-12-06",
-  "refresh": "03/12/2026 21:49",
+  "refresh": "04/12/2026 02:06",
   "ag": [
    {
     "nome": "Claudio Sena Borges",
@@ -473,6 +473,13 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Layane Silva Santos Bispo",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
     "nome": "Lincoln Farah",
     "gv": "Débora",
     "gr": "Gustavo",
@@ -497,6 +504,20 @@ const ANALISES = [
     "nome": "Luis Fernando Maestro",
     "gv": "Aldinei",
     "gr": "Takeashi",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Marcelo Vicentini Coelho",
+    "gv": "Débora",
+    "gr": "Gustavo",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Marcelo Vicentini Coelho",
+    "gv": "Débora",
+    "gr": "Gustavo",
     "data": "2026-12-05",
     "vis": false
    },
