@@ -105,7 +105,7 @@ document.getElementById("refresh").textContent = COMP.refresh;
 document.getElementById("regra").innerHTML =
   `Vale o <b>% de corretores que agendaram</b>: corretores da equipe com pelo menos 1 agendamento criado no corujão (${fmtD(COMP.dia)}) ÷ corretores ativos da equipe. Ganha quem tiver mais gente agendando. Empate: desempata pelo total de agendamentos. ` +
   `Só contam agendamentos marcados <b>até ${dow(COMP.ate)} ${fmtD(COMP.ate)}</b>. ` +
-  `O GV com o maior % leva <b>${PREMIO}</b> e o GR com o maior % leva <b>${PREMIO}</b>. Pagamento amanhã na roleta da tarde.`;
+  `O GV com o maior % leva <b>${PREMIO}</b> e o GR com o maior % leva <b>${PREMIO}</b>. Pagamento na roleta da tarde do dia seguinte ao corujão.`;
 
 function grupo(chave) {
   const m = {};
