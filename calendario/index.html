@@ -6,7 +6,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<title>Black November CPS</title>
+<title>Calendário CPS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -107,7 +107,7 @@ dialog h2{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 1
   <a class="back" href="../">← Direcional Vendas CPS</a>
   <header>
     <div>
-      <h1 id="titulo">Black November CPS</h1>
+      <h1 id="titulo">Calendário CPS</h1>
       <p class="sub" id="subtitulo">Calendário de ações 2026</p>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -367,6 +367,7 @@ function desenhar() {
   if (!ag.children.length) ag.appendChild(el("p", "note", "Nenhuma atividade em " + MESES_N[mesSel - 1] + "."));
   const nome = MESES_N[mesSel - 1];
   $("titulo").textContent = mesSel === 11 ? "Black November CPS" : "Calendário CPS · " + nome[0].toUpperCase() + nome.slice(1);
+  document.title = $("titulo").textContent;
   $("subtitulo").textContent = "Calendário de ações · " + nome + " de " + ANO;
   [...$("mes-bar").children].forEach((b, k) => b.setAttribute("aria-pressed", k + 1 === mesSel ? "true" : "false"));
 }

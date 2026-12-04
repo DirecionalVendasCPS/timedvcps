@@ -165,8 +165,8 @@ footer{text-align:center;font-size:13px;color:var(--muted)}
           <rect x="53" y="50" width="12" height="9" rx="2" fill="#05070d" stroke="#ffb627" stroke-width="1.5"/>
         </svg>
       </div>
-      <h2>Calendário Black November</h2>
-      <p>Corujões, eventos Black, eventos no stand e ações de divulgação do mês.</p>
+      <h2 id="cal-nome">Calendário CPS · Dezembro</h2>
+      <p>Corujões, eventos no stand, PDV e ações de divulgação do mês.</p>
       <span class="go">Abrir calendário →</span>
     </a>
     <a class="tile" href="gestao/">
@@ -261,5 +261,10 @@ footer{text-align:center;font-size:13px;color:var(--muted)}
 })();
 </script>
 <script src="auto-refresh.js" defer></script>
+<script>
+// nome do calendário acompanha o mês atual (novembro = Black November)
+try { const M = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  const m = new Date().getMonth(); document.getElementById("cal-nome").textContent = m === 10 ? "Calendário Black November" : "Calendário CPS · " + M[m]; } catch (e) {}
+</script>
 </body>
 </html>
