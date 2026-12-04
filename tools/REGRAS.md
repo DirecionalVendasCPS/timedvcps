@@ -331,3 +331,9 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Página corujao/competicao.html (botão 🏆 "GVs × GRs" fixo no canto superior direito do placar). Dados em corujao/competicao.js, gerado pelo `tools/corujao_atualizar.py` (não editar à mão).
 - % = corretores da equipe com ≥1 agendamento criado no dia do corujão (visita até `ate`) ÷ corretores ativos da equipe (lista equipe do corujão = BaseAtivos sem gerentes) — regra corrigida pelo usuário em 03/12 14:47: ganha quem tiver MAIS CORRETORES agendando. Desempate: total de agendamentos. Maior % de GV leva R$ 200; maior % de GR leva R$ 200.
 - 03/12: o usuário faz refresh da planilha a cada 1 h → conferir e publicar de hora em hora (xx:10) até 22:05.
+
+## Análises do Corujão (pedido de 03/12/2026 23:39)
+- Página `corujao/analise.html` (ícone 📊 "Análises do Corujão" abaixo do 🏆 no placar), mesma senha da Análise de Presença da roleta (hash; sessionStorage `analise_ok`).
+- Para cada agendamento **criado no dia do corujão** com visita até `ate` (domingo): virou visita? = coluna **H (Visita Realizada)** da aba Agendamentos. Conversão = visitas ÷ agendamentos válidos. Por dia, por GR, por GV e por corretor (com cada agendamento: ✓ visita, ainda vai acontecer, ✗ data passou sem visita, riscado = fora do prazo).
+- Dados: ler `Agendamentos!A2:A300` e `Agendamentos!E2:J300` (NUNCA a coluna C); pegar as linhas com A = dia do corujão → `/tmp/cja/linhas.txt` ("d/m/aaaa|T ou F|NOME", com E, H, J) → `python3 tools/corujao_analise.py "DD/MM/AAAA HH:MM" < /tmp/cja/linhas.txt` → `corujao/analise.js`. Conferir que o total bate com o placar.
+- Rodar em toda atualização até o fim do prazo (`ate`) + 1 dia, porque a coluna H é marcada depois da visita.

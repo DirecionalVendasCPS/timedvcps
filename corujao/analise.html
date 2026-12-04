@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>Corujão · Análises</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Análises do corujão: agendamentos do dia x visitas realizadas (mesmo visual da competição) */
+:root{--bg:#0b1630;--panel:#12224a;--line:#22376b;--ink:#eef2fb;--muted:#93a3c8;--accent:#ffb627;--done:#3ddc97;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
+body{background:radial-gradient(1100px 480px at 50% -10%, rgba(255,182,39,.12), transparent 60%),var(--bg);min-height:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:26px}
+a.voltar{color:var(--muted);font-size:13px;text-decoration:none}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:6px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,56px);line-height:.95;margin:6px 0 0;letter-spacing:.01em}
+h1 span{color:var(--accent)}
+.upd{font-size:13px;color:var(--muted);margin-top:8px}
+.regra{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;line-height:1.55;font-size:15px}
+.regra b{color:var(--accent)}
+h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;position:relative}
+.card.lider{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 40px -12px rgba(255,182,39,.45)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pos{font-family:var(--display);font-weight:900;font-size:22px;color:var(--muted);min-width:34px}
+.nome{font-weight:700;font-size:20px;flex:1}
+.pct{font-family:var(--display);font-weight:900;font-size:46px;line-height:1;color:var(--ink)}
+.lider .pct{color:var(--accent)}
+.bar{height:10px;border-radius:99px;background:#0b1630;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--done)}
+.lider .bar i{background:var(--accent)}
+.sub{font-size:14px;color:var(--muted)}
+.sub b{color:var(--ink)}
+.premio{position:absolute;top:-12px;right:16px;background:var(--accent);color:#1b1300;font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px}
+.quem{font-size:13px;color:var(--muted);line-height:1.6}
+.quem span{display:inline-block;background:#0b1630;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin:2px 4px 2px 0;color:var(--ink)}
+.lock{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lock-box{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 24px;width:min(420px,100%);display:grid;gap:12px}
+.lock-box h1{font-size:34px}
+.lock-box p{margin:0;color:var(--muted)}
+.lock-box input{background:#0f1d40;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:16px var(--body)}
+.lock-box button{background:var(--accent);color:var(--bg);border:none;border-radius:999px;padding:12px;font:700 15px var(--body);cursor:pointer}
+.erro{color:#ff5c7a;font-size:14px;min-height:18px}
+[hidden]{display:none!important}
+footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:75ch}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi .v{font-family:var(--display);font-weight:900;font-size:42px;line-height:1}
+.kpi .l{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
+.kpi.ok .v{color:var(--done)} .kpi.gold .v{color:var(--accent)} .kpi.bad .v{color:#ff8fa3} .kpi.wait .v{color:#8fb8ff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 16px;font:600 14px var(--body);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#1b1300}
+.filtro{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.filtro button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:4px 12px;font:600 13px var(--body);cursor:pointer}
+.filtro button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;cursor:pointer;user-select:none}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+tr.total td{font-weight:700;background:#0f1d40}
+td .nm{font-weight:600} td .sm{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.conv{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.mini{width:70px;height:7px;border-radius:99px;background:#0b1630;overflow:hidden;display:inline-block}
+.mini i{display:block;height:100%;background:var(--done)}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-start;max-width:340px}
+.dot{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.dot.v{background:rgba(61,220,151,.16);border-color:var(--done);color:var(--done)}
+.dot.n{background:rgba(255,92,122,.12);border-color:#ff5c7a;color:#ff8fa3}
+.dot.a{color:#8fb8ff;border-color:#35558f}
+.dot.f{opacity:.55;text-decoration:line-through}
+.dias{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.dia{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px}
+.dia .t{font-weight:700} .dia .t span{color:var(--muted);font-weight:500;font-size:13px}
+.dia .n{font-family:var(--display);font-weight:900;font-size:32px;line-height:1}
+.dia.fora{opacity:.6}
+.leg{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+</style>
+</head>
+<body>
+<div class="lock" id="lock">
+  <form class="lock-box" id="lock-form" autocomplete="off">
+    <a class="voltar" href="./">← Placar do Corujão</a>
+    <h1>Análises do <span style="color:var(--accent)">Corujão</span></h1>
+    <p>Página restrita. Digite a senha.</p>
+    <input type="password" id="senha" placeholder="Senha" aria-label="Senha" required>
+    <button type="submit">Entrar</button>
+    <div class="erro" id="erro" role="alert"></div>
+  </form>
+</div>
+<div class="wrap" id="conteudo" hidden>
+  <header>
+    <a class="voltar" href="./">← Placar do Corujão</a>
+    <div class="eyebrow">Direcional Vendas · Campinas · Corujão de <span id="dia">—</span></div>
+    <h1>Análises do <span>Corujão</span></h1>
+    <div class="upd">Agendamentos x visitas · dados da planilha até <b id="refresh">—</b></div>
+  </header>
+
+  <div class="regra" id="regra"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <section><h2>Por dia da visita</h2><div class="dias" id="dias"></div></section>
+
+  <section>
+    <h2>Conversão</h2>
+    <div class="tabs" role="group" aria-label="Ver por">
+      <button data-v="gr" aria-pressed="true">Por GR</button>
+      <button data-v="gv" aria-pressed="false">Por GV</button>
+      <button data-v="nome" aria-pressed="false">Por corretor</button>
+    </div>
+    <div class="filtro" id="filtro" hidden></div>
+    <div style="height:12px"></div>
+    <div class="tbl"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+    <div style="height:10px"></div>
+    <div class="leg" id="leg" hidden><span class="dot v">05/12 ✓</span> virou visita <span class="dot a">06/12</span> ainda vai acontecer <span class="dot n">04/12 ✗</span> data passou sem visita <span class="dot f">15/12</span> fora do prazo</div>
+  </section>
+
+  <footer id="nota"></footer>
+</div>
+<script>document.write('<script src="analise.js?t=' + Date.now() + '"><\/script>')</script>
+<script>
+// senha: a mesma da Análise de Presença da roleta (só o hash SHA-256 fica no código; vale enquanto a aba estiver aberta)
+const SENHA_HASH = "36bf03445a2cfa9ebc19b82aaa562958baa40415176ab0b52df51fd59873e7f6";
+async function hash(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+function liberar() { document.getElementById("lock").hidden = true; document.getElementById("conteudo").hidden = false; }
+document.getElementById("lock-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const i = document.getElementById("senha");
+  if (await hash(i.value) === SENHA_HASH) { try { sessionStorage.setItem("analise_ok", SENHA_HASH); } catch (x) {} liberar(); }
+  else { document.getElementById("erro").textContent = "Senha incorreta."; i.value = ""; i.focus(); }
+});
+try { if (sessionStorage.getItem("analise_ok") === SENHA_HASH) liberar(); } catch (x) {}
+if (document.getElementById("conteudo").hidden) document.getElementById("senha").focus();
+
+const A = ANALISE;
+const fmtD = iso => iso.slice(8,10) + "/" + iso.slice(5,7);
+const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const dow = iso => DIAS[new Date(iso + "T12:00:00").getDay()];
+const GR_NOME = {Takeashi: "Take", Patricia: "Paty", Gustavo: "Gustavo"};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const curto = n => { const p = n.split(" "); if (p.length < 2) return n; const u = p[p.length - 1]; return p[0] + " " + (/^(silva|santos|souza|oliveira|lima|filho|júnior)$/i.test(u) && !/^(de|da|do|dos|das|e)$/i.test(p[1]) ? p[1] : u); };
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+// "hoje" no fuso de Brasília
+const HOJE = new Intl.DateTimeFormat("en-CA", {timeZone: "America/Sao_Paulo"}).format(new Date());
+const status = x => x.data > A.ate ? "f" : x.vis ? "v" : x.data >= HOJE ? "a" : "n";
+
+document.getElementById("dia").textContent = fmtD(A.dia);
+document.getElementById("refresh").textContent = A.refresh;
+document.getElementById("regra").innerHTML =
+  `Só os <b>agendamentos criados no corujão (${fmtD(A.dia)})</b>, com visita marcada <b>até ${dow(A.ate)} ${fmtD(A.ate)}</b>. ` +
+  `Para cada um: <b>virou visita?</b> (coluna "Visita Realizada" da planilha). Conversão = visitas realizadas ÷ agendamentos válidos.`;
+
+const val = A.ag.filter(x => x.data <= A.ate), fora = A.ag.filter(x => x.data > A.ate);
+const nV = val.filter(x => x.vis).length, nA = val.filter(x => status(x) === "a").length, nN = val.filter(x => status(x) === "n").length;
+document.getElementById("kpis").innerHTML = [
+  ["gold", val.length, `agendamentos válidos<br>(visita até ${fmtD(A.ate)})`],
+  ["ok", nV, "viraram visita"],
+  ["ok", pct(nV, val.length) + "%", "conversão em visitas"],
+  ["wait", nA, "ainda vão acontecer<br>(hoje ou depois)"],
+  ["bad", nN, "data passou<br>sem visita"],
+  ["", fora.length, `fora do prazo<br>(depois de ${fmtD(A.ate)})`],
+].map(([c, v, l]) => `<div class="kpi ${c}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
+const porDia = {};
+for (const x of A.ag) { const d = porDia[x.data] ||= {ag: 0, vis: 0}; d.ag++; if (x.vis) d.vis++; }
+document.getElementById("dias").innerHTML = Object.keys(porDia).sort().map(d => {
+  const g = porDia[d], f = d > A.ate;
+  const sit = f ? "fora do prazo" : d > HOJE ? "ainda não chegou" : d === HOJE ? "hoje" : "já passou";
+  return `<div class="dia${f ? " fora" : ""}"><div class="t">${fmtD(d)} <span>${dow(d)} · ${sit}</span></div>
+    <div class="n">${g.vis}<span style="font-size:18px;color:var(--muted)"> / ${g.ag}</span></div>
+    <div class="bar"><i style="width:${pct(g.vis, g.ag)}%"></i></div>
+    <div class="sub">${g.vis} visita${g.vis === 1 ? "" : "s"} de ${g.ag} agendamento${g.ag === 1 ? "" : "s"} · ${pct(g.vis, g.ag)}%</div></div>`;
+}).join("");
+
+let vista = "gr", filtroGR = "", ordem = "vis";
+function linhas(chave) {
+  const m = {};
+  if (chave === "nome") for (const c of A.base) m[c.nome] = {nome: c.nome, gv: c.gv, gr: c.gr, ag: 0, vis: 0, a: 0, n: 0, f: 0, itens: []};
+  for (const x of A.ag) {
+    const k = x[chave];
+    const g = m[k] ||= {nome: k, gv: x.gv, gr: x.gr, ag: 0, vis: 0, a: 0, n: 0, f: 0, itens: [], cor: new Set()};
+    const st = status(x);
+    if (st === "f") g.f++; else { g.ag++; if (st === "v") g.vis++; if (st === "a") g.a++; if (st === "n") g.n++; }
+    g.itens.push(x);
+    if (g.cor) g.cor.add(x.nome);
+  }
+  let l = Object.values(m);
+  if (chave === "nome" && filtroGR) l = l.filter(g => g.gr === filtroGR);
+  if (chave === "nome") l = l.filter(g => g.ag || g.f);
+  const k = {vis: (a, b) => b.vis - a.vis || pct(b.vis, b.ag) - pct(a.vis, a.ag) || b.ag - a.ag,
+             conv: (a, b) => pct(b.vis, b.ag) - pct(a.vis, a.ag) || b.vis - a.vis || b.ag - a.ag,
+             ag: (a, b) => b.ag - a.ag || b.vis - a.vis,
+             a: (a, b) => b.a - a.a || b.ag - a.ag,
+             n: (a, b) => b.n - a.n || b.ag - a.ag}[ordem];
+  l.sort((a, b) => k(a, b) || a.nome.localeCompare(b.nome));
+  return l;
+}
+const rot = (chave, g) => chave === "gr" ? (GR_NOME[g.nome] || g.nome)
+  : chave === "gv" ? `${esc(g.nome)}<span class="sm">GR ${esc(GR_NOME[g.gr] || g.gr)}</span>`
+  : `${esc(curto(g.nome))}<span class="sm">${esc(g.gv)} · ${esc(GR_NOME[g.gr] || g.gr)}</span>`;
+function desenha() {
+  const chave = vista, l = linhas(chave);
+  const cols = [["ag", "Agend."], ["vis", "Visitas"], ["conv", "Conversão"], ["a", "Vão acontecer"], ["n", "Sem visita"]];
+  document.getElementById("th").innerHTML = `<tr><th>${{gr: "GR", gv: "GV", nome: "Corretor"}[chave]}</th>` +
+    cols.map(([k, t]) => `<th data-o="${k}">${t}${ordem === k ? " ↓" : ""}</th>`).join("") +
+    (chave === "nome" ? `<th style="text-align:left;cursor:default">Agendamentos</th>` : `<th>Corretores</th>`) + `</tr>`;
+  const tot = {ag: 0, vis: 0, a: 0, n: 0};
+  const corpo = l.map(g => {
+    for (const k in tot) tot[k] += g[k];
+    const p = pct(g.vis, g.ag);
+    const extra = chave === "nome"
+      ? `<td style="text-align:left"><div class="dots">${g.itens.map(x => { const st = status(x); return `<span class="dot ${st === "v" ? "v" : st === "a" ? "a" : st === "n" ? "n" : "f"}">${fmtD(x.data)}${st === "v" ? " ✓" : st === "n" ? " ✗" : ""}</span>`; }).join("")}</div></td>`
+      : `<td>${g.cor.size}</td>`;
+    return `<tr><td><span class="nm">${rot(chave, g)}</span></td><td>${g.ag}</td><td><b>${g.vis}</b></td>
+      <td><span class="conv"><span class="mini"><i style="width:${p}%"></i></span>${p}%</span></td><td>${g.a}</td><td>${g.n}</td>${extra}</tr>`;
+  }).join("");
+  const pt = pct(tot.vis, tot.ag);
+  document.getElementById("tb").innerHTML = corpo + `<tr class="total"><td>Total</td><td>${tot.ag}</td><td>${tot.vis}</td><td>${pt}%</td><td>${tot.a}</td><td>${tot.n}</td><td></td></tr>`;
+  document.querySelectorAll("#th th[data-o]").forEach(th => th.onclick = () => { ordem = th.dataset.o; desenha(); });
+  const f = document.getElementById("filtro"); f.hidden = chave !== "nome";
+  document.getElementById("leg").hidden = chave !== "nome";
+  f.innerHTML = [["", "Todos"], ["Takeashi", "Take"], ["Patricia", "Paty"], ["Gustavo", "Gustavo"]]
+    .map(([k, t]) => `<button data-g="${k}" aria-pressed="${filtroGR === k}">${t}</button>`).join("");
+  f.querySelectorAll("button").forEach(b => b.onclick = () => { filtroGR = b.dataset.g; desenha(); });
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  vista = b.dataset.v; document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b)); desenha();
+});
+desenha();
+document.getElementById("nota").textContent =
+  `"Virou visita" vem da coluna Visita Realizada da aba Agendamentos, que às vezes é marcada algumas horas depois da visita. ` +
+  `Só aparecem corretor, equipe e data — nada do cliente. Atualiza junto com o placar do corujão; a página se recarrega sozinha a cada 5 minutos.`;
+setTimeout(() => location.reload(), 5 * 60 * 1000);
+</script>
+</body>
+</html>
