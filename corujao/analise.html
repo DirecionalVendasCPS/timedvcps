@@ -101,10 +101,16 @@ td .nm{font-weight:600} td .sm{display:block;font-size:12px;color:var(--muted);f
 <div class="wrap" id="conteudo" hidden>
   <header>
     <a class="voltar" href="./">← Placar do Corujão</a>
-    <div class="eyebrow">Direcional Vendas · Campinas · Corujão de <span id="dia">—</span></div>
+    <div class="eyebrow">Direcional Vendas · Campinas · <span id="dia">—</span></div>
     <h1>Análises do <span>Corujão</span></h1>
     <div class="upd">Agendamentos x visitas · dados da planilha até <b id="refresh">—</b></div>
   </header>
+
+  <section><h2>Corujões de fim de semana</h2>
+    <div class="tabs" role="group" aria-label="Escolha o corujão" id="escolha"></div>
+    <div style="height:12px"></div>
+    <div class="tbl"><table id="comp"></table></div>
+  </section>
 
   <div class="regra" id="regra"></div>
   <div class="kpis" id="kpis"></div>
@@ -142,7 +148,8 @@ document.getElementById("lock-form").addEventListener("submit", async e => {
 try { if (sessionStorage.getItem("analise_ok") === SENHA_HASH) liberar(); } catch (x) {}
 if (document.getElementById("conteudo").hidden) document.getElementById("senha").focus();
 
-const A = ANALISE;
+let A = ANALISES[0];
+{ const h = decodeURIComponent(location.hash.slice(1)); const f = ANALISES.find(x => x.chave === h); if (f) A = f; }
 const fmtD = iso => iso.slice(8,10) + "/" + iso.slice(5,7);
 const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const dow = iso => DIAS[new Date(iso + "T12:00:00").getDay()];
@@ -154,10 +161,12 @@ const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 const HOJE = new Intl.DateTimeFormat("en-CA", {timeZone: "America/Sao_Paulo"}).format(new Date());
 const status = x => x.data > A.ate ? "f" : x.vis ? "v" : x.data >= HOJE ? "a" : "n";
 
-document.getElementById("dia").textContent = fmtD(A.dia);
+const diasTxt = x => x.dias.map(fmtD).join(" + ");
+function topo() {
+document.getElementById("dia").textContent = A.rotulo;
 document.getElementById("refresh").textContent = A.refresh;
 document.getElementById("regra").innerHTML =
-  `Só os <b>agendamentos criados no corujão (${fmtD(A.dia)})</b>, com visita marcada <b>até ${dow(A.ate)} ${fmtD(A.ate)}</b>. ` +
+  `Só os <b>agendamentos criados no corujão (${diasTxt(A)})</b>, com visita marcada <b>até ${dow(A.ate)} ${fmtD(A.ate)}</b>. ` +
   `Para cada um: <b>virou visita?</b> (coluna "Visita Realizada" da planilha). Conversão = visitas realizadas ÷ agendamentos válidos.`;
 
 const val = A.ag.filter(x => x.data <= A.ate), fora = A.ag.filter(x => x.data > A.ate);
@@ -181,11 +190,12 @@ document.getElementById("dias").innerHTML = Object.keys(porDia).sort().map(d => 
     <div class="bar"><i style="width:${pct(g.vis, g.ag)}%"></i></div>
     <div class="sub">${g.vis} visita${g.vis === 1 ? "" : "s"} de ${g.ag} agendamento${g.ag === 1 ? "" : "s"} · ${pct(g.vis, g.ag)}%</div></div>`;
 }).join("");
+}
 
 let vista = "gr", filtroGR = "", ordem = "vis";
 function linhas(chave) {
   const m = {};
-  if (chave === "nome") for (const c of A.base) m[c.nome] = {nome: c.nome, gv: c.gv, gr: c.gr, ag: 0, vis: 0, a: 0, n: 0, f: 0, itens: []};
+  if (chave === "nome") for (const c of BASE) m[c.nome] = {nome: c.nome, gv: c.gv, gr: c.gr, ag: 0, vis: 0, a: 0, n: 0, f: 0, itens: []};
   for (const x of A.ag) {
     const k = x[chave];
     const g = m[k] ||= {nome: k, gv: x.gv, gr: x.gr, ag: 0, vis: 0, a: 0, n: 0, f: 0, itens: [], cor: new Set()};
@@ -236,10 +246,21 @@ function desenha() {
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
   vista = b.dataset.v; document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b)); desenha();
 });
-desenha();
+function comparativo() {
+  const lin = ANALISES.map(x => { const v = x.ag.filter(y => y.data <= x.ate); const vis = v.filter(y => y.vis).length;
+    const fut = v.filter(y => !y.vis && y.data >= HOJE).length; return {x, n: v.length, vis, fut}; });
+  document.getElementById("comp").innerHTML = `<thead><tr><th>Corujão</th><th>Agend. válidos</th><th>Visitas</th><th>Conversão</th><th>Ainda vão acontecer</th></tr></thead><tbody>` +
+    lin.map(({x, n, vis, fut}) => { const p = pct(vis, n); return `<tr${x === A ? ' class="total"' : ""}><td><span class="nm">${esc(x.rotulo)}</span><span class="sm">visitas até ${dow(x.ate)} ${fmtD(x.ate)}</span></td><td>${n}</td><td><b>${vis}</b></td>
+      <td><span class="conv"><span class="mini"><i style="width:${p}%"></i></span>${p}%</span></td><td>${fut}</td></tr>`; }).join("") + `</tbody>`;
+  document.getElementById("escolha").innerHTML = ANALISES.map(x => `<button data-c="${esc(x.chave)}" aria-pressed="${x === A}">${esc(diasTxt(x))}</button>`).join("");
+  document.querySelectorAll("#escolha button").forEach(b => b.onclick = () => {
+    A = ANALISES.find(x => x.chave === b.dataset.c); history.replaceState(null, "", "#" + A.chave); tudo(); });
+}
+function tudo() { comparativo(); topo(); desenha(); }
+tudo();
 document.getElementById("nota").textContent =
   `"Virou visita" vem da coluna Visita Realizada da aba Agendamentos, que às vezes é marcada algumas horas depois da visita. ` +
-  `Só aparecem corretor, equipe e data — nada do cliente. Atualiza junto com o placar do corujão; a página se recarrega sozinha a cada 5 minutos.`;
+  `Só aparecem corretor, equipe e data — nada do cliente. Mostra só os corujões de fim de semana. Atualiza junto com o placar do corujão; a página se recarrega sozinha a cada 5 minutos.`;
 setTimeout(() => location.reload(), 5 * 60 * 1000);
 </script>
 </body>
