@@ -84,7 +84,9 @@ td .nm{font-weight:600} td .sm{display:block;font-size:12px;color:var(--muted);f
 .dia .t{font-weight:700} .dia .t span{color:var(--muted);font-weight:500;font-size:13px}
 .dia .n{font-family:var(--display);font-weight:900;font-size:32px;line-height:1}
 .dia.fora{opacity:.6}
-.geral-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:#8fb8ff;color:#0b1630;font-weight:700;font-size:13px;text-decoration:none;padding:6px 12px;border-radius:99px}
+header{position:relative}
+.geral-btn{position:absolute;top:50%;right:0;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;background:#8fb8ff;color:#0b1630;font-weight:700;font-size:13px;text-decoration:none;padding:6px 12px;border-radius:99px}
+@media (max-width:640px){.geral-btn{position:static;transform:none;margin-top:12px}}
 #pordia{display:flex;flex-direction:column;gap:26px}
 #comp tbody tr{cursor:pointer}
 #comp tbody tr:hover td{background:#16295a}
