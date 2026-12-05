@@ -59,7 +59,7 @@ tr.sel td{background:#16295a}
 .mini{display:inline-flex;width:120px;height:9px;border-radius:99px;overflow:hidden;background:#0b1630;vertical-align:middle;margin-right:8px}
 .mini i{display:block;height:100%}
 .tbl{overflow:auto}
-@media (max-width:600px){#mes .mini{display:none}#mes th:nth-child(5),#mes td:nth-child(5){display:none}#mes th,#mes td{padding:8px 5px;font-size:13px}#mes th{font-size:10px;letter-spacing:.02em;white-space:normal}}
+@media (max-width:600px){#mes .mini{display:none}#mes th:nth-child(5),#mes td:nth-child(5){display:none}#mes{table-layout:fixed}#mes th:first-child{width:31%}#mes td:first-child{overflow-wrap:normal}#mes th,#mes td{padding:8px 4px;font-size:13px;white-space:normal;overflow-wrap:anywhere}#mes th{font-size:10px;letter-spacing:.02em;white-space:normal}}
 .listas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:700px){.listas{grid-template-columns:1fr}}
 .lista{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:4px solid var(--line)}
