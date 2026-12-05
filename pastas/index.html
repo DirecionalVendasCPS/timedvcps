@@ -17,7 +17,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
 body{background:radial-gradient(1100px 480px at 50% -10%, rgba(255,182,39,.10), transparent 60%),var(--bg);min-height:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:26px}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:26px}
 a.voltar{color:var(--muted);font-size:13px;text-decoration:none}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:6px}
 h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,56px);line-height:.95;margin:6px 0 0;letter-spacing:.01em;text-transform:uppercase}
@@ -69,6 +69,19 @@ tr.sel td{background:#16295a}
 .lista li:last-child{border-bottom:none}
 .lista li span{color:var(--muted);font-size:13px}
 .vazio{color:var(--muted);font-size:14px}
+.parte{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:4px solid var(--line)}
+.parte.ok{border-top-color:var(--ok)} .parte.bad{border-top-color:var(--bad)} .parte.wait{border-top-color:var(--wait)} .parte.draft{border-top-color:var(--draft)}
+.parte h3{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
+.parte .tbl{max-height:620px;overflow:auto}
+.parte table{font-size:13px}
+.parte th{position:sticky;top:0;background:var(--panel);z-index:1}
+.parte td,.parte th{text-align:left;text-transform:none}
+.parte td.n,.parte th.n{text-align:right;font-variant-numeric:tabular-nums}
+.parte td.ac{font-weight:700}
+.parte td.sm{color:var(--muted);font-size:12px;max-width:220px;white-space:normal}
+.busca{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:500 15px var(--body);padding:10px 14px;margin-bottom:12px}
+.busca:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.partes{display:flex;flex-direction:column;gap:16px}
 footer{font-size:13px;color:var(--muted);line-height:1.5}
 </style>
 </head>
@@ -102,16 +115,20 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
 
   <section>
     <h2 id="lt">Pastas do período</h2>
-    <div class="listas" id="listas"></div>
+    <input class="busca" id="busca" type="search" placeholder="Filtrar por corretor, equipe, empreendimento, FID ou AC" aria-label="Filtrar pastas">
+    <div class="partes" id="listas"></div>
   </section>
 
-  <footer>Só aparecem o número da avaliação (coluna B), a data de criação e o status da análise do banco — nada do cliente.
+  <footer>Dados da aba Pastas sem o nome do cliente e sem a justificativa.
     Percentual de aprovação = aprovadas ÷ (aprovadas + reprovadas); rascunhos e pastas ainda em análise ficam fora da conta.
     Pastas sem status na planilha contam como rascunho.</footer>
 </div>
 <script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
-const D = PASTAS.pastas.map(([data, ac, s]) => ({data, ac, s}));
+const D = PASTAS.pastas.map(([data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin]) => ({data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin}));
+const brl = v => v == null || v === 0 ? "—" : v.toLocaleString("pt-BR", {style: "currency", currency: "BRL", maximumFractionDigits: 0});
+const curtoCorr = t => { t = String(t || ""); const m = /^(.*?\))/.exec(t); return m ? m[1] : t.split(" ").slice(0, 3).join(" "); };
+const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const nomeMes = ym => MESES[+ym.slice(5, 7) - 1] + (ym.slice(0, 4) !== "2026" ? "/" + ym.slice(2, 4) : "");
 const fmt = iso => iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4);
@@ -154,12 +171,20 @@ function tudo() {
   $("mes").querySelectorAll("tbody tr").forEach((tr, i) => { tr.style.cursor = "pointer"; tr.onclick = () => { sel = i < yms.length ? yms[i] : ""; tudo(); }; });
 
   $("lt").textContent = "Pastas " + (sel ? "de " + nomeMes(sel) : "de todos os meses");
-  const bloco = (cls, tit, s) => { const l = L.filter(p => p.s === s);
-    return `<div class="lista ${cls}"><h3><span>${tit}</span><span>${l.length}</span></h3>` +
-      (l.length ? `<ul>${l.map(p => `<li><b>${p.ac}</b><span>${fmt(p.data)}</span></li>`).join("")}</ul>` : `<p class="vazio">Nenhuma.</p>`) + `</div>`; };
-  $("listas").innerHTML = bloco("ok", "Aprovadas", "A") + bloco("bad", "Reprovadas", "R") +
-    (c.E ? bloco("wait", "Enviadas p/ análise", "E") : "") + (c.X ? bloco("", "Rascunho / sem status", "X") : "");
+  listas(L, c);
 }
+function listas(L, c) {
+  const f = ($("busca").value || "").trim().toLowerCase();
+  const casa = p => !f || [p.ac, p.fid, p.imob, p.cor, p.emp, p.corr].join(" ").toLowerCase().includes(f);
+  const bloco = (cls, tit, s) => { const l = L.filter(p => p.s === s && casa(p));
+    return `<div class="parte ${cls}"><h3><span>${tit}</span><span>${l.length}</span></h3>` +
+      (l.length ? `<div class="tbl"><table><thead><tr><th>Data</th><th>AC</th><th>FID</th><th>Imobiliária</th><th>Corretor</th><th>Empreendimento</th><th>Correspondente</th><th class="n">Valor compra e venda</th><th class="n">Renda apurada</th><th class="n">Financiamento</th></tr></thead><tbody>` +
+        l.map(p => `<tr><td>${fmt(p.data)}</td><td class="ac">${esc(p.ac)}</td><td>${esc(p.fid) || "—"}</td><td>${esc(p.imob)}</td><td>${esc(p.cor)}</td><td>${esc(p.emp)}</td><td class="sm" title="${esc(p.corr)}">${esc(curtoCorr(p.corr))}</td><td class="n">${brl(p.vv)}</td><td class="n">${brl(p.renda)}</td><td class="n">${brl(p.fin)}</td></tr>`).join("") +
+        `</tbody></table></div>` : `<p class="vazio">Nenhuma.</p>`) + `</div>`; };
+  $("listas").innerHTML = bloco("ok", "Aprovadas", "A") + bloco("bad", "Reprovadas", "R") +
+    (c.E ? bloco("wait", "Enviadas p/ análise", "E") : "") + (c.X ? bloco("draft", "Rascunho / sem status", "X") : "");
+}
+$("busca").addEventListener("input", () => { const L = sel ? D.filter(p => p.data.startsWith(sel)) : D; listas(L, conta(L)); });
 tudo();
 </script>
 </body>

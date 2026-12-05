@@ -1,9 +1,16 @@
 # Pastas (AC): gera pastas/dados.js a partir da aba "Pastas" (pedido de 05/12/2026 17:10).
 # uso (na raiz do repo): python3 tools/pastas_atualizar.py "DD/MM/AAAA HH:MM" < pastas.txt
-# pastas.txt = uma linha por pasta: "d/m/aaaa|AC-xxxxxxxx|Status Análise Banco"
-#   = colunas A (Data de criação), B (Nome da Avaliação de crédito) e Q (Status Análise Banco).
-# NUNCA ler/publicar a coluna D (nome do cliente) nem outras colunas com dados pessoais.
+# pastas.txt = uma linha por pasta: "d/m/aaaa|AC-xxxxxxxx|Status|FID|Imobiliária|Corretor|Empreendimento|Correspondente"
+#   = colunas A, B, Q, C, E, F, G, H da aba Pastas, + "|Valor compra e venda|Renda Apurada|Valor do Financiamento" (J, K, L).
+# Pedido de 05/12 17:26-17:27: todas as colunas C–L menos a D (nome do cliente) e a I (justificativa).
+# NUNCA ler/publicar a coluna D (nome do cliente) nem a I (justificativa).
 import re, sys, json
+def num(v):
+    v = (v or '').strip().replace('R$', '').replace(' ', '')
+    if not v: return None
+    if ',' in v: v = v.replace('.', '').replace(',', '.')
+    try: return round(float(v), 2)
+    except ValueError: return None
 lin = []
 for l in sys.stdin.read().splitlines():
     p = l.strip().split('|')
@@ -16,10 +23,14 @@ for l in sys.stdin.read().splitlines():
     elif 'reprov' in st: s = 'R'
     elif 'rascunho' in st or not st: s = 'X'   # sem status na planilha conta como rascunho
     else: s = 'E'                              # enviado / em análise
-    lin.append([f'{y}-{int(mo):02d}-{int(d):02d}', p[1].strip(), s])
+    x = (p + [''] * 11)[3:11]
+    imob = re.sub(r'^DIRECIONAL VENDAS SPI\s*[–-]\s*EQUIPE\s+', 'Equipe ', x[1].strip(), flags=re.I)
+    imob = ' '.join(w.capitalize() if w.isupper() else w for w in imob.split())
+    cor = ' '.join(w.capitalize() if w.isupper() and len(w) > 2 else (w.lower() if w.isupper() else w) for w in x[2].split())
+    lin.append([f'{y}-{int(mo):02d}-{int(d):02d}', p[1].strip(), s, x[0].strip(), imob, cor, x[3].strip(), x[4].strip(), num(x[5]), num(x[6]), num(x[7])])
 lin.sort(key=lambda x: (x[0], x[1]), reverse=True)
 out = {'atualizado': sys.argv[1], 'pastas': lin}
-open('pastas/dados.js', 'w').write('// gerado por tools/pastas_atualizar.py — não editar à mão (só data, número da AC e status)\n'
+open('pastas/dados.js', 'w').write('// gerado por tools/pastas_atualizar.py — não editar à mão (só dados internos: AC, FID, equipe, corretor, empreendimento, correspondente; nada do cliente)\n'
                                    'const PASTAS = ' + json.dumps(out, ensure_ascii=False) + ';\n')
 from collections import Counter
 print('pastas', len(lin), dict(Counter(x[2] for x in lin)))
