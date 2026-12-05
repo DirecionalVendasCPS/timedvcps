@@ -342,3 +342,10 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - 04/12 09:58: os botões (🏆 GVs × GRs e 📊 Análises) saíram do canto fixo (cobriam o "Atualizar") e viraram uma barrinha pequena no topo da página, à direita. Cada placar de corujão de fim de semana (05, 12, 19, 26, 27/11 e o atual) tem o seu 📊 Análises, que abre `analise.html?c=AAAA-MM-DD` mostrando SÓ aquele corujão (sem os botões de troca e sem o comparativo; 26 e 27/11 abrem o 26+27). O do placar atual usa DADOS.dia sozinho. Corujão de 10/11: sem botão (usuário ainda vai decidir). Ao arquivar um corujão, manter a barrinha com o 📊 (o 🏆 só no atual).
 - 04/12 10:09: a análise de cada dia (`analise.html?c=…`) NÃO mostra comparativo nem botões de dias; tem o botão "📊 Análise geral". A Análise geral (`analise.html` sem ?c) mostra só a lista dos corujões de fim de semana, do mais recente para o mais antigo; tocar numa linha abre a análise daquele corujão.
 - 04/12 16:48: calendário ganhou janeiro/2027 (botão "Jan/27"). Os meses abertos ficam na lista `CAL` em calendario/index.html; para abrir fev/2027 etc., acrescentar lá. A escala de GR aos domingos continua o rodízio Paty → Take → Guga.
+
+## Pastas (AC) — pedido de 05/12/2026 17:10
+- Página `pastas/` (painel na página inicial no lugar do Contador de Vendas; o contador desceu para a linha de baixo).
+- Fonte: aba **Pastas**, SÓ colunas A (data), B (Nome da Avaliação de crédito = AC-xxxx) e Q (Status Análise Banco). NUNCA ler/publicar D (nome do cliente) nem J–O (valores, renda) nem I (justificativa).
+- Como ler tudo de uma vez: `get_spreadsheet` com includeGridData, ranges ["Pastas!A1:B1000","Pastas!Q1:Q1000"] e fields ["sheets.data.rowData.values.formattedValue"] (o resultado vai para arquivo) → linhas "d/m/aaaa|AC-...|status" → `python3 tools/pastas_atualizar.py "DD/MM/AAAA HH:MM" < pastas.txt` → pastas/dados.js.
+- Status: "Análise aprovada" = aprovada; "Análise reprovada" = reprovada; "rascunho" ou vazio = rascunho; qualquer outro (enviado/em análise) = enviado p/ análise. % aprovação = A ÷ (A + R).
+- Atualizar em toda rodada automática (junto com o bloco PAS).

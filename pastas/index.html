@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Pastas (AC)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Pastas (AC): status da análise de crédito; só o número da AC, a data e o status (nada do cliente) */
+:root{--bg:#0b1630;--panel:#12224a;--line:#22376b;--ink:#eef2fb;--muted:#93a3c8;--accent:#ffb627;--ok:#3ddc97;--bad:#ff6b81;--wait:#8fb8ff;--draft:#c8b6ff;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
+body{background:radial-gradient(1100px 480px at 50% -10%, rgba(255,182,39,.10), transparent 60%),var(--bg);min-height:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:26px}
+a.voltar{color:var(--muted);font-size:13px;text-decoration:none}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:6px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,56px);line-height:.95;margin:6px 0 0;letter-spacing:.01em;text-transform:uppercase}
+h1 span{color:var(--accent)}
+.upd{font-size:13px;color:var(--muted);margin-top:8px}
+.upd b{color:var(--ink)}
+h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 14px;font:600 14px var(--body);cursor:pointer;text-transform:capitalize}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#1b1300}
+.chips button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi.total{grid-column:1 / -1}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-top:4px solid var(--line)}
+.kpi .v{font-family:var(--display);font-weight:900;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--muted);margin-top:6px}
+.kpi.draft{border-top-color:var(--draft)} .kpi.draft .v{color:var(--draft)}
+.kpi.wait{border-top-color:var(--wait)} .kpi.wait .v{color:var(--wait)}
+.kpi.bad{border-top-color:var(--bad)} .kpi.bad .v{color:var(--bad)}
+.kpi.ok{border-top-color:var(--ok)} .kpi.ok .v{color:var(--ok)}
+.kpi.total{border-top-color:var(--accent)} .kpi.total .v{color:var(--accent)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.taxa{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.taxa .big{font-family:var(--display);font-weight:900;font-size:56px;line-height:1;color:var(--ok)}
+.taxa .big.r{color:var(--bad)}
+.taxa .t{color:var(--muted);font-size:14px}
+.split{display:flex;height:22px;border-radius:99px;overflow:hidden;background:#0b1630}
+.split i{display:block;height:100%}
+.split .a{background:var(--ok)} .split .r{background:var(--bad)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+.leg b{color:var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left;text-transform:capitalize}
+tr:last-child td{border-bottom:none}
+tr.sel td{background:#16295a}
+.mini{display:inline-flex;width:120px;height:9px;border-radius:99px;overflow:hidden;background:#0b1630;vertical-align:middle;margin-right:8px}
+.mini i{display:block;height:100%}
+.tbl{overflow:auto}
+.listas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.listas{grid-template-columns:1fr}}
+.lista{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:4px solid var(--line)}
+.lista.ok{border-top-color:var(--ok)} .lista.bad{border-top-color:var(--bad)} .lista.wait{border-top-color:var(--wait)}
+.lista h3{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 10px;display:flex;justify-content:space-between}
+.lista ul{list-style:none;margin:0;padding:0;max-height:520px;overflow:auto}
+.lista li{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid #1b2f5e;font-variant-numeric:tabular-nums}
+.lista li:last-child{border-bottom:none}
+.lista li span{color:var(--muted);font-size:13px}
+.vazio{color:var(--muted);font-size:14px}
+footer{font-size:13px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="voltar" href="../">← Direcional Vendas CPS</a>
+    <div class="eyebrow">Direcional Vendas · Campinas · Avaliações de crédito</div>
+    <h1>Pastas <span>(AC)</span></h1>
+    <div class="upd">Dados da planilha (aba Pastas) até <b id="upd">—</b></div>
+  </header>
+
+  <section>
+    <h2>Período</h2>
+    <div class="chips" id="meses" role="group" aria-label="Escolha o período"></div>
+  </section>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="box">
+    <h2>Aprovadas x reprovadas</h2>
+    <div class="taxa" id="taxa"></div>
+    <div class="split" id="split"></div>
+    <div class="leg" id="leg"></div>
+  </section>
+
+  <section class="box">
+    <h2>Mês a mês</h2>
+    <div class="tbl"><table id="mes"></table></div>
+  </section>
+
+  <section>
+    <h2 id="lt">Pastas do período</h2>
+    <div class="listas" id="listas"></div>
+  </section>
+
+  <footer>Só aparecem o número da avaliação (coluna B), a data de criação e o status da análise do banco — nada do cliente.
+    Percentual de aprovação = aprovadas ÷ (aprovadas + reprovadas); rascunhos e pastas ainda em análise ficam fora da conta.
+    Pastas sem status na planilha contam como rascunho.</footer>
+</div>
+<script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script>')</script>
+<script>
+const D = PASTAS.pastas.map(([data, ac, s]) => ({data, ac, s}));
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const nomeMes = ym => MESES[+ym.slice(5, 7) - 1] + (ym.slice(0, 4) !== "2026" ? "/" + ym.slice(2, 4) : "");
+const fmt = iso => iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4);
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const $ = id => document.getElementById(id);
+const conta = l => { const c = {X: 0, E: 0, R: 0, A: 0}; l.forEach(p => c[p.s]++); c.T = l.length; return c; };
+$("upd").textContent = PASTAS.atualizado;
+
+const yms = [...new Set(D.map(p => p.data.slice(0, 7)))].sort().reverse();
+let sel = "";
+{ const h = location.hash.slice(1); if (h === "todos" || yms.includes(h)) sel = h === "todos" ? "" : h; }
+
+function chips() {
+  $("meses").innerHTML = [["", "Todos"], ...yms.map(m => [m, nomeMes(m)])]
+    .map(([k, t]) => `<button data-m="${k}" aria-pressed="${k === sel}">${t}</button>`).join("");
+  $("meses").querySelectorAll("button").forEach(b => b.onclick = () => {
+    sel = b.dataset.m; try { history.replaceState(null, "", "#" + (sel || "todos")); } catch (e) {} tudo(); });
+}
+function tudo() {
+  chips();
+  const L = sel ? D.filter(p => p.data.startsWith(sel)) : D;
+  const c = conta(L);
+  $("kpis").innerHTML = [["draft", c.X, "Rascunho"], ["wait", c.E, "Enviado p/ análise"], ["bad", c.R, "Reprovadas"], ["ok", c.A, "Aprovadas"], ["total", c.T, "Total"]]
+    .map(([k, v, l]) => `<div class="kpi ${k}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  const dec = c.A + c.R, pa = pct(c.A, dec), pr = dec ? 100 - pa : 0;
+  $("taxa").innerHTML = dec
+    ? `<span class="big">${pa}%</span><span class="t">aprovadas</span><span class="big r">${pr}%</span><span class="t">reprovadas · de ${dec} pasta${dec === 1 ? "" : "s"} já analisada${dec === 1 ? "" : "s"}${sel ? " em " + nomeMes(sel) : ""}</span>`
+    : `<span class="t">Nenhuma pasta analisada${sel ? " em " + nomeMes(sel) : ""}.</span>`;
+  $("split").innerHTML = dec ? `<i class="a" style="width:${pa}%"></i><i class="r" style="width:${pr}%"></i>` : "";
+  $("leg").innerHTML = `<span><i class="dot" style="background:var(--ok)"></i>Aprovadas <b>${c.A}</b></span><span><i class="dot" style="background:var(--bad)"></i>Reprovadas <b>${c.R}</b></span>` +
+    (c.X + c.E ? `<span>Fora da conta: rascunho <b>${c.X}</b> · em análise <b>${c.E}</b></span>` : "");
+
+  const linhas = yms.map(m => { const k = conta(D.filter(p => p.data.startsWith(m))); return {m, ...k}; });
+  const tot = conta(D);
+  const linha = (rot, k, cls) => { const d = k.A + k.R, p = pct(k.A, d);
+    return `<tr class="${cls}"><td>${rot}</td><td>${k.T}</td><td>${k.A}</td><td>${k.R}</td><td>${k.X + k.E}</td>
+      <td><span class="mini"><i style="width:${p}%;background:var(--ok)"></i><i style="width:${d ? 100 - p : 0}%;background:var(--bad)"></i></span>${d ? p + "%" : "—"}</td></tr>`; };
+  $("mes").innerHTML = `<thead><tr><th>Mês</th><th>Total</th><th>Aprovadas</th><th>Reprovadas</th><th>Rascunho / análise</th><th>% aprovação</th></tr></thead><tbody>` +
+    linhas.map(k => linha(nomeMes(k.m), k, k.m === sel ? "sel" : "")).join("") + linha("Total", tot, sel ? "" : "sel") + `</tbody>`;
+  $("mes").querySelectorAll("tbody tr").forEach((tr, i) => { tr.style.cursor = "pointer"; tr.onclick = () => { sel = i < yms.length ? yms[i] : ""; tudo(); }; });
+
+  $("lt").textContent = "Pastas " + (sel ? "de " + nomeMes(sel) : "de todos os meses");
+  const bloco = (cls, tit, s) => { const l = L.filter(p => p.s === s);
+    return `<div class="lista ${cls}"><h3><span>${tit}</span><span>${l.length}</span></h3>` +
+      (l.length ? `<ul>${l.map(p => `<li><b>${p.ac}</b><span>${fmt(p.data)}</span></li>`).join("")}</ul>` : `<p class="vazio">Nenhuma.</p>`) + `</div>`; };
+  $("listas").innerHTML = bloco("ok", "Aprovadas", "A") + bloco("bad", "Reprovadas", "R") +
+    (c.E ? bloco("wait", "Enviadas p/ análise", "E") : "") + (c.X ? bloco("", "Rascunho / sem status", "X") : "");
+}
+tudo();
+</script>
+</body>
+</html>
