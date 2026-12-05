@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-03"
   ],
   "ate": "2026-12-06",
-  "refresh": "05/12/2026 13:49",
+  "refresh": "05/12/2026 16:59",
   "ag": [
    {
     "nome": "Claudio Sena Borges",
@@ -64,7 +64,7 @@ const ANALISES = [
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-04",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Fabio Carlo da Silva",
@@ -190,28 +190,28 @@ const ANALISES = [
     "gv": "Aldinei",
     "gr": "Takeashi",
     "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Ana Luiza Martins",
+    "gv": "Aldinei",
+    "gr": "Takeashi",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Ana Luiza Martins",
+    "gv": "Aldinei",
+    "gr": "Takeashi",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Ana Luiza Martins",
+    "gv": "Aldinei",
+    "gr": "Takeashi",
+    "data": "2026-12-05",
     "vis": true
-   },
-   {
-    "nome": "Ana Luiza Martins",
-    "gv": "Aldinei",
-    "gr": "Takeashi",
-    "data": "2026-12-05",
-    "vis": false
-   },
-   {
-    "nome": "Ana Luiza Martins",
-    "gv": "Aldinei",
-    "gr": "Takeashi",
-    "data": "2026-12-05",
-    "vis": false
-   },
-   {
-    "nome": "Ana Luiza Martins",
-    "gv": "Aldinei",
-    "gr": "Takeashi",
-    "data": "2026-12-05",
-    "vis": false
    },
    {
     "nome": "Antonio Duarte Lobo Neto",
@@ -253,63 +253,63 @@ const ANALISES = [
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-05",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-05",
     "vis": true
-   },
-   {
-    "nome": "Claudio Sena Borges",
-    "gv": "Mada",
-    "gr": "Patricia",
-    "data": "2026-12-05",
-    "vis": false
-   },
-   {
-    "nome": "Claudio Sena Borges",
-    "gv": "Mada",
-    "gr": "Patricia",
-    "data": "2026-12-05",
-    "vis": false
-   },
-   {
-    "nome": "Claudio Sena Borges",
-    "gv": "Mada",
-    "gr": "Patricia",
-    "data": "2026-12-05",
-    "vis": false
-   },
-   {
-    "nome": "Claudio Sena Borges",
-    "gv": "Mada",
-    "gr": "Patricia",
-    "data": "2026-12-05",
-    "vis": false
-   },
-   {
-    "nome": "Claudio Sena Borges",
-    "gv": "Mada",
-    "gr": "Patricia",
-    "data": "2026-12-05",
-    "vis": false
-   },
-   {
-    "nome": "Claudio Sena Borges",
-    "gv": "Mada",
-    "gr": "Patricia",
-    "data": "2026-12-05",
-    "vis": false
-   },
-   {
-    "nome": "Claudio Sena Borges",
-    "gv": "Mada",
-    "gr": "Patricia",
-    "data": "2026-12-05",
-    "vis": false
-   },
-   {
-    "nome": "Claudio Sena Borges",
-    "gv": "Mada",
-    "gr": "Patricia",
-    "data": "2026-12-05",
-    "vis": false
    },
    {
     "nome": "Ellen Cassia Pereira Cassemiro de Campos",
@@ -498,7 +498,7 @@ const ANALISES = [
     "gv": "Ícaro",
     "gr": "Takeashi",
     "data": "2026-12-05",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Luis Fernando Maestro",
