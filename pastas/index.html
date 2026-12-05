@@ -59,6 +59,7 @@ tr.sel td{background:#16295a}
 .mini{display:inline-flex;width:120px;height:9px;border-radius:99px;overflow:hidden;background:#0b1630;vertical-align:middle;margin-right:8px}
 .mini i{display:block;height:100%}
 .tbl{overflow:auto}
+@media (max-width:600px){#mes .mini{display:none}#mes th:nth-child(5),#mes td:nth-child(5){display:none}#mes th,#mes td{padding:8px 5px;font-size:13px}#mes th{font-size:10px;letter-spacing:.02em;white-space:normal}}
 .listas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:700px){.listas{grid-template-columns:1fr}}
 .lista{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:4px solid var(--line)}
@@ -72,13 +73,22 @@ tr.sel td{background:#16295a}
 .parte{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:4px solid var(--line)}
 .parte.ok{border-top-color:var(--ok)} .parte.bad{border-top-color:var(--bad)} .parte.wait{border-top-color:var(--wait)} .parte.draft{border-top-color:var(--draft)}
 .parte h3{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
-.parte .tbl{max-height:620px;overflow:auto}
-.parte table{font-size:13px}
+.parte .tbl{max-height:620px;overflow-y:auto;overflow-x:hidden}
+.parte table{font-size:13px;table-layout:fixed;width:100%}
+.parte td,.parte th{white-space:normal;padding:8px 6px;vertical-align:top;overflow-wrap:anywhere}
+.parte td small{display:block;color:var(--muted);font-size:11px;font-weight:400}
 .parte th{position:sticky;top:0;background:var(--panel);z-index:1}
 .parte td,.parte th{text-align:left;text-transform:none}
 .parte td.n,.parte th.n{text-align:right;font-variant-numeric:tabular-nums}
 .parte td.ac{font-weight:700}
-.parte td.sm{color:var(--muted);font-size:12px;max-width:220px;white-space:normal}
+.parte td.sm{color:var(--muted);font-size:12px}
+@media (max-width:760px){
+  .parte table,.parte tbody,.parte tr,.parte td{display:block;width:100%}
+  .parte thead{display:none}
+  .parte tr{border-bottom:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+  .parte td{border:none;padding:2px 0;text-align:left!important}
+  .parte td::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+}
 .busca{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:500 15px var(--body);padding:10px 14px;margin-bottom:12px}
 .busca:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .partes{display:flex;flex-direction:column;gap:16px}
@@ -127,7 +137,8 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
 <script>
 const D = PASTAS.pastas.map(([data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin]) => ({data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin}));
 const brl = v => v == null || v === 0 ? "—" : v.toLocaleString("pt-BR", {style: "currency", currency: "BRL", maximumFractionDigits: 0});
-const curtoCorr = t => { t = String(t || ""); const m = /^(.*?\))/.exec(t); return m ? m[1] : t.split(" ").slice(0, 3).join(" "); };
+const curtoCorr = t => { t = String(t || ""); if (/^direcional/i.test(t)) return "Direcional"; const m = /^(.*?\))/.exec(t); return m ? m[1] : t.split(" ").slice(0, 2).join(" "); };
+const mil = v => v == null || v === 0 ? "—" : v >= 1000 ? "R$ " + (v / 1000).toLocaleString("pt-BR", {maximumFractionDigits: 0}) + " mil" : brl(v);
 const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const nomeMes = ym => MESES[+ym.slice(5, 7) - 1] + (ym.slice(0, 4) !== "2026" ? "/" + ym.slice(2, 4) : "");
@@ -178,8 +189,8 @@ function listas(L, c) {
   const casa = p => !f || [p.ac, p.fid, p.imob, p.cor, p.emp, p.corr].join(" ").toLowerCase().includes(f);
   const bloco = (cls, tit, s) => { const l = L.filter(p => p.s === s && casa(p));
     return `<div class="parte ${cls}"><h3><span>${tit}</span><span>${l.length}</span></h3>` +
-      (l.length ? `<div class="tbl"><table><thead><tr><th>Data</th><th>AC</th><th>FID</th><th>Imobiliária</th><th>Corretor</th><th>Empreendimento</th><th>Correspondente</th><th class="n">Valor compra e venda</th><th class="n">Renda apurada</th><th class="n">Financiamento</th></tr></thead><tbody>` +
-        l.map(p => `<tr><td>${fmt(p.data)}</td><td class="ac">${esc(p.ac)}</td><td>${esc(p.fid) || "—"}</td><td>${esc(p.imob)}</td><td>${esc(p.cor)}</td><td>${esc(p.emp)}</td><td class="sm" title="${esc(p.corr)}">${esc(curtoCorr(p.corr))}</td><td class="n">${brl(p.vv)}</td><td class="n">${brl(p.renda)}</td><td class="n">${brl(p.fin)}</td></tr>`).join("") +
+      (l.length ? `<div class="tbl"><table><thead><tr><th style="width:13%">AC · data</th><th style="width:8%">FID</th><th style="width:13%">Imobiliária</th><th style="width:16%">Corretor</th><th style="width:13%">Empreendimento</th><th style="width:11%">Correspondente</th><th class="n" style="width:9%">Valor C&amp;V</th><th class="n" style="width:8%">Renda</th><th class="n" style="width:9%">Financ.</th></tr></thead><tbody>` +
+        l.map(p => `<tr><td class="ac" data-l="AC">${esc(p.ac)}<small>${fmt(p.data)}</small></td><td data-l="FID">${esc(p.fid) || "—"}</td><td data-l="Imobiliária">${esc(String(p.imob || "").replace(/^Equipe /, ""))}</td><td data-l="Corretor">${esc(p.cor)}</td><td data-l="Empreendimento">${esc(p.emp)}</td><td class="sm" data-l="Correspondente" title="${esc(p.corr)}">${esc(curtoCorr(p.corr))}</td><td class="n" data-l="Valor C&amp;V">${mil(p.vv)}</td><td class="n" data-l="Renda">${brl(p.renda)}</td><td class="n" data-l="Financ.">${mil(p.fin)}</td></tr>`).join("") +
         `</tbody></table></div>` : `<p class="vazio">Nenhuma.</p>`) + `</div>`; };
   $("listas").innerHTML = bloco("ok", "Aprovadas", "A") + bloco("bad", "Reprovadas", "R") +
     (c.E ? bloco("wait", "Enviadas p/ análise", "E") : "") + (c.X ? bloco("draft", "Rascunho / sem status", "X") : "");
