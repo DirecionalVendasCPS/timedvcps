@@ -21,7 +21,12 @@ for l in sys.stdin.read().splitlines():
     st = (p[2] if len(p) > 2 else '').strip().lower()
     if 'aprovad' in st and 'reprov' not in st: s = 'A'
     elif 'reprov' in st: s = 'R'
-    elif 'rascunho' in st or not st: s = 'X'   # sem status na planilha conta como rascunho
+    elif 'rascunho' in st: s = 'X'
+    elif not st:
+        # sem status: pasta recente (até 30 dias) = aguardando o banco (enviado p/ análise); antiga = rascunho
+        import datetime
+        ref = datetime.date(*map(int, reversed(re.match(r'(\d+)/(\d+)/(\d+)', sys.argv[1]).groups())))
+        s = 'E' if (ref - datetime.date(int(y), int(mo), int(d))).days <= 30 else 'X'
     else: s = 'E'                              # enviado / em análise
     x = (p + [''] * 11)[3:11]
     imob = re.sub(r'^DIRECIONAL VENDAS SPI\s*[–-]\s*EQUIPE\s+', 'Equipe ', x[1].strip(), flags=re.I)
