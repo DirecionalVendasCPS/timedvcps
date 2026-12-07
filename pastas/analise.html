@@ -134,6 +134,10 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
 .lock-box p{margin:0;color:var(--muted)}
 .lock-box input{background:#0f1d40;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:16px var(--body)}
 .lock-box button{background:var(--accent);color:var(--bg);border:none;border-radius:999px;padding:12px;font:700 15px var(--body);cursor:pointer}
+.sh{display:none}
+@media (max-width:600px){.lg{display:none}.sh{display:inline}#mes th{overflow-wrap:normal!important;word-break:normal}td.vd small{display:none!important}}
+td.vd b{color:var(--accent);font-size:15px}
+td.vd small{display:block;color:var(--muted);font-size:11px}
 .erro{color:var(--bad);font-size:14px;min-height:1em}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}}
@@ -184,7 +188,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
     <section class="box"><h2>Por corretor <small>(mais pastas primeiro)</small></h2><div class="tbl" style="max-height:560px;overflow-y:auto"><table class="rk" id="t-cor"></table></div></section>
   </div>
 
-  <footer>% aprovação = aprovadas ÷ (aprovadas + reprovadas); rascunhos e pastas em análise ficam fora da conta. Clique numa linha do mês a mês para usar o mês nos rankings. Sem nome do cliente e sem justificativa.</footer>
+  <footer>% aprovação = aprovadas ÷ (aprovadas + reprovadas). "Viraram venda" = pastas subidas no mês cujo FID aparece na aba Vendas (a venda pode ter sido no mês seguinte); rascunhos e pastas em análise ficam fora da conta. Clique numa linha do mês a mês para usar o mês nos rankings. Sem nome do cliente e sem justificativa.</footer>
 </div>
 <script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
@@ -201,14 +205,14 @@ document.getElementById("lock-form").addEventListener("submit", async e => {
 try { if (sessionStorage.getItem("analise_ok") === SENHA_HASH) liberar(); } catch (x) {}
 if (document.getElementById("conteudo").hidden) document.getElementById("senha").focus();
 
-const D = PASTAS.pastas.map(([data, ac, s, fid, imob, cor, emp, corr]) => ({data, ac, s, imob, cor, emp, corr}));
+const D = PASTAS.pastas.map(([data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin, venda]) => ({data, ac, s, imob, cor, emp, corr, venda: venda || ""}));
 const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const curtoCorr = t => { t = String(t || ""); if (!t) return "—"; if (/^direcional/i.test(t)) return "Direcional"; const m = /^(.*?\))/.exec(t); return m ? m[1] : t.split(" ").slice(0, 3).join(" "); };
 const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const nomeMes = ym => MESES[+ym.slice(5, 7) - 1] + (ym.slice(0, 4) !== "2026" ? "/" + ym.slice(2, 4) : "");
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 const $ = id => document.getElementById(id);
-const conta = l => { const c = {X: 0, E: 0, R: 0, A: 0}; l.forEach(p => c[p.s]++); c.T = l.length; return c; };
+const conta = l => { const c = {X: 0, E: 0, R: 0, A: 0, V: 0}; l.forEach(p => { c[p.s]++; if (p.venda) c.V++; }); c.T = l.length; return c; };
 $("upd").textContent = PASTAS.atualizado;
 const yms = [...new Set(D.map(p => p.data.slice(0, 7)))].sort().reverse();
 let sel = "";
@@ -225,8 +229,8 @@ function ranking(id, chave, rot) {
 function tudo() {
   $("meses").innerHTML = [["", "Todos"], ...yms.map(m => [m, nomeMes(m)])].map(([k, t]) => `<button data-m="${k}" aria-pressed="${k === sel}">${t}</button>`).join("");
   $("meses").querySelectorAll("button").forEach(b => b.onclick = () => { sel = b.dataset.m; try { history.replaceState(null, "", sel ? "#" + sel : location.pathname); } catch (e) {} tudo(); });
-  const linha = (rot, k, cls) => `<tr class="${cls}"><td>${rot}</td><td>${k.T}</td><td>${k.A}</td><td>${k.R}</td><td>${k.X + k.E}</td><td>${barra(k)}</td></tr>`;
-  $("mes").innerHTML = `<thead><tr><th>Mês</th><th>Total</th><th>Aprovadas</th><th>Reprovadas</th><th>Rascunho / análise</th><th>% aprovação</th></tr></thead><tbody>` +
+  const linha = (rot, k, cls) => `<tr class="${cls}"><td>${rot}</td><td>${k.T}</td><td>${k.A}</td><td>${k.R}</td><td>${k.X + k.E}</td><td>${barra(k)}</td><td class="vd">${k.V ? `<b>${k.V}</b><small>${pct(k.V, k.A)}% das aprov.</small>` : "—"}</td></tr>`;
+  $("mes").innerHTML = `<thead><tr><th>Mês</th><th>Total</th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Rascunho / análise</th><th><span class="lg">% aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Viraram venda</span><span class="sh">Venda</span></th></tr></thead><tbody>` +
     yms.map(m => linha(nomeMes(m), conta(D.filter(p => p.data.startsWith(m))), m === sel ? "sel" : "")).join("") + linha("Total", conta(D), sel ? "" : "sel") + `</tbody>`;
   $("mes").querySelectorAll("tbody tr").forEach((tr, i) => { tr.style.cursor = "pointer"; tr.onclick = () => { sel = i < yms.length ? yms[i] : ""; tudo(); }; });
   ranking("t-eq", p => { let t = String(p.imob || "").replace(/^Equipe /, "").replace(/^Direcional Vendas Spi\s*\S?\s*Equipe\s*/i, ""); return t.replace(/\s*-\s*Inativo$/i, " (inativo)"); }, "Equipe");

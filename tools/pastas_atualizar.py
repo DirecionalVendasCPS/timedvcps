@@ -33,9 +33,25 @@ for l in sys.stdin.read().splitlines():
     imob = ' '.join(w.capitalize() if w.isupper() else w for w in imob.split())
     cor = ' '.join(w.capitalize() if w.isupper() and len(w) > 2 else (w.lower() if w.isupper() else w) for w in x[2].split())
     lin.append([f'{y}-{int(mo):02d}-{int(d):02d}', p[1].strip(), s, x[0].strip(), imob, cor, x[3].strip(), x[4].strip(), num(x[5]), num(x[6]), num(x[7])])
+# venda (pedido de 07/12/2026): FID da pasta encontrado na aba Vendas (coluna Q FID) -> mês da venda (AK) no 12º campo.
+# /tmp/pas/vendas_fid.txt = linhas "FID|AAAA-MM" (FID sem ponto). Sem o arquivo, mantém o que já estava publicado (por AC).
+import os
+vfid = {}
+if os.path.exists('/tmp/pas/vendas_fid.txt'):
+    for l in open('/tmp/pas/vendas_fid.txt').read().splitlines():
+        a = l.split('|')
+        if len(a) == 2 and a[0].strip(): vfid[a[0].strip()] = a[1].strip()
+else:
+    try:
+        old = json.loads(re.search(r'const PASTAS = (.*);', open('pastas/dados.js').read()).group(1))
+        ant = {x[1]: x[11] for x in old['pastas'] if len(x) > 11 and x[11]}
+        for x in lin:
+            if x[1] in ant: vfid[x[3].replace('.', '')] = ant[x[1]]
+    except Exception: pass
+for x in lin: x.append(vfid.get(x[3].replace('.', ''), ''))
 lin.sort(key=lambda x: (x[0], x[1]), reverse=True)
 out = {'atualizado': sys.argv[1], 'pastas': lin}
 open('pastas/dados.js', 'w').write('// gerado por tools/pastas_atualizar.py — não editar à mão (só dados internos: AC, FID, equipe, corretor, empreendimento, correspondente; nada do cliente)\n'
                                    'const PASTAS = ' + json.dumps(out, ensure_ascii=False) + ';\n')
 from collections import Counter
-print('pastas', len(lin), dict(Counter(x[2] for x in lin)))
+print('pastas', len(lin), dict(Counter(x[2] for x in lin)), '| com venda:', sum(1 for x in lin if x[11]))
