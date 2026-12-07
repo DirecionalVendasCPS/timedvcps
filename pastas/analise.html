@@ -138,9 +138,10 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
 #mes th{white-space:normal;line-height:1.25;vertical-align:bottom}
 #mes{table-layout:fixed}
 #mes th:first-child{width:13%}
-#mes th:nth-child(8){width:17%}
+#mes th:nth-child(8){width:15%}
 .rk th{line-height:1.25;vertical-align:bottom}
 @media (max-width:600px){#mes th:first-child{width:24%!important}#mes th:nth-child(8){width:auto}#mes th,.rk th{white-space:normal!important;line-height:1.2}#mes th:nth-child(5),#mes td:nth-child(5),#mes th:nth-child(8),#mes td:nth-child(8){display:none}#mes th:first-child{width:25%!important}#mes td{white-space:nowrap!important;overflow-wrap:normal!important}.lg{display:none}.sh{display:inline}#mes th{overflow-wrap:normal!important;word-break:normal}td.vd small{display:none!important}}
+td.vd.fac b{color:#c8b6ff}
 td.vd b{color:var(--accent);font-size:15px}
 td.vd small{display:block;color:var(--muted);font-size:11px}
 .erro{color:var(--bad);font-size:14px;min-height:1em}
@@ -195,7 +196,7 @@ td.vd small{display:block;color:var(--muted);font-size:11px}
     <section class="box"><h2>Por correspondente</h2><div class="tbl"><table class="rk" id="t-corr"></table></div></section>
   </div>
 
-  <footer>% aprovação = aprovadas ÷ (aprovadas + reprovadas). Vendas = pastas subidas no mês cujo FID aparece na aba Vendas (a venda pode ter sido no mês seguinte); % total → vendas = vendas ÷ total de pastas; % aprovadas → vendas = vendas ÷ aprovadas; rascunhos e pastas em análise ficam fora da conta. Clique numa linha do mês a mês para usar o mês nos rankings (ordenados por vendas). GR: pelo GV da pasta; equipes que não existem mais usam o GR atual do corretor. Sem nome do cliente e sem justificativa.</footer>
+  <footer>% aprovação = aprovadas ÷ (aprovadas + reprovadas). Vendas comercial = pastas subidas no mês cujo FID aparece na aba Vendas (a venda pode ter sido no mês seguinte); as conversões usam só as vendas comerciais. Vendas facilitada = vendas da aba Vendas marcadas só como "Venda facilitada" (não comercial), no mês da venda (não passam por pasta, por isso ficam fora das conversões e dos rankings); % total → vendas = vendas ÷ total de pastas; % aprovadas → vendas = vendas ÷ aprovadas; rascunhos e pastas em análise ficam fora da conta. Clique numa linha do mês a mês para usar o mês nos rankings (ordenados por vendas). GR: pelo GV da pasta; equipes que não existem mais usam o GR atual do corretor. Sem nome do cliente e sem justificativa.</footer>
 </div>
 <script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script><script src="../roleta/dados.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
@@ -221,6 +222,7 @@ const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 const $ = id => document.getElementById(id);
 const conta = l => { const c = {X: 0, E: 0, R: 0, A: 0, V: 0}; l.forEach(p => { c[p.s]++; if (p.venda) c.V++; }); c.T = l.length; return c; };
 $("upd").textContent = PASTAS.atualizado;
+const FAC = PASTAS.facilitadas || {};
 const yms = [...new Set(D.map(p => p.data.slice(0, 7)))].sort().reverse();
 let sel = "";
 { const h = location.hash.slice(1); if (yms.includes(h)) sel = h; }
@@ -232,7 +234,7 @@ function ranking(id, chave, rot) {
   const rows = Object.entries(g).map(([k, l]) => ({k, ...conta(l)})).sort((a, b) => b.V - a.V || b.A - a.A || b.T - a.T || a.k.localeCompare(b.k, "pt-BR"));
   const tot = conta(L);
   const tr = (r, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${esc(r.k)}</td><td>${r.A}</td><td>${r.A ? pct(r.V, r.A) + "%" : "—"}</td><td>${r.R}</td><td>${r.T}</td><td>${r.T ? pct(r.V, r.T) + "%" : "—"}</td><td>${barra(r)}</td><td class="vd"><b>${r.V || "—"}</b></td></tr>`;
-  $(id).innerHTML = `<thead><tr><th>${rot}</th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas<br>→ vendas</span><span class="sh">% aprov.<br>→ vend.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total<br>→ vendas</span><span class="sh">% total<br>→ vend.</span></th><th><span class="lg">%<br>aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th></tr></thead><tbody>` +
+  $(id).innerHTML = `<thead><tr><th>${rot}</th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas<br>→ vendas</span><span class="sh">% aprov.<br>→ vend.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total<br>→ vendas</span><span class="sh">% total<br>→ vend.</span></th><th><span class="lg">%<br>aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas<br>comercial</span><span class="sh">Vend.<br>com.</span></th></tr></thead><tbody>` +
     (rows.length ? rows.map(r => tr(r)).join("") + tr({k: "Total", ...tot}, "sel") : `<tr><td colspan="8" class="vazio">Nenhuma pasta.</td></tr>`) + `</tbody>`;
 }
 // GR: pelo GV da pasta; GV que não existe mais → GR atual do corretor (lista da roleta); senão "Sem GR"
@@ -245,9 +247,9 @@ const grDe = p => { const k = semAc(gvDe(p)).split(" ")[0]; const g = GV_GR[k] |
 function tudo() {
   $("meses").innerHTML = [["", "Todos"], ...yms.map(m => [m, nomeMes(m)])].map(([k, t]) => `<button data-m="${k}" aria-pressed="${k === sel}">${t}</button>`).join("");
   $("meses").querySelectorAll("button").forEach(b => b.onclick = () => { sel = b.dataset.m; try { history.replaceState(null, "", sel ? "#" + sel : location.pathname); } catch (e) {} tudo(); });
-  const linha = (rot, k, cls) => `<tr class="${cls}"><td>${rot}</td><td>${k.X + k.E}</td><td>${k.A}</td><td>${k.A ? pct(k.V, k.A) + "%" : "—"}</td><td>${k.R}</td><td>${k.T}</td><td>${k.T ? pct(k.V, k.T) + "%" : "—"}</td><td>${barra(k)}</td><td class="vd"><b>${k.V || "—"}</b></td></tr>`;
-  $("mes").innerHTML = `<thead><tr><th>Mês</th><th><span class="lg">Rascunho /<br>análise</span><span class="sh">Rasc.</span></th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas<br>→ vendas</span><span class="sh">% aprov.<br>→ vend.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total<br>→ vendas</span><span class="sh">% total<br>→ vend.</span></th><th><span class="lg">%<br>aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th></tr></thead><tbody>` +
-    yms.map(m => linha(nomeMes(m), conta(D.filter(p => p.data.startsWith(m))), m === sel ? "sel" : "")).join("") + linha("Total", conta(D), sel ? "" : "sel") + `</tbody>`;
+  const linha = (rot, k, cls) => `<tr class="${cls}"><td>${rot}</td><td>${k.X + k.E}</td><td>${k.A}</td><td>${k.A ? pct(k.V, k.A) + "%" : "—"}</td><td>${k.R}</td><td>${k.T}</td><td>${k.T ? pct(k.V, k.T) + "%" : "—"}</td><td>${barra(k)}</td><td class="vd"><b>${k.V || "—"}</b></td><td class="vd fac"><b>${k.F || "—"}</b></td></tr>`;
+  $("mes").innerHTML = `<thead><tr><th>Mês</th><th><span class="lg">Rascunho /<br>análise</span><span class="sh">Rasc.</span></th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas<br>→ vendas</span><span class="sh">% aprov.<br>→ vend.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total<br>→ vendas</span><span class="sh">% total<br>→ vend.</span></th><th><span class="lg">%<br>aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas<br>comercial</span><span class="sh">Vend.<br>com.</span></th><th><span class="lg">Vendas<br>facilitada</span><span class="sh">Vend.<br>facil.</span></th></tr></thead><tbody>` +
+    yms.map(m => linha(nomeMes(m), {...conta(D.filter(p => p.data.startsWith(m))), F: FAC[m] || 0}, m === sel ? "sel" : "")).join("") + linha("Total", {...conta(D), F: Object.values(FAC).reduce((a, b) => a + b, 0)}, sel ? "" : "sel") + `</tbody>`;
   $("mes").querySelectorAll("tbody tr").forEach((tr, i) => { tr.style.cursor = "pointer"; tr.onclick = () => { sel = i < yms.length ? yms[i] : ""; tudo(); }; });
   ranking("t-gr", grDe, "GR");
   ranking("t-eq", gvDe, "GV");

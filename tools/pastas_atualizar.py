@@ -50,7 +50,17 @@ else:
     except Exception: pass
 for x in lin: x.append(vfid.get(x[3].replace('.', ''), ''))
 lin.sort(key=lambda x: (x[0], x[1]), reverse=True)
-out = {'atualizado': sys.argv[1], 'pastas': lin}
+# vendas facilitadas (pedido de 07/12/2026): não passam por pasta; contam pelo mês da venda (AK) quando G "Venda facilitada" = verdadeiro e H "Venda Comercial?" ≠ verdadeiro (as marcadas nas duas são comerciais e já entram pela pasta).
+# /tmp/pas/vendas_fac.txt = linhas "AAAA-MM|n". Sem o arquivo, mantém o que já estava publicado.
+fac = {}
+if os.path.exists('/tmp/pas/vendas_fac.txt'):
+    for l in open('/tmp/pas/vendas_fac.txt').read().splitlines():
+        a = l.split('|')
+        if len(a) == 2 and a[1].strip().isdigit(): fac[a[0].strip()] = int(a[1])
+else:
+    try: fac = json.loads(re.search(r'const PASTAS = (.*);', open('pastas/dados.js').read()).group(1)).get('facilitadas', {})
+    except Exception: pass
+out = {'atualizado': sys.argv[1], 'pastas': lin, 'facilitadas': fac}
 open('pastas/dados.js', 'w').write('// gerado por tools/pastas_atualizar.py — não editar à mão (só dados internos: AC, FID, equipe, corretor, empreendimento, correspondente; nada do cliente)\n'
                                    'const PASTAS = ' + json.dumps(out, ensure_ascii=False) + ';\n')
 from collections import Counter
