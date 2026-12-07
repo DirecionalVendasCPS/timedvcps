@@ -162,7 +162,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
 
   <section>
     <h2 id="lt">Pastas do período</h2>
-    <input class="busca" id="busca" type="search" placeholder="Filtrar por corretor, equipe, empreendimento, FID ou AC" aria-label="Filtrar pastas">
+    <input class="busca" id="busca" type="search" placeholder="Filtrar por equipe, empreendimento, correspondente, FID ou AC" aria-label="Filtrar pastas">
     <div class="partes" id="listas"></div>
   </section>
 
@@ -172,7 +172,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
 </div>
 <script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
-const D = PASTAS.pastas.map(([data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin]) => ({data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin}));
+const D = PASTAS.pastas.map(([data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin, venda, fgts]) => ({data, ac, s, fid, imob, emp, corr, vv, renda, fin, fgts}));
 const brl = v => v == null || v === 0 ? "—" : v.toLocaleString("pt-BR", {style: "currency", currency: "BRL", maximumFractionDigits: 0});
 const curtoCorr = t => { t = String(t || ""); if (/^direcional/i.test(t)) return "Direcional"; const m = /^(.*?\))/.exec(t); return m ? m[1] : t.split(" ").slice(0, 2).join(" "); };
 const mil = v => v == null || v === 0 ? "—" : v >= 1000 ? "R$ " + (v / 1000).toLocaleString("pt-BR", {maximumFractionDigits: 0}) + " mil" : brl(v);
@@ -262,11 +262,11 @@ function tudo() {
 }
 function listas(L, c) {
   const f = ($("busca").value || "").trim().toLowerCase();
-  const casa = p => !f || [p.ac, p.fid, p.imob, p.cor, p.emp, p.corr].join(" ").toLowerCase().includes(f);
+  const casa = p => !f || [p.ac, p.fid, p.imob, p.emp, p.corr].join(" ").toLowerCase().includes(f);
   const bloco = (cls, tit, s) => { const l = L.filter(p => p.s === s && casa(p));
     return `<div class="parte ${cls}"><h3><span>${tit}</span><span>${l.length}</span></h3>` +
-      (l.length ? `<div class="tbl"><table><thead><tr><th style="width:13%">AC · data</th><th style="width:8%">FID</th><th style="width:13%">Imobiliária</th><th style="width:16%">Corretor</th><th style="width:13%">Empreendimento</th><th style="width:11%">Correspondente</th><th class="n" style="width:9%">Valor C&amp;V</th><th class="n" style="width:8%">Renda</th><th class="n" style="width:9%">Financ.</th></tr></thead><tbody>` +
-        l.map(p => `<tr><td class="ac" data-l="AC">${esc(p.ac)}<small>${fmt(p.data)}</small></td><td data-l="FID">${esc(p.fid) || "—"}</td><td data-l="Imobiliária">${esc(String(p.imob || "").replace(/^Equipe /, ""))}</td><td data-l="Corretor">${esc(p.cor)}</td><td data-l="Empreendimento">${esc(p.emp)}</td><td class="sm" data-l="Correspondente" title="${esc(p.corr)}">${esc(curtoCorr(p.corr))}</td><td class="n" data-l="Valor C&amp;V">${mil(p.vv)}</td><td class="n" data-l="Renda">${brl(p.renda)}</td><td class="n" data-l="Financ.">${mil(p.fin)}</td></tr>`).join("") +
+      (l.length ? `<div class="tbl"><table><thead><tr><th style="width:14%">AC · data</th><th style="width:9%">FID</th><th style="width:15%">Imobiliária</th><th style="width:15%">Empreendimento</th><th style="width:12%">Correspondente</th><th class="n" style="width:9%">Valor C&amp;V</th><th class="n" style="width:9%">Renda</th><th class="n" style="width:9%">Financ.</th><th class="n" style="width:8%">FGTS</th></tr></thead><tbody>` +
+        l.map(p => `<tr><td class="ac" data-l="AC">${esc(p.ac)}<small>${fmt(p.data)}</small></td><td data-l="FID">${esc(p.fid) || "—"}</td><td data-l="Imobiliária">${esc(String(p.imob || "").replace(/^Equipe /, ""))}</td><td data-l="Empreendimento">${esc(p.emp)}</td><td class="sm" data-l="Correspondente" title="${esc(p.corr)}">${esc(curtoCorr(p.corr))}</td><td class="n" data-l="Valor C&amp;V">${mil(p.vv)}</td><td class="n" data-l="Renda">${brl(p.renda)}</td><td class="n" data-l="Financ.">${mil(p.fin)}</td><td class="n" data-l="FGTS">${brl(p.fgts)}</td></tr>`).join("") +
         `</tbody></table></div>` : `<p class="vazio">Nenhuma.</p>`) + `</div>`; };
   $("listas").innerHTML = bloco("ok", "Aprovadas", "A") + bloco("bad", "Reprovadas", "R") +
     (c.E ? bloco("wait", "Enviadas p/ análise", "E") : "") + (c.X ? bloco("draft", "Rascunho / sem status", "X") : "");

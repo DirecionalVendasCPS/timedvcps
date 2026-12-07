@@ -19,6 +19,7 @@ def fmt_cor(t):
     t = re.sub(r'^(.*?)((?: \S+)+)\2$', r'\1\2', ' '.join((t or '').split()))  # "Layane ... Bispo Silva Santos Bispo" duplicado
     return ' '.join(w.capitalize() if w.isupper() and len(w) > 2 else (w.lower() if w.isupper() else w) for w in t.split())
 lin = []
+fgts = {}
 for l in sys.stdin.read().splitlines():
     p = l.strip().split('|')
     if len(p) < 2 or not p[1].strip(): continue
@@ -39,6 +40,7 @@ for l in sys.stdin.read().splitlines():
     imob = re.sub(r'^DIRECIONAL VENDAS SPI\s*[–-]\s*EQUIPE\s+', 'Equipe ', x[1].strip(), flags=re.I)
     imob = ' '.join(w.capitalize() if w.isupper() else w for w in imob.split())
     cor = fmt_cor(x[2])
+    if len(p) > 11: fgts[p[1].strip()] = num(p[11])
     lin.append([f'{y}-{int(mo):02d}-{int(d):02d}', p[1].strip(), s, x[0].strip(), imob, cor, x[3].strip(), x[4].strip(), num(x[5]), num(x[6]), num(x[7])])
 # venda (pedido de 07/12/2026): FID da pasta encontrado na aba Vendas (coluna Q FID) -> mês da venda (AK) no 12º campo.
 # /tmp/pas/vendas_fid.txt = linhas "FID|AAAA-MM" (FID sem ponto). Sem o arquivo, mantém o que já estava publicado (por AC).
@@ -56,6 +58,13 @@ else:
             if x[1] in ant: vfid[x[3].replace('.', '')] = ant[x[1]]
     except Exception: pass
 for x in lin: x.append(vfid.get(x[3].replace('.', ''), ''))
+# FGTS apurado (Pastas N, pedido de 07/12/2026) no 13º campo; sem a coluna lida, mantém o publicado (por AC)
+if not fgts:
+    try:
+        old = json.loads(re.search(r'const PASTAS = (.*);', open('pastas/dados.js').read()).group(1))
+        fgts = {x[1]: x[12] for x in old['pastas'] if len(x) > 12}
+    except Exception: pass
+for x in lin: x.append(fgts.get(x[1]))
 lin.sort(key=lambda x: (x[0], x[1]), reverse=True)
 # vendas facilitadas (pedidos de 07/12/2026): aba Vendas com G "Venda facilitada" = verdadeiro e SEM FID (Q); mês = Data Confirmação
 # Venda 2.0 (F), ou o mês da venda (AK) se F estiver vazia. Não passam por pasta. /tmp/pas/fac_lista.json = [[AAAA-MM, Imobiliária (S),
