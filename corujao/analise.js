@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-03"
   ],
   "ate": "2026-12-06",
-  "refresh": "06/12/2026 17:49",
+  "refresh": "06/12/2026 21:49",
   "ag": [
    {
     "nome": "Claudio Sena Borges",
@@ -694,7 +694,7 @@ const ANALISES = [
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-06",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Isabella Garcia Silva",
