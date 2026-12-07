@@ -1,6 +1,6 @@
 // Dados da Roleta do Stand (usados por index.html e semana.html)
 // ===== Dados: uma linha por folha fotografada (data, turno M/T/I = integral em feriado, GR da folha, nomes do squad e de fora do squad) =====
-const ATUALIZADO = "06/12/2026 11:42";
+const ATUALIZADO = "07/12/2026 09:50";
 const REGISTROS = [
   {data: "2026-11-16", turno: "M", gr: "Takeashi", squad: ["Roseli Martim Tibiriça", "Luciana Lemes", "Teresinha Aparecida Crivelaro Lopes", "Isabella Garcia Silva"], fora: []},
   {data: "2026-11-16", turno: "T", gr: "Takeashi", squad: ["Robson de Oliveira", "Isabella Garcia Silva", "Roseli Martim Tibiriça", "Teresinha Aparecida Crivelaro Lopes"], fora: ["Mauro de Pinho Micaela", "Paola Cassanelli da Rocha"]},
@@ -100,6 +100,8 @@ const REGISTROS = [
   {data: "2026-12-05", turno: "I", gr: "Patricia", squad: ["Ellen Cassia Pereira Cassemiro de Campos", "Fabio Carlo da Silva", "Jorge Luiz de Lima", "Sonia Maria de Oliveira Maruki", "Claudio Sena Borges", "Guilherme Garcia"], fora: ["João Gabriel Campos Carvalho da Silva", "Jonathan Pereira da Silva"]},
   {data: "2026-12-05", turno: "I", gr: "Gustavo", squad: ["Roseli Sampaio Bastos Ferreira", "Marcelo Vicentini Coelho", "Sirlene Aparecida da Silva"], fora: ["Lincoln Farah"]},
   {data: "2026-12-06", turno: "I", gr: "Gustavo", squad: ["Sirlene Aparecida da Silva", "Ademir Renaldini", "Marcelo Vicentini Coelho", "Antonio Duarte Lobo Neto", "Lincoln Farah"], fora: []},
+  {data: "2026-12-07", turno: "M", gr: "Patricia", squad: ["Guilherme Garcia", "Claudio Sena Borges", "Amekion Ferreira Cruz"], fora: []},
+  {data: "2026-12-07", turno: "M", gr: "Gustavo", squad: ["Sirlene Aparecida da Silva", "Antonio Duarte Lobo Neto"], fora: ["Lincoln Farah"]},
 ];
 const EQUIPE = [
     {nome: "Ana Luiza Martins", gv: "Aldinei", gr: "Takeashi"},
