@@ -191,7 +191,7 @@ td.vd small{display:block;color:var(--muted);font-size:11px}
   <div class="rks">
     <section class="box"><h2>Por GR</h2><div class="tbl"><table class="rk" id="t-gr"></table></div></section>
     <section class="box"><h2>Por GV</h2><div class="tbl"><table class="rk" id="t-eq"></table></div></section>
-    <section class="box"><h2>Por corretor <small>(mais pastas primeiro)</small></h2><div class="tbl" style="max-height:620px;overflow-y:auto"><table class="rk" id="t-cor"></table></div></section>
+    <section class="box"><h2>Por corretor <small>(só corretores ativos)</small></h2><div class="tbl" style="max-height:620px;overflow-y:auto"><table class="rk" id="t-cor"></table></div></section>
     <section class="box"><h2>Por empreendimento</h2><div class="tbl"><table class="rk" id="t-emp"></table></div></section>
     <section class="box"><h2>Por correspondente</h2><div class="tbl"><table class="rk" id="t-corr"></table></div></section>
   </div>
@@ -230,10 +230,10 @@ let sel = "";
 { const h = location.hash.slice(1); if (yms.includes(h)) sel = h; }
 const barra = (k) => { const d = k.A + k.R, p = pct(k.A, d);
   return `<span class="mini"><i style="width:${p}%;background:var(--ok)"></i><i style="width:${d ? 100 - p : 0}%;background:var(--bad)"></i></span>${d ? p + "%" : "—"}`; };
-function ranking(id, chave, rot) {
-  const L = sel ? D.filter(p => p.data.startsWith(sel)) : D, g = {}, gf = {};
+function ranking(id, chave, rot, so) {
+  const L = (sel ? D.filter(p => p.data.startsWith(sel)) : D).filter(p => !so || so(p)), g = {}, gf = {};
   L.forEach(p => { const k = chave(p) || "—"; (g[k] = g[k] || []).push(p); });
-  const FL = FACL.filter(f => !sel || f.mes === sel);
+  const FL = FACL.filter(f => (!sel || f.mes === sel) && (!so || so(f)));
   FL.forEach(f => { const k = chave(f) || "—"; gf[k] = (gf[k] || 0) + 1; if (!g[k]) g[k] = []; });
   const rows = Object.entries(g).map(([k, l]) => ({k, ...conta(l), F: gf[k] || 0})).sort((a, b) => (b.V + b.F) - (a.V + a.F) || b.V - a.V || b.A - a.A || b.T - a.T || a.k.localeCompare(b.k, "pt-BR"));
   const tot = {...conta(L), F: FL.length};
@@ -244,10 +244,14 @@ function ranking(id, chave, rot) {
 // GR: pelo GV da pasta; GV que não existe mais → GR atual do corretor (lista da roleta); senão "Sem GR"
 const GV_GR = {aldinei: "Takeashi", pina: "Takeashi", icaro: "Takeashi", shirley: "Takeashi", madeleine: "Patricia", mada: "Patricia", bruno: "Patricia", sandro: "Patricia", debora: "Gustavo", ivan: "Gustavo"};
 const semAc = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const COR_ATIVO = new Set(); try { EQUIPE.forEach(e => COR_ATIVO.add(semAc(e.nome))); } catch (e) {}
 const COR_GR = {}; try { EQUIPE.forEach(e => COR_GR[semAc(e.nome)] = e.gr); Object.entries(FORA_BASE).forEach(([n, e]) => COR_GR[semAc(n)] = e.gr); } catch (e) {}
 const NOME_GR = {Takeashi: "Take", Patricia: "Paty", Gustavo: "Guga"};
-const gvDe = p => { const t = String(p.imob || "").replace(/^Equipe /, "").replace(/^Direcional Vendas Spi\s*\S?\s*Equipe\s*/i, ""); return t.replace(/\s*-\s*Inativo$/i, " (inativo)"); };
-const grDe = p => { const k = semAc(gvDe(p)).split(" ")[0]; const g = GV_GR[k] || COR_GR[semAc(p.cor)]; return g ? "GR " + (NOME_GR[g] || g) : "Sem GR (equipe inativa)"; };
+const GV_ATIVOS = {aldinei: "Aldinei Rezende", bruno: "Bruno Miccoli", debora: "Débora Feriani", madeleine: "Madeleine Borges", mada: "Madeleine Borges", shirley: "Shirley Pina", pina: "Shirley Pina", icaro: "Ícaro Miranda"};
+const gvDe = p => { const t = String(p.imob || "").replace(/^Equipe /, "").replace(/^Direcional Vendas Spi\s*\S?\s*Equipe\s*/i, "");
+  if (/-\s*Inativo$/i.test(t)) return "Sem GV (equipe inativa)";
+  return GV_ATIVOS[semAc(t).split(" ")[0]] || "Sem GV (equipe inativa)"; };
+const grDe = p => { const k = semAc(String(p.imob || "").replace(/^Equipe /, "").replace(/^Direcional Vendas Spi\s*\S?\s*Equipe\s*/i, "")).split(" ")[0]; const g = GV_GR[k] || COR_GR[semAc(p.cor)]; return g ? "GR " + (NOME_GR[g] || g) : "Sem GR (equipe inativa)"; };
 function tudo() {
   $("meses").innerHTML = [["", "Todos"], ...yms.map(m => [m, nomeMes(m)])].map(([k, t]) => `<button data-m="${k}" aria-pressed="${k === sel}">${t}</button>`).join("");
   $("meses").querySelectorAll("button").forEach(b => b.onclick = () => { sel = b.dataset.m; try { history.replaceState(null, "", sel ? "#" + sel : location.pathname); } catch (e) {} tudo(); });
@@ -259,7 +263,7 @@ function tudo() {
   ranking("t-eq", gvDe, "GV");
   ranking("t-corr", p => curtoCorr(p.corr), "Correspondente");
   ranking("t-emp", p => p.emp, "Empreendimento");
-  ranking("t-cor", p => p.cor, "Corretor");
+  ranking("t-cor", p => p.cor, "Corretor", p => COR_ATIVO.has(semAc(p.cor)));
 }
 tudo();
 </script>
