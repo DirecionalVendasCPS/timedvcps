@@ -37,7 +37,7 @@ h1 span{display:block}
 .tag{font-size:16px;color:var(--muted);margin:0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 /* telas largas: 2 painéis por linha, centralizados */
-@media (min-width:780px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}a.tile{grid-column:span 2}a.tile.sozinho{grid-column:3 / span 2}}
+@media (min-width:780px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}a.tile{grid-column:span 2}a.tile.dupla-a{grid-column:2 / span 2}a.tile.dupla-b{grid-column:4 / span 2}}
 a.tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:30px 22px 26px;border-radius:24px;background:var(--panel);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease}
 a.tile:hover{border-color:var(--accent);box-shadow:0 10px 40px rgba(255,182,39,.15)}
 a.tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -163,23 +163,19 @@ footer{text-align:center;font-size:13px;color:var(--muted)}
       <p>Quantas vendas faltam para a meta do mês, no total e por equipe.</p>
       <span class="go">Abrir contador →</span>
     </a>
-    <a class="tile" href="calendario/">
+    <a class="tile" href="corretores/">
       <div class="icon">
         <svg viewBox="0 0 84 84" aria-hidden="true">
-          <rect x="12" y="16" width="60" height="56" rx="7" fill="#1d3366" stroke="#2f4c8f" stroke-width="2"/>
-          <rect x="12" y="16" width="60" height="14" rx="7" fill="#05070d"/>
-          <rect x="24" y="10" width="5" height="12" rx="2.5" fill="#93a3c8"/><rect x="55" y="10" width="5" height="12" rx="2.5" fill="#93a3c8"/>
-          <rect x="19" y="36" width="12" height="9" rx="2" fill="#a9c8ea"/>
-          <rect x="36" y="36" width="12" height="9" rx="2" fill="#9fdcb4"/>
-          <rect x="53" y="36" width="12" height="9" rx="2" fill="#ffd23f"/>
-          <rect x="19" y="50" width="12" height="9" rx="2" fill="#0f1d40"/>
-          <rect x="36" y="50" width="12" height="9" rx="2" fill="#a9c8ea"/>
-          <rect x="53" y="50" width="12" height="9" rx="2" fill="#05070d" stroke="#ffb627" stroke-width="1.5"/>
+          <circle cx="24" cy="22" r="8" fill="#93a3c8"/><path d="M12 42 a12 12 0 0 1 24 0 Z" fill="#93a3c8"/>
+          <rect x="42" y="16" width="32" height="7" rx="3.5" fill="#0f1d40"/><rect x="42" y="16" width="28" height="7" rx="3.5" fill="#3ddc97"/>
+          <rect x="42" y="30" width="32" height="7" rx="3.5" fill="#0f1d40"/><rect x="42" y="30" width="18" height="7" rx="3.5" fill="#ffb627"/>
+          <rect x="12" y="50" width="62" height="7" rx="3.5" fill="#0f1d40"/><rect x="12" y="50" width="30" height="7" rx="3.5" fill="#4d7bff"/>
+          <rect x="12" y="63" width="62" height="7" rx="3.5" fill="#0f1d40"/><rect x="12" y="63" width="14" height="7" rx="3.5" fill="#4d7bff"/>
         </svg>
       </div>
-      <h2 id="cal-nome">Calendário CPS · Dezembro</h2>
-      <p>Corujões, eventos no stand, PDV e ações de divulgação do mês.</p>
-      <span class="go">Abrir calendário →</span>
+      <h2>Gestão Semanal dos Corretores</h2>
+      <p>Funil 60 OPs → 30 AG → 10 VIS → 4 pastas → 1 venda e quem está mais perto de vender no mês.</p>
+      <span class="go">Abrir ranking →</span>
     </a>
     <a class="tile" href="gestao/">
       <div class="icon">
@@ -197,21 +193,25 @@ footer{text-align:center;font-size:13px;color:var(--muted)}
       <p>Resultado de cada GR e GV contra a meta: semana a semana, funil e ranking.</p>
       <span class="go">Abrir painel →</span>
     </a>
-    <a class="tile" href="corretores/">
+    <a class="tile dupla-a" href="calendario/">
       <div class="icon">
         <svg viewBox="0 0 84 84" aria-hidden="true">
-          <circle cx="24" cy="22" r="8" fill="#93a3c8"/><path d="M12 42 a12 12 0 0 1 24 0 Z" fill="#93a3c8"/>
-          <rect x="42" y="16" width="32" height="7" rx="3.5" fill="#0f1d40"/><rect x="42" y="16" width="28" height="7" rx="3.5" fill="#3ddc97"/>
-          <rect x="42" y="30" width="32" height="7" rx="3.5" fill="#0f1d40"/><rect x="42" y="30" width="18" height="7" rx="3.5" fill="#ffb627"/>
-          <rect x="12" y="50" width="62" height="7" rx="3.5" fill="#0f1d40"/><rect x="12" y="50" width="30" height="7" rx="3.5" fill="#4d7bff"/>
-          <rect x="12" y="63" width="62" height="7" rx="3.5" fill="#0f1d40"/><rect x="12" y="63" width="14" height="7" rx="3.5" fill="#4d7bff"/>
+          <rect x="12" y="16" width="60" height="56" rx="7" fill="#1d3366" stroke="#2f4c8f" stroke-width="2"/>
+          <rect x="12" y="16" width="60" height="14" rx="7" fill="#05070d"/>
+          <rect x="24" y="10" width="5" height="12" rx="2.5" fill="#93a3c8"/><rect x="55" y="10" width="5" height="12" rx="2.5" fill="#93a3c8"/>
+          <rect x="19" y="36" width="12" height="9" rx="2" fill="#a9c8ea"/>
+          <rect x="36" y="36" width="12" height="9" rx="2" fill="#9fdcb4"/>
+          <rect x="53" y="36" width="12" height="9" rx="2" fill="#ffd23f"/>
+          <rect x="19" y="50" width="12" height="9" rx="2" fill="#0f1d40"/>
+          <rect x="36" y="50" width="12" height="9" rx="2" fill="#a9c8ea"/>
+          <rect x="53" y="50" width="12" height="9" rx="2" fill="#05070d" stroke="#ffb627" stroke-width="1.5"/>
         </svg>
       </div>
-      <h2>Gestão Semanal dos Corretores</h2>
-      <p>Funil 60 OPs → 30 AG → 10 VIS → 4 pastas → 1 venda e quem está mais perto de vender no mês.</p>
-      <span class="go">Abrir ranking →</span>
+      <h2 id="cal-nome">Calendário CPS · Dezembro</h2>
+      <p>Corujões, eventos no stand, PDV e ações de divulgação do mês.</p>
+      <span class="go">Abrir calendário →</span>
     </a>
-    <a class="tile sozinho" href="galeria/">
+    <a class="tile dupla-b" href="galeria/">
       <div class="icon">
         <img src="galeria-icone.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:27px;background:#fff">
       </div>
