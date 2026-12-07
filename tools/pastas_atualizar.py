@@ -50,7 +50,7 @@ else:
     except Exception: pass
 for x in lin: x.append(vfid.get(x[3].replace('.', ''), ''))
 lin.sort(key=lambda x: (x[0], x[1]), reverse=True)
-# vendas facilitadas (pedido de 07/12/2026): não passam por pasta; contam pelo mês da venda (AK) quando G "Venda facilitada" = verdadeiro e H "Venda Comercial?" ≠ verdadeiro (as marcadas nas duas são comerciais e já entram pela pasta).
+# vendas facilitadas (pedido de 07/12/2026): não passam por pasta; regra do usuário (07/12 12:29): G "Venda facilitada" = verdadeiro, SEM FID (Q), contadas pelo mês da "Data Confirmação Venda 2.0" (F); sem F = ainda não entra.
 # /tmp/pas/vendas_fac.txt = linhas "AAAA-MM|n". Sem o arquivo, mantém o que já estava publicado.
 fac = {}
 if os.path.exists('/tmp/pas/vendas_fac.txt'):
