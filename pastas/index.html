@@ -92,22 +92,64 @@ tr.sel td{background:#16295a}
 .busca{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:500 15px var(--body);padding:10px 14px;margin-bottom:12px}
 .busca:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .partes{display:flex;flex-direction:column;gap:16px}
+.topo{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+@media (max-width:700px){.topo{grid-template-columns:1fr}.cal{justify-self:center}}
+.an-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#8fb8ff;color:#0b1630;border-radius:999px;padding:8px 14px;font:700 13px var(--body);text-decoration:none}
+.an-btn:hover{filter:brightness(1.08)}
+.an-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.periodo{font-size:15px;color:var(--muted);margin-top:10px}
+.periodo b{color:var(--accent)}
+.cal{width:270px;max-width:100%;background:#0f1d40;border:1px solid var(--line);border-radius:16px;padding:10px}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-mes{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.04em;text-transform:uppercase;background:none;border:none;color:var(--ink);cursor:pointer;padding:2px 6px;border-radius:8px}
+.cal-mes.sel{background:var(--accent);color:#1b1300}
+.cal-nav{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 14px var(--body);cursor:pointer}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-nav:focus-visible,.cal-d:focus-visible,.cal-mes:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-w{font-size:10px;font-weight:700;color:var(--muted);text-align:center;padding:1px 0 3px}
+.cal-d{height:30px;border-radius:7px;border:1px solid transparent;background:var(--panel);color:var(--ink);font:600 11px var(--body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;font-variant-numeric:tabular-nums}
+.cal-d small{font-size:10px;font-weight:800;color:var(--accent);line-height:1}
+.cal-d.z small{color:#3a5190}
+.cal-d.outro{opacity:.45}
+.cal-d:hover:not(:disabled){border-color:var(--accent)}
+.cal-d:disabled{background:transparent;color:#3a5190;cursor:default}
+.cal-d.hoje{border-color:var(--muted)}
+.cal-d.sel{background:var(--accent);color:#1b1300}
+.cal-d.sel small{color:#1b1300}
+.cal-hint{font-size:11px;color:var(--muted);margin-top:5px;text-align:center;line-height:1.5}
+.lk{background:none;border:none;color:var(--accent);font:600 11px var(--body);cursor:pointer;text-decoration:underline;padding:0}
+.lk[aria-pressed=true]{color:var(--ink);text-decoration:none;font-weight:800}
+.cal-soma{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.soma-btn{font:700 11px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+.soma-btn[aria-pressed="true"]{background:var(--accent);color:#1b1300;border-color:var(--accent)}
+.soma-txt{font-size:11px;color:var(--muted)}
+.soma-txt b{color:var(--ink)}
 footer{font-size:13px;color:var(--muted);line-height:1.5}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <a class="voltar" href="../">← Direcional Vendas CPS</a>
-    <div class="eyebrow">Direcional Vendas · Campinas · Avaliações de crédito</div>
-    <h1>Pastas <span>(AC)</span></h1>
-    <div class="upd">Dados da planilha (aba Pastas) até <b id="upd">—</b></div>
+  <header class="topo">
+    <div>
+      <a class="voltar" href="../">← Direcional Vendas CPS</a>
+      <div class="eyebrow">Direcional Vendas · Campinas · Avaliações de crédito</div>
+      <h1>Pastas <span>(AC)</span></h1>
+      <div class="upd">Dados da planilha (aba Pastas) até <b id="upd">—</b></div>
+      <div class="periodo" id="periodo"></div>
+      <a class="an-btn" href="analise.html" title="Análise das ACs (com senha)"><span>📊</span>Análise das ACs</a>
+    </div>
+    <div class="cal" id="cal" role="group" aria-label="Escolha o período">
+      <div class="cal-top">
+        <button class="cal-nav" id="cal-prev" type="button" aria-label="Mês anterior">‹</button>
+        <button class="cal-mes" id="cal-mes" type="button" title="Ver o mês inteiro">—</button>
+        <button class="cal-nav" id="cal-next" type="button" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-hint">nº de ACs por dia · toque num dia · <button class="lk" id="lk-mes" type="button">mês inteiro</button> · <button class="lk" id="lk-todos" type="button">todos</button></div>
+      <div class="cal-soma"><button class="soma-btn" id="cal-soma" type="button" aria-pressed="false">+ Somar dias</button><span class="soma-txt" id="soma-txt"></span><button class="lk" id="soma-limpar" type="button" hidden>limpar</button></div>
+    </div>
   </header>
-
-  <section>
-    <h2>Período</h2>
-    <div class="chips" id="meses" role="group" aria-label="Escolha o período"></div>
-  </section>
 
   <div class="kpis" id="kpis"></div>
 
@@ -116,11 +158,6 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
     <div class="taxa" id="taxa"></div>
     <div class="split" id="split"></div>
     <div class="leg" id="leg"></div>
-  </section>
-
-  <section class="box">
-    <h2>Mês a mês</h2>
-    <div class="tbl"><table id="mes"></table></div>
   </section>
 
   <section>
@@ -148,40 +185,79 @@ const $ = id => document.getElementById(id);
 const conta = l => { const c = {X: 0, E: 0, R: 0, A: 0}; l.forEach(p => c[p.s]++); c.T = l.length; return c; };
 $("upd").textContent = PASTAS.atualizado;
 
-const yms = [...new Set(D.map(p => p.data.slice(0, 7)))].sort().reverse();
-let sel = "";
-{ const h = location.hash.slice(1); if (h === "todos" || yms.includes(h)) sel = h === "todos" ? "" : h; }
-
-function chips() {
-  $("meses").innerHTML = [["", "Todos"], ...yms.map(m => [m, nomeMes(m)])]
-    .map(([k, t]) => `<button data-m="${k}" aria-pressed="${k === sel}">${t}</button>`).join("");
-  $("meses").querySelectorAll("button").forEach(b => b.onclick = () => {
-    sel = b.dataset.m; try { history.replaceState(null, "", "#" + (sel || "todos")); } catch (e) {} tudo(); });
+const HOJE = (() => { const m = /^(\d{2})\/(\d{2})\/(\d{4})/.exec(PASTAS.atualizado || ""); return m ? m[3] + "-" + m[2] + "-" + m[1] : new Date().toISOString().slice(0, 10); })();
+const datas = D.map(p => p.data).sort();
+const PRIMEIRO = datas[0] || HOJE, ULTIMO = datas[datas.length - 1] > HOJE ? datas[datas.length - 1] : HOJE;
+const porDia = {}; D.forEach(p => porDia[p.data] = (porDia[p.data] || 0) + 1);
+const addMes = (ym, k) => { let [y, m] = ym.split("-").map(Number); m += k; while (m > 12) { m -= 12; y++; } while (m < 1) { m += 12; y--; } return y + "-" + String(m).padStart(2, "0"); };
+const dm = iso => iso.slice(8, 10) + "/" + iso.slice(5, 7);
+// período escolhido: {t:"mes", m:"AAAA-MM"} | {t:"dias", d:[...]} | {t:"todos"}
+let P = {t: "mes", m: HOJE.slice(0, 7)}, mesVisto = HOJE.slice(0, 7), modoSoma = false;
+{ const h = location.hash.slice(1);
+  if (h === "todos") P = {t: "todos"};
+  else if (/^\d{4}-\d{2}$/.test(h)) { P = {t: "mes", m: h}; mesVisto = h; }
+  else { const d = h.split(",").filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)); if (d.length) { P = {t: "dias", d: d.sort()}; mesVisto = d[d.length - 1].slice(0, 7); if (d.length > 1) modoSoma = true; } } }
+const filtro = () => P.t === "todos" ? D : P.t === "mes" ? D.filter(p => p.data.startsWith(P.m)) : D.filter(p => P.d.includes(p.data));
+const desc = () => P.t === "todos" ? "todos os meses" : P.t === "mes" ? nomeMes(P.m) : P.d.length === 1 ? fmt(P.d[0]) : P.d.length + " dias (" + P.d.map(dm).join(", ") + ")";
+const em = () => P.t === "todos" ? " no total" : P.t === "mes" ? " em " + nomeMes(P.m) : P.d.length === 1 ? " em " + dm(P.d[0]) : " nos " + P.d.length + " dias";
+function escolher(np) {
+  P = np; if (P.t === "mes") mesVisto = P.m; if (P.t === "dias") mesVisto = P.d[P.d.length - 1].slice(0, 7);
+  try { history.replaceState(null, "", "#" + (P.t === "todos" ? "todos" : P.t === "mes" ? P.m : P.d.join(","))); } catch (e) {}
+  tudo();
 }
+function calendario() {
+  const [y, m] = mesVisto.split("-").map(Number);
+  $("cal-mes").textContent = MESES[m - 1] + " " + y;
+  $("cal-mes").classList.toggle("sel", P.t === "mes" && P.m === mesVisto);
+  $("cal-prev").disabled = mesVisto <= PRIMEIRO.slice(0, 7);
+  $("cal-next").disabled = mesVisto >= ULTIMO.slice(0, 7);
+  $("lk-mes").setAttribute("aria-pressed", P.t === "mes"); $("lk-todos").setAttribute("aria-pressed", P.t === "todos");
+  const g = $("cal-grid"); g.innerHTML = ["D", "S", "T", "Q", "Q", "S", "S"].map(w => `<div class="cal-w">${w}</div>`).join("");
+  const dow = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), nd = new Date(Date.UTC(y, m, 0)).getUTCDate(), tot = Math.ceil((dow + nd) / 7) * 7;
+  for (let k = 0; k < tot; k++) {
+    const dt = new Date(Date.UTC(y, m - 1, 1 - dow + k)), iso = dt.toISOString().slice(0, 10), outro = iso.slice(0, 7) !== mesVisto;
+    const b = document.createElement("button"); b.type = "button"; b.className = "cal-d" + (outro ? " outro" : "");
+    b.append(String(dt.getUTCDate()));
+    if (iso < PRIMEIRO || iso > ULTIMO) b.disabled = true;
+    else { const n = porDia[iso] || 0, sm = document.createElement("small"); sm.textContent = n; b.appendChild(sm); if (!n) b.classList.add("z");
+      b.setAttribute("aria-label", dm(iso) + ": " + n + " AC" + (n === 1 ? "" : "s")); b.onclick = () => clicarDia(iso); }
+    if (iso === HOJE) b.classList.add("hoje");
+    if (P.t === "dias" && P.d.includes(iso)) { b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); }
+    g.appendChild(b);
+  }
+  $("cal-soma").setAttribute("aria-pressed", modoSoma); $("cal-soma").textContent = modoSoma ? "✓ Somando dias" : "+ Somar dias";
+  const n = P.t === "dias" ? P.d.length : 0;
+  $("soma-txt").innerHTML = modoSoma ? (n > 1 ? `<b>${n} dias</b> · ${filtro().length} ACs` : "toque nos dias para somar") : "";
+  $("soma-limpar").hidden = n < 2;
+}
+function clicarDia(iso) {
+  if (!modoSoma || P.t !== "dias") return escolher({t: "dias", d: [iso]});
+  const tem = P.d.includes(iso);
+  if (tem && P.d.length === 1) return;
+  escolher({t: "dias", d: (tem ? P.d.filter(d => d !== iso) : P.d.concat(iso)).sort()});
+}
+$("cal-prev").onclick = () => { mesVisto = addMes(mesVisto, -1); calendario(); };
+$("cal-next").onclick = () => { mesVisto = addMes(mesVisto, 1); calendario(); };
+$("cal-mes").onclick = $("lk-mes").onclick = () => { modoSoma = false; escolher({t: "mes", m: mesVisto}); };
+$("lk-todos").onclick = () => { modoSoma = false; escolher({t: "todos"}); };
+$("cal-soma").onclick = () => { modoSoma = !modoSoma; if (!modoSoma && P.t === "dias" && P.d.length > 1) escolher({t: "dias", d: [P.d[P.d.length - 1]]}); else calendario(); };
+$("soma-limpar").onclick = () => escolher({t: "dias", d: [P.d[P.d.length - 1]]});
+
 function tudo() {
-  chips();
-  const L = sel ? D.filter(p => p.data.startsWith(sel)) : D;
+  calendario();
+  const L = filtro();
   const c = conta(L);
+  $("periodo").innerHTML = "Período: <b>" + desc() + "</b>";
   $("kpis").innerHTML = [["draft", c.X, "Rascunho"], ["wait", c.E, "Enviado p/ análise"], ["bad", c.R, "Reprovadas"], ["ok", c.A, "Aprovadas"], ["total", c.T, "Total"]]
     .map(([k, v, l]) => `<div class="kpi ${k}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
   const dec = c.A + c.R, pa = pct(c.A, dec), pr = dec ? 100 - pa : 0;
   $("taxa").innerHTML = dec
-    ? `<span class="big">${pa}%</span><span class="t">aprovadas</span><span class="big r">${pr}%</span><span class="t">reprovadas · de ${dec} pasta${dec === 1 ? "" : "s"} já analisada${dec === 1 ? "" : "s"}${sel ? " em " + nomeMes(sel) : ""}</span>`
-    : `<span class="t">Nenhuma pasta analisada${sel ? " em " + nomeMes(sel) : ""}.</span>`;
+    ? `<span class="big">${pa}%</span><span class="t">aprovadas</span><span class="big r">${pr}%</span><span class="t">reprovadas · de ${dec} pasta${dec === 1 ? "" : "s"} já analisada${dec === 1 ? "" : "s"}${em()}</span>`
+    : `<span class="t">Nenhuma pasta analisada${em()}.</span>`;
   $("split").innerHTML = dec ? `<i class="a" style="width:${pa}%"></i><i class="r" style="width:${pr}%"></i>` : "";
   $("leg").innerHTML = `<span><i class="dot" style="background:var(--ok)"></i>Aprovadas <b>${c.A}</b></span><span><i class="dot" style="background:var(--bad)"></i>Reprovadas <b>${c.R}</b></span>` +
     (c.X + c.E ? `<span>Fora da conta: rascunho <b>${c.X}</b> · em análise <b>${c.E}</b></span>` : "");
-
-  const linhas = yms.map(m => { const k = conta(D.filter(p => p.data.startsWith(m))); return {m, ...k}; });
-  const tot = conta(D);
-  const linha = (rot, k, cls) => { const d = k.A + k.R, p = pct(k.A, d);
-    return `<tr class="${cls}"><td>${rot}</td><td>${k.T}</td><td>${k.A}</td><td>${k.R}</td><td>${k.X + k.E}</td>
-      <td><span class="mini"><i style="width:${p}%;background:var(--ok)"></i><i style="width:${d ? 100 - p : 0}%;background:var(--bad)"></i></span>${d ? p + "%" : "—"}</td></tr>`; };
-  $("mes").innerHTML = `<thead><tr><th>Mês</th><th>Total</th><th>Aprovadas</th><th>Reprovadas</th><th>Rascunho / análise</th><th>% aprovação</th></tr></thead><tbody>` +
-    linhas.map(k => linha(nomeMes(k.m), k, k.m === sel ? "sel" : "")).join("") + linha("Total", tot, sel ? "" : "sel") + `</tbody>`;
-  $("mes").querySelectorAll("tbody tr").forEach((tr, i) => { tr.style.cursor = "pointer"; tr.onclick = () => { sel = i < yms.length ? yms[i] : ""; tudo(); }; });
-
-  $("lt").textContent = "Pastas " + (sel ? "de " + nomeMes(sel) : "de todos os meses");
+  $("lt").textContent = "Pastas · " + desc();
   listas(L, c);
 }
 function listas(L, c) {
@@ -195,7 +271,7 @@ function listas(L, c) {
   $("listas").innerHTML = bloco("ok", "Aprovadas", "A") + bloco("bad", "Reprovadas", "R") +
     (c.E ? bloco("wait", "Enviadas p/ análise", "E") : "") + (c.X ? bloco("draft", "Rascunho / sem status", "X") : "");
 }
-$("busca").addEventListener("input", () => { const L = sel ? D.filter(p => p.data.startsWith(sel)) : D; listas(L, conta(L)); });
+$("busca").addEventListener("input", () => { const L = filtro(); listas(L, conta(L)); });
 tudo();
 </script>
 </body>

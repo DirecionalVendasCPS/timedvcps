@@ -353,3 +353,7 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 
 ### Atualização da base de ativos (07/12/2026, pedido do usuário)
 - BaseAtivos lida via get_spreadsheet (A nome, D atividade, M status, O nascimento, AJ GR, AL GV) → 55 linhas: 6 GVs + 49 corretores. Saíram Paulo Henrique Campos Almeida e Flávio Henrique Peres Whiteman (Flávio foi para FORA_BASE da roleta, porque aparece em folhas antigas); entrou Sara Sabino Ligeiro (GV Bruno / GR Patricia). GVs Ivan e Sandro não estão mais na base. Márcia Regina continua GV Bruno.
+
+### Pastas — calendário e Análise das ACs (07/12/2026, pedido do usuário)
+- pastas/index.html: os botões de mês viraram um calendário compacto no topo (direita), no estilo do de visitas, com o nº de ACs por dia; toque num dia = só aquele dia; "+ Somar dias" junta dias; nome do mês ou "mês inteiro" = mês todo (padrão: mês atual); "todos" = tudo. Endereço: #AAAA-MM, #todos ou #d1,d2.
+- O quadro "Mês a mês" saiu da página e foi para pastas/analise.html (botão "📊 Análise das ACs", senha = a mesma das outras análises, sessionStorage analise_ok), junto com rankings por equipe, correspondente, empreendimento e corretor (filtro por mês).

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Análise das ACs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Pastas (AC): status da análise de crédito; só o número da AC, a data e o status (nada do cliente) */
+:root{--bg:#0b1630;--panel:#12224a;--line:#22376b;--ink:#eef2fb;--muted:#93a3c8;--accent:#ffb627;--ok:#3ddc97;--bad:#ff6b81;--wait:#8fb8ff;--draft:#c8b6ff;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
+body{background:radial-gradient(1100px 480px at 50% -10%, rgba(255,182,39,.10), transparent 60%),var(--bg);min-height:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:26px}
+a.voltar{color:var(--muted);font-size:13px;text-decoration:none}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:6px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,56px);line-height:.95;margin:6px 0 0;letter-spacing:.01em;text-transform:uppercase}
+h1 span{color:var(--accent)}
+.upd{font-size:13px;color:var(--muted);margin-top:8px}
+.upd b{color:var(--ink)}
+h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 14px;font:600 14px var(--body);cursor:pointer;text-transform:capitalize}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#1b1300}
+.chips button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi.total{grid-column:1 / -1}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-top:4px solid var(--line)}
+.kpi .v{font-family:var(--display);font-weight:900;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--muted);margin-top:6px}
+.kpi.draft{border-top-color:var(--draft)} .kpi.draft .v{color:var(--draft)}
+.kpi.wait{border-top-color:var(--wait)} .kpi.wait .v{color:var(--wait)}
+.kpi.bad{border-top-color:var(--bad)} .kpi.bad .v{color:var(--bad)}
+.kpi.ok{border-top-color:var(--ok)} .kpi.ok .v{color:var(--ok)}
+.kpi.total{border-top-color:var(--accent)} .kpi.total .v{color:var(--accent)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.taxa{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.taxa .big{font-family:var(--display);font-weight:900;font-size:56px;line-height:1;color:var(--ok)}
+.taxa .big.r{color:var(--bad)}
+.taxa .t{color:var(--muted);font-size:14px}
+.split{display:flex;height:22px;border-radius:99px;overflow:hidden;background:#0b1630}
+.split i{display:block;height:100%}
+.split .a{background:var(--ok)} .split .r{background:var(--bad)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+.leg b{color:var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left;text-transform:capitalize}
+tr:last-child td{border-bottom:none}
+tr.sel td{background:#16295a}
+.mini{display:inline-flex;width:120px;height:9px;border-radius:99px;overflow:hidden;background:#0b1630;vertical-align:middle;margin-right:8px}
+.mini i{display:block;height:100%}
+.tbl{overflow:auto}
+@media (max-width:600px){#mes .mini{display:none}#mes th:nth-child(5),#mes td:nth-child(5){display:none}#mes{table-layout:fixed}#mes th:first-child{width:31%}#mes td:first-child{overflow-wrap:normal}#mes th,#mes td{padding:8px 4px;font-size:13px;white-space:normal;overflow-wrap:anywhere}#mes th{font-size:10px;letter-spacing:.02em;white-space:normal}}
+.listas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.listas{grid-template-columns:1fr}}
+.lista{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:4px solid var(--line)}
+.lista.ok{border-top-color:var(--ok)} .lista.bad{border-top-color:var(--bad)} .lista.wait{border-top-color:var(--wait)}
+.lista h3{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 10px;display:flex;justify-content:space-between}
+.lista ul{list-style:none;margin:0;padding:0;max-height:520px;overflow:auto}
+.lista li{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid #1b2f5e;font-variant-numeric:tabular-nums}
+.lista li:last-child{border-bottom:none}
+.lista li span{color:var(--muted);font-size:13px}
+.vazio{color:var(--muted);font-size:14px}
+.parte{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:4px solid var(--line)}
+.parte.ok{border-top-color:var(--ok)} .parte.bad{border-top-color:var(--bad)} .parte.wait{border-top-color:var(--wait)} .parte.draft{border-top-color:var(--draft)}
+.parte h3{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
+.parte .tbl{max-height:620px;overflow-y:auto;overflow-x:hidden}
+.parte table{font-size:13px;table-layout:fixed;width:100%}
+.parte td,.parte th{white-space:normal;padding:8px 6px;vertical-align:top;overflow-wrap:anywhere}
+.parte td small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.parte th{position:sticky;top:0;background:var(--panel);z-index:1}
+.parte td,.parte th{text-align:left;text-transform:none}
+.parte td.n,.parte th.n{text-align:right;font-variant-numeric:tabular-nums}
+.parte td.ac{font-weight:700}
+.parte td.sm{color:var(--muted);font-size:12px}
+@media (max-width:760px){
+  .parte table,.parte tbody,.parte tr,.parte td{display:block;width:100%}
+  .parte thead{display:none}
+  .parte tr{border-bottom:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+  .parte td{border:none;padding:2px 0;text-align:left!important}
+  .parte td::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+}
+.busca{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:500 15px var(--body);padding:10px 14px;margin-bottom:12px}
+.busca:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.partes{display:flex;flex-direction:column;gap:16px}
+.topo{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+@media (max-width:700px){.topo{grid-template-columns:1fr}.cal{justify-self:center}}
+.an-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#8fb8ff;color:#0b1630;border-radius:999px;padding:8px 14px;font:700 13px var(--body);text-decoration:none}
+.an-btn:hover{filter:brightness(1.08)}
+.an-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.periodo{font-size:15px;color:var(--muted);margin-top:10px}
+.periodo b{color:var(--accent)}
+.cal{width:280px;max-width:100%;background:#0f1d40;border:1px solid var(--line);border-radius:16px;padding:10px}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-mes{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.04em;text-transform:uppercase;background:none;border:none;color:var(--ink);cursor:pointer;padding:2px 6px;border-radius:8px}
+.cal-mes.sel{background:var(--accent);color:#1b1300}
+.cal-nav{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 14px var(--body);cursor:pointer}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-nav:focus-visible,.cal-d:focus-visible,.cal-mes:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-w{font-size:10px;font-weight:700;color:var(--muted);text-align:center;padding:1px 0 3px}
+.cal-d{aspect-ratio:1;border-radius:7px;border:1px solid transparent;background:var(--panel);color:var(--ink);font:600 11px var(--body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;font-variant-numeric:tabular-nums}
+.cal-d small{font-size:10px;font-weight:800;color:var(--accent);line-height:1}
+.cal-d.z small{color:#3a5190}
+.cal-d.outro{opacity:.45}
+.cal-d:hover:not(:disabled){border-color:var(--accent)}
+.cal-d:disabled{background:transparent;color:#3a5190;cursor:default}
+.cal-d.hoje{border-color:var(--muted)}
+.cal-d.sel{background:var(--accent);color:#1b1300}
+.cal-d.sel small{color:#1b1300}
+.cal-hint{font-size:11px;color:var(--muted);margin-top:6px;text-align:center;line-height:1.5}
+.lk{background:none;border:none;color:var(--accent);font:600 11px var(--body);cursor:pointer;text-decoration:underline;padding:0}
+.lk[aria-pressed=true]{color:var(--ink);text-decoration:none;font-weight:800}
+.cal-soma{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.soma-btn{font:700 11px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+.soma-btn[aria-pressed="true"]{background:var(--accent);color:#1b1300;border-color:var(--accent)}
+.soma-txt{font-size:11px;color:var(--muted)}
+.soma-txt b{color:var(--ink)}
+footer{font-size:13px;color:var(--muted);line-height:1.5}
+
+.lock{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lock-box{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 24px;width:min(420px,100%);display:grid;gap:12px}
+.lock-box h1{font-size:34px}
+.lock-box p{margin:0;color:var(--muted)}
+.lock-box input{background:#0f1d40;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:16px var(--body)}
+.lock-box button{background:var(--accent);color:var(--bg);border:none;border-radius:999px;padding:12px;font:700 15px var(--body);cursor:pointer}
+.erro{color:var(--bad);font-size:14px;min-height:1em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.rk td:first-child{text-transform:none;white-space:normal}
+.rk{table-layout:fixed}
+.rk .mini{width:54px}
+.rk th:nth-child(2),.rk th:nth-child(3),.rk th:nth-child(4){width:12%}
+.rk th:nth-child(5){width:24%}
+[hidden]{display:none!important}
+.rk th:first-child{width:40%}
+@media (max-width:600px){.rk .mini{display:none}.rk th,.rk td{padding:7px 4px;font-size:12px}.rk th{font-size:10px;white-space:normal}}
+.box h2 small{font-family:var(--body);font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500;margin-left:8px}
+</style>
+</head>
+<body>
+<div class="lock" id="lock">
+  <form class="lock-box" id="lock-form" autocomplete="off">
+    <a class="voltar" href="./">← Pastas (AC)</a>
+    <h1>Análise das <span style="color:var(--accent)">ACs</span></h1>
+    <p>Página restrita. Digite a senha.</p>
+    <input type="password" id="senha" placeholder="Senha" aria-label="Senha" required>
+    <button type="submit">Entrar</button>
+    <div class="erro" id="erro" role="alert"></div>
+  </form>
+</div>
+<div class="wrap" id="conteudo" hidden>
+  <header>
+    <a class="voltar" href="./">← Pastas (AC)</a>
+    <div class="eyebrow">Direcional Vendas · Campinas · Avaliações de crédito</div>
+    <h1>Análise das <span>ACs</span></h1>
+    <div class="upd">Dados da planilha (aba Pastas) até <b id="upd">—</b></div>
+  </header>
+
+  <section class="box">
+    <h2>Mês a mês</h2>
+    <div class="tbl"><table id="mes"></table></div>
+  </section>
+
+  <section>
+    <h2>Período dos rankings</h2>
+    <div class="chips" id="meses" role="group" aria-label="Escolha o período"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="box"><h2>Por equipe (GV)</h2><div class="tbl"><table class="rk" id="t-eq"></table></div></section>
+    <section class="box"><h2>Por correspondente</h2><div class="tbl"><table class="rk" id="t-corr"></table></div></section>
+    <section class="box"><h2>Por empreendimento</h2><div class="tbl"><table class="rk" id="t-emp"></table></div></section>
+    <section class="box"><h2>Por corretor <small>(mais pastas primeiro)</small></h2><div class="tbl" style="max-height:560px;overflow-y:auto"><table class="rk" id="t-cor"></table></div></section>
+  </div>
+
+  <footer>% aprovação = aprovadas ÷ (aprovadas + reprovadas); rascunhos e pastas em análise ficam fora da conta. Clique numa linha do mês a mês para usar o mês nos rankings. Sem nome do cliente e sem justificativa.</footer>
+</div>
+<script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script>')</script>
+<script>
+// senha: a mesma das outras análises (só o hash SHA-256 fica no código; vale enquanto a aba estiver aberta)
+const SENHA_HASH = "36bf03445a2cfa9ebc19b82aaa562958baa40415176ab0b52df51fd59873e7f6";
+async function hash(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+function liberar() { document.getElementById("lock").hidden = true; document.getElementById("conteudo").hidden = false; }
+document.getElementById("lock-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const i = document.getElementById("senha");
+  if (await hash(i.value) === SENHA_HASH) { try { sessionStorage.setItem("analise_ok", SENHA_HASH); } catch (x) {} liberar(); }
+  else { document.getElementById("erro").textContent = "Senha incorreta."; i.value = ""; i.focus(); }
+});
+try { if (sessionStorage.getItem("analise_ok") === SENHA_HASH) liberar(); } catch (x) {}
+if (document.getElementById("conteudo").hidden) document.getElementById("senha").focus();
+
+const D = PASTAS.pastas.map(([data, ac, s, fid, imob, cor, emp, corr]) => ({data, ac, s, imob, cor, emp, corr}));
+const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const curtoCorr = t => { t = String(t || ""); if (!t) return "—"; if (/^direcional/i.test(t)) return "Direcional"; const m = /^(.*?\))/.exec(t); return m ? m[1] : t.split(" ").slice(0, 3).join(" "); };
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const nomeMes = ym => MESES[+ym.slice(5, 7) - 1] + (ym.slice(0, 4) !== "2026" ? "/" + ym.slice(2, 4) : "");
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const $ = id => document.getElementById(id);
+const conta = l => { const c = {X: 0, E: 0, R: 0, A: 0}; l.forEach(p => c[p.s]++); c.T = l.length; return c; };
+$("upd").textContent = PASTAS.atualizado;
+const yms = [...new Set(D.map(p => p.data.slice(0, 7)))].sort().reverse();
+let sel = "";
+{ const h = location.hash.slice(1); if (yms.includes(h)) sel = h; }
+const barra = (k) => { const d = k.A + k.R, p = pct(k.A, d);
+  return `<span class="mini"><i style="width:${p}%;background:var(--ok)"></i><i style="width:${d ? 100 - p : 0}%;background:var(--bad)"></i></span>${d ? p + "%" : "—"}`; };
+function ranking(id, chave, rot) {
+  const L = sel ? D.filter(p => p.data.startsWith(sel)) : D, g = {};
+  L.forEach(p => { const k = chave(p) || "—"; (g[k] = g[k] || []).push(p); });
+  const rows = Object.entries(g).map(([k, l]) => ({k, ...conta(l)})).sort((a, b) => b.T - a.T || b.A - a.A || a.k.localeCompare(b.k, "pt-BR"));
+  $(id).innerHTML = `<thead><tr><th>${rot}</th><th>Total</th><th>Aprov.</th><th>Reprov.</th><th>% aprovação</th></tr></thead><tbody>` +
+    (rows.length ? rows.map(r => `<tr><td>${esc(r.k)}</td><td>${r.T}</td><td>${r.A}</td><td>${r.R}</td><td>${barra(r)}</td></tr>`).join("") : `<tr><td colspan="5" class="vazio">Nenhuma pasta.</td></tr>`) + `</tbody>`;
+}
+function tudo() {
+  $("meses").innerHTML = [["", "Todos"], ...yms.map(m => [m, nomeMes(m)])].map(([k, t]) => `<button data-m="${k}" aria-pressed="${k === sel}">${t}</button>`).join("");
+  $("meses").querySelectorAll("button").forEach(b => b.onclick = () => { sel = b.dataset.m; try { history.replaceState(null, "", sel ? "#" + sel : location.pathname); } catch (e) {} tudo(); });
+  const linha = (rot, k, cls) => `<tr class="${cls}"><td>${rot}</td><td>${k.T}</td><td>${k.A}</td><td>${k.R}</td><td>${k.X + k.E}</td><td>${barra(k)}</td></tr>`;
+  $("mes").innerHTML = `<thead><tr><th>Mês</th><th>Total</th><th>Aprovadas</th><th>Reprovadas</th><th>Rascunho / análise</th><th>% aprovação</th></tr></thead><tbody>` +
+    yms.map(m => linha(nomeMes(m), conta(D.filter(p => p.data.startsWith(m))), m === sel ? "sel" : "")).join("") + linha("Total", conta(D), sel ? "" : "sel") + `</tbody>`;
+  $("mes").querySelectorAll("tbody tr").forEach((tr, i) => { tr.style.cursor = "pointer"; tr.onclick = () => { sel = i < yms.length ? yms[i] : ""; tudo(); }; });
+  ranking("t-eq", p => { let t = String(p.imob || "").replace(/^Equipe /, "").replace(/^Direcional Vendas Spi\s*\S?\s*Equipe\s*/i, ""); return t.replace(/\s*-\s*Inativo$/i, " (inativo)"); }, "Equipe");
+  ranking("t-corr", p => curtoCorr(p.corr), "Correspondente");
+  ranking("t-emp", p => p.emp, "Empreendimento");
+  ranking("t-cor", p => p.cor, "Corretor");
+}
+tudo();
+</script>
+</body>
+</html>
