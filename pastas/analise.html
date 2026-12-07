@@ -139,16 +139,17 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
 td.vd b{color:var(--accent);font-size:15px}
 td.vd small{display:block;color:var(--muted);font-size:11px}
 .erro{color:var(--bad);font-size:14px;min-height:1em}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rks{display:flex;flex-direction:column;gap:16px}
+.rk th{position:sticky;top:0;background:var(--panel);z-index:1}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}}
 .rk td:first-child{text-transform:none;white-space:normal}
 .rk{table-layout:fixed}
-.rk .mini{width:54px}
-.rk th:nth-child(2),.rk th:nth-child(3),.rk th:nth-child(4){width:12%}
-.rk th:nth-child(5){width:24%}
+.rk th:first-child{width:22%}
+.rk th:nth-child(7){width:15%}
+.rk .mini{width:60px}
+.rk th{white-space:normal}
 [hidden]{display:none!important}
-.rk th:first-child{width:40%}
-@media (max-width:600px){.rk .mini{display:none}.rk th,.rk td{padding:7px 4px;font-size:12px}.rk th{font-size:10px;white-space:normal}}
+@media (max-width:600px){.rk th:first-child{width:30%}.rk th:nth-child(7){width:auto}.rk th:nth-child(4),.rk td:nth-child(4),.rk th:nth-child(7),.rk td:nth-child(7){display:none}.rk td{white-space:nowrap}.rk td:first-child{white-space:normal}.rk .mini{display:none}.rk th,.rk td{padding:7px 4px;font-size:12px}.rk th{font-size:10px;white-space:normal}}
 .box h2 small{font-family:var(--body);font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500;margin-left:8px}
 </style>
 </head>
@@ -181,16 +182,17 @@ td.vd small{display:block;color:var(--muted);font-size:11px}
     <div class="chips" id="meses" role="group" aria-label="Escolha o período"></div>
   </section>
 
-  <div class="grid2">
-    <section class="box"><h2>Por equipe (GV)</h2><div class="tbl"><table class="rk" id="t-eq"></table></div></section>
-    <section class="box"><h2>Por correspondente</h2><div class="tbl"><table class="rk" id="t-corr"></table></div></section>
+  <div class="rks">
+    <section class="box"><h2>Por GR</h2><div class="tbl"><table class="rk" id="t-gr"></table></div></section>
+    <section class="box"><h2>Por GV</h2><div class="tbl"><table class="rk" id="t-eq"></table></div></section>
+    <section class="box"><h2>Por corretor <small>(mais pastas primeiro)</small></h2><div class="tbl" style="max-height:620px;overflow-y:auto"><table class="rk" id="t-cor"></table></div></section>
     <section class="box"><h2>Por empreendimento</h2><div class="tbl"><table class="rk" id="t-emp"></table></div></section>
-    <section class="box"><h2>Por corretor <small>(mais pastas primeiro)</small></h2><div class="tbl" style="max-height:560px;overflow-y:auto"><table class="rk" id="t-cor"></table></div></section>
+    <section class="box"><h2>Por correspondente</h2><div class="tbl"><table class="rk" id="t-corr"></table></div></section>
   </div>
 
-  <footer>% aprovação = aprovadas ÷ (aprovadas + reprovadas). Vendas = pastas subidas no mês cujo FID aparece na aba Vendas (a venda pode ter sido no mês seguinte); % total → vendas = vendas ÷ total de pastas; % aprovadas → vendas = vendas ÷ aprovadas; rascunhos e pastas em análise ficam fora da conta. Clique numa linha do mês a mês para usar o mês nos rankings. Sem nome do cliente e sem justificativa.</footer>
+  <footer>% aprovação = aprovadas ÷ (aprovadas + reprovadas). Vendas = pastas subidas no mês cujo FID aparece na aba Vendas (a venda pode ter sido no mês seguinte); % total → vendas = vendas ÷ total de pastas; % aprovadas → vendas = vendas ÷ aprovadas; rascunhos e pastas em análise ficam fora da conta. Clique numa linha do mês a mês para usar o mês nos rankings (ordenados por vendas). GR: pelo GV da pasta; equipes que não existem mais usam o GR atual do corretor. Sem nome do cliente e sem justificativa.</footer>
 </div>
-<script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script>')</script>
+<script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script><script src="../roleta/dados.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
 // senha: a mesma das outras análises (só o hash SHA-256 fica no código; vale enquanto a aba estiver aberta)
 const SENHA_HASH = "36bf03445a2cfa9ebc19b82aaa562958baa40415176ab0b52df51fd59873e7f6";
@@ -222,10 +224,19 @@ const barra = (k) => { const d = k.A + k.R, p = pct(k.A, d);
 function ranking(id, chave, rot) {
   const L = sel ? D.filter(p => p.data.startsWith(sel)) : D, g = {};
   L.forEach(p => { const k = chave(p) || "—"; (g[k] = g[k] || []).push(p); });
-  const rows = Object.entries(g).map(([k, l]) => ({k, ...conta(l)})).sort((a, b) => b.T - a.T || b.A - a.A || a.k.localeCompare(b.k, "pt-BR"));
-  $(id).innerHTML = `<thead><tr><th>${rot}</th><th>Total</th><th>Aprov.</th><th>Reprov.</th><th>% aprovação</th></tr></thead><tbody>` +
-    (rows.length ? rows.map(r => `<tr><td>${esc(r.k)}</td><td>${r.T}</td><td>${r.A}</td><td>${r.R}</td><td>${barra(r)}</td></tr>`).join("") : `<tr><td colspan="5" class="vazio">Nenhuma pasta.</td></tr>`) + `</tbody>`;
+  const rows = Object.entries(g).map(([k, l]) => ({k, ...conta(l)})).sort((a, b) => b.V - a.V || b.A - a.A || b.T - a.T || a.k.localeCompare(b.k, "pt-BR"));
+  const tot = conta(L);
+  const tr = (r, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${esc(r.k)}</td><td>${r.A}</td><td>${r.A ? pct(r.V, r.A) + "%" : "—"}</td><td>${r.R}</td><td>${r.T}</td><td>${r.T ? pct(r.V, r.T) + "%" : "—"}</td><td>${barra(r)}</td><td class="vd"><b>${r.V || "—"}</b></td></tr>`;
+  $(id).innerHTML = `<thead><tr><th>${rot}</th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas → vendas</span><span class="sh">% aprov.→v</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total → vendas</span><span class="sh">% total→v</span></th><th><span class="lg">% aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th></tr></thead><tbody>` +
+    (rows.length ? rows.map(r => tr(r)).join("") + tr({k: "Total", ...tot}, "sel") : `<tr><td colspan="8" class="vazio">Nenhuma pasta.</td></tr>`) + `</tbody>`;
 }
+// GR: pelo GV da pasta; GV que não existe mais → GR atual do corretor (lista da roleta); senão "Sem GR"
+const GV_GR = {aldinei: "Takeashi", pina: "Takeashi", icaro: "Takeashi", shirley: "Takeashi", madeleine: "Patricia", mada: "Patricia", bruno: "Patricia", sandro: "Patricia", debora: "Gustavo", ivan: "Gustavo"};
+const semAc = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const COR_GR = {}; try { EQUIPE.forEach(e => COR_GR[semAc(e.nome)] = e.gr); Object.entries(FORA_BASE).forEach(([n, e]) => COR_GR[semAc(n)] = e.gr); } catch (e) {}
+const NOME_GR = {Takeashi: "Take", Patricia: "Paty", Gustavo: "Guga"};
+const gvDe = p => { const t = String(p.imob || "").replace(/^Equipe /, "").replace(/^Direcional Vendas Spi\s*\S?\s*Equipe\s*/i, ""); return t.replace(/\s*-\s*Inativo$/i, " (inativo)"); };
+const grDe = p => { const k = semAc(gvDe(p)).split(" ")[0]; const g = GV_GR[k] || COR_GR[semAc(p.cor)]; return g ? "GR " + (NOME_GR[g] || g) : "Sem GR (equipe inativa)"; };
 function tudo() {
   $("meses").innerHTML = [["", "Todos"], ...yms.map(m => [m, nomeMes(m)])].map(([k, t]) => `<button data-m="${k}" aria-pressed="${k === sel}">${t}</button>`).join("");
   $("meses").querySelectorAll("button").forEach(b => b.onclick = () => { sel = b.dataset.m; try { history.replaceState(null, "", sel ? "#" + sel : location.pathname); } catch (e) {} tudo(); });
@@ -233,7 +244,8 @@ function tudo() {
   $("mes").innerHTML = `<thead><tr><th>Mês</th><th><span class="lg">Rascunho / análise</span><span class="sh">Rasc.</span></th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas → vendas</span><span class="sh">% aprov.→v</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total → vendas</span><span class="sh">% total→v</span></th><th><span class="lg">% aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th></tr></thead><tbody>` +
     yms.map(m => linha(nomeMes(m), conta(D.filter(p => p.data.startsWith(m))), m === sel ? "sel" : "")).join("") + linha("Total", conta(D), sel ? "" : "sel") + `</tbody>`;
   $("mes").querySelectorAll("tbody tr").forEach((tr, i) => { tr.style.cursor = "pointer"; tr.onclick = () => { sel = i < yms.length ? yms[i] : ""; tudo(); }; });
-  ranking("t-eq", p => { let t = String(p.imob || "").replace(/^Equipe /, "").replace(/^Direcional Vendas Spi\s*\S?\s*Equipe\s*/i, ""); return t.replace(/\s*-\s*Inativo$/i, " (inativo)"); }, "Equipe");
+  ranking("t-gr", grDe, "GR");
+  ranking("t-eq", gvDe, "GV");
   ranking("t-corr", p => curtoCorr(p.corr), "Correspondente");
   ranking("t-emp", p => p.emp, "Empreendimento");
   ranking("t-cor", p => p.cor, "Corretor");
