@@ -188,7 +188,7 @@ td.vd small{display:block;color:var(--muted);font-size:11px}
     <section class="box"><h2>Por corretor <small>(mais pastas primeiro)</small></h2><div class="tbl" style="max-height:560px;overflow-y:auto"><table class="rk" id="t-cor"></table></div></section>
   </div>
 
-  <footer>% aprovação = aprovadas ÷ (aprovadas + reprovadas). Vendas = pastas subidas no mês cujo FID aparece na aba Vendas (a venda pode ter sido no mês seguinte); % pastas → vendas = vendas ÷ total de pastas; % aprovadas → vendas = vendas ÷ aprovadas; rascunhos e pastas em análise ficam fora da conta. Clique numa linha do mês a mês para usar o mês nos rankings. Sem nome do cliente e sem justificativa.</footer>
+  <footer>% aprovação = aprovadas ÷ (aprovadas + reprovadas). Vendas = pastas subidas no mês cujo FID aparece na aba Vendas (a venda pode ter sido no mês seguinte); % total → vendas = vendas ÷ total de pastas; % aprovadas → vendas = vendas ÷ aprovadas; rascunhos e pastas em análise ficam fora da conta. Clique numa linha do mês a mês para usar o mês nos rankings. Sem nome do cliente e sem justificativa.</footer>
 </div>
 <script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
@@ -230,7 +230,7 @@ function tudo() {
   $("meses").innerHTML = [["", "Todos"], ...yms.map(m => [m, nomeMes(m)])].map(([k, t]) => `<button data-m="${k}" aria-pressed="${k === sel}">${t}</button>`).join("");
   $("meses").querySelectorAll("button").forEach(b => b.onclick = () => { sel = b.dataset.m; try { history.replaceState(null, "", sel ? "#" + sel : location.pathname); } catch (e) {} tudo(); });
   const linha = (rot, k, cls) => `<tr class="${cls}"><td>${rot}</td><td>${k.T}</td><td>${k.A}</td><td>${k.R}</td><td>${k.X + k.E}</td><td>${barra(k)}</td><td class="vd"><b>${k.V || "—"}</b></td><td>${k.T ? pct(k.V, k.T) + "%" : "—"}</td><td>${k.A ? pct(k.V, k.A) + "%" : "—"}</td></tr>`;
-  $("mes").innerHTML = `<thead><tr><th>Mês</th><th>Total</th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Rascunho / análise</th><th><span class="lg">% aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th><th><span class="lg">% pastas → vendas</span><span class="sh">% total</span></th><th><span class="lg">% aprovadas → vendas</span><span class="sh">% aprov.</span></th></tr></thead><tbody>` +
+  $("mes").innerHTML = `<thead><tr><th>Mês</th><th>Total</th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Rascunho / análise</th><th><span class="lg">% aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th><th><span class="lg">% total → vendas</span><span class="sh">% total</span></th><th><span class="lg">% aprovadas → vendas</span><span class="sh">% aprov.</span></th></tr></thead><tbody>` +
     yms.map(m => linha(nomeMes(m), conta(D.filter(p => p.data.startsWith(m))), m === sel ? "sel" : "")).join("") + linha("Total", conta(D), sel ? "" : "sel") + `</tbody>`;
   $("mes").querySelectorAll("tbody tr").forEach((tr, i) => { tr.style.cursor = "pointer"; tr.onclick = () => { sel = i < yms.length ? yms[i] : ""; tudo(); }; });
   ranking("t-eq", p => { let t = String(p.imob || "").replace(/^Equipe /, "").replace(/^Direcional Vendas Spi\s*\S?\s*Equipe\s*/i, ""); return t.replace(/\s*-\s*Inativo$/i, " (inativo)"); }, "Equipe");
