@@ -135,7 +135,12 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
 .lock-box input{background:#0f1d40;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:16px var(--body)}
 .lock-box button{background:var(--accent);color:var(--bg);border:none;border-radius:999px;padding:12px;font:700 15px var(--body);cursor:pointer}
 .sh{display:none}
-@media (max-width:600px){#mes th:nth-child(5),#mes td:nth-child(5),#mes th:nth-child(8),#mes td:nth-child(8){display:none}#mes th:first-child{width:25%!important}#mes td{white-space:nowrap!important;overflow-wrap:normal!important}.lg{display:none}.sh{display:inline}#mes th{overflow-wrap:normal!important;word-break:normal}td.vd small{display:none!important}}
+#mes th{white-space:normal;line-height:1.25;vertical-align:bottom}
+#mes{table-layout:fixed}
+#mes th:first-child{width:13%}
+#mes th:nth-child(8){width:17%}
+.rk th{line-height:1.25;vertical-align:bottom}
+@media (max-width:600px){#mes th:first-child{width:24%!important}#mes th:nth-child(8){width:auto}#mes th,.rk th{white-space:normal!important;line-height:1.2}#mes th:nth-child(5),#mes td:nth-child(5),#mes th:nth-child(8),#mes td:nth-child(8){display:none}#mes th:first-child{width:25%!important}#mes td{white-space:nowrap!important;overflow-wrap:normal!important}.lg{display:none}.sh{display:inline}#mes th{overflow-wrap:normal!important;word-break:normal}td.vd small{display:none!important}}
 td.vd b{color:var(--accent);font-size:15px}
 td.vd small{display:block;color:var(--muted);font-size:11px}
 .erro{color:var(--bad);font-size:14px;min-height:1em}
@@ -227,7 +232,7 @@ function ranking(id, chave, rot) {
   const rows = Object.entries(g).map(([k, l]) => ({k, ...conta(l)})).sort((a, b) => b.V - a.V || b.A - a.A || b.T - a.T || a.k.localeCompare(b.k, "pt-BR"));
   const tot = conta(L);
   const tr = (r, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${esc(r.k)}</td><td>${r.A}</td><td>${r.A ? pct(r.V, r.A) + "%" : "—"}</td><td>${r.R}</td><td>${r.T}</td><td>${r.T ? pct(r.V, r.T) + "%" : "—"}</td><td>${barra(r)}</td><td class="vd"><b>${r.V || "—"}</b></td></tr>`;
-  $(id).innerHTML = `<thead><tr><th>${rot}</th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas → vendas</span><span class="sh">% aprov.→v</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total → vendas</span><span class="sh">% total→v</span></th><th><span class="lg">% aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th></tr></thead><tbody>` +
+  $(id).innerHTML = `<thead><tr><th>${rot}</th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas<br>→ vendas</span><span class="sh">% aprov.<br>→ vend.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total<br>→ vendas</span><span class="sh">% total<br>→ vend.</span></th><th><span class="lg">%<br>aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th></tr></thead><tbody>` +
     (rows.length ? rows.map(r => tr(r)).join("") + tr({k: "Total", ...tot}, "sel") : `<tr><td colspan="8" class="vazio">Nenhuma pasta.</td></tr>`) + `</tbody>`;
 }
 // GR: pelo GV da pasta; GV que não existe mais → GR atual do corretor (lista da roleta); senão "Sem GR"
@@ -241,7 +246,7 @@ function tudo() {
   $("meses").innerHTML = [["", "Todos"], ...yms.map(m => [m, nomeMes(m)])].map(([k, t]) => `<button data-m="${k}" aria-pressed="${k === sel}">${t}</button>`).join("");
   $("meses").querySelectorAll("button").forEach(b => b.onclick = () => { sel = b.dataset.m; try { history.replaceState(null, "", sel ? "#" + sel : location.pathname); } catch (e) {} tudo(); });
   const linha = (rot, k, cls) => `<tr class="${cls}"><td>${rot}</td><td>${k.X + k.E}</td><td>${k.A}</td><td>${k.A ? pct(k.V, k.A) + "%" : "—"}</td><td>${k.R}</td><td>${k.T}</td><td>${k.T ? pct(k.V, k.T) + "%" : "—"}</td><td>${barra(k)}</td><td class="vd"><b>${k.V || "—"}</b></td></tr>`;
-  $("mes").innerHTML = `<thead><tr><th>Mês</th><th><span class="lg">Rascunho / análise</span><span class="sh">Rasc.</span></th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas → vendas</span><span class="sh">% aprov.→v</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total → vendas</span><span class="sh">% total→v</span></th><th><span class="lg">% aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th></tr></thead><tbody>` +
+  $("mes").innerHTML = `<thead><tr><th>Mês</th><th><span class="lg">Rascunho /<br>análise</span><span class="sh">Rasc.</span></th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas<br>→ vendas</span><span class="sh">% aprov.<br>→ vend.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total<br>→ vendas</span><span class="sh">% total<br>→ vend.</span></th><th><span class="lg">%<br>aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th></tr></thead><tbody>` +
     yms.map(m => linha(nomeMes(m), conta(D.filter(p => p.data.startsWith(m))), m === sel ? "sel" : "")).join("") + linha("Total", conta(D), sel ? "" : "sel") + `</tbody>`;
   $("mes").querySelectorAll("tbody tr").forEach((tr, i) => { tr.style.cursor = "pointer"; tr.onclick = () => { sel = i < yms.length ? yms[i] : ""; tudo(); }; });
   ranking("t-gr", grDe, "GR");
