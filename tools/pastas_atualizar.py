@@ -4,13 +4,20 @@
 #   = colunas A, B, Q, C, E, F, G, H da aba Pastas, + "|Valor compra e venda|Renda Apurada|Valor do Financiamento" (J, K, L).
 # Pedido de 05/12 17:26-17:27: todas as colunas C–L menos a D (nome do cliente) e a I (justificativa).
 # NUNCA ler/publicar a coluna D (nome do cliente) nem a I (justificativa).
-import re, sys, json
+import re, sys, json, os
+from collections import Counter
 def num(v):
     v = (v or '').strip().replace('R$', '').replace(' ', '')
     if not v: return None
     if ',' in v: v = v.replace('.', '').replace(',', '.')
     try: return round(float(v), 2)
     except ValueError: return None
+def fmt_imob(t):
+    t = re.sub(r'^DIRECIONAL VENDAS SPI\s*[–-]\s*EQUIPE\s+', 'Equipe ', (t or '').strip(), flags=re.I)
+    return ' '.join(w.capitalize() if w.isupper() else w for w in t.split())
+def fmt_cor(t):
+    t = re.sub(r'^(.*?)((?: \S+)+)\2$', r'\1\2', ' '.join((t or '').split()))  # "Layane ... Bispo Silva Santos Bispo" duplicado
+    return ' '.join(w.capitalize() if w.isupper() and len(w) > 2 else (w.lower() if w.isupper() else w) for w in t.split())
 lin = []
 for l in sys.stdin.read().splitlines():
     p = l.strip().split('|')
@@ -31,7 +38,7 @@ for l in sys.stdin.read().splitlines():
     x = (p + [''] * 11)[3:11]
     imob = re.sub(r'^DIRECIONAL VENDAS SPI\s*[–-]\s*EQUIPE\s+', 'Equipe ', x[1].strip(), flags=re.I)
     imob = ' '.join(w.capitalize() if w.isupper() else w for w in imob.split())
-    cor = ' '.join(w.capitalize() if w.isupper() and len(w) > 2 else (w.lower() if w.isupper() else w) for w in x[2].split())
+    cor = fmt_cor(x[2])
     lin.append([f'{y}-{int(mo):02d}-{int(d):02d}', p[1].strip(), s, x[0].strip(), imob, cor, x[3].strip(), x[4].strip(), num(x[5]), num(x[6]), num(x[7])])
 # venda (pedido de 07/12/2026): FID da pasta encontrado na aba Vendas (coluna Q FID) -> mês da venda (AK) no 12º campo.
 # /tmp/pas/vendas_fid.txt = linhas "FID|AAAA-MM" (FID sem ponto). Sem o arquivo, mantém o que já estava publicado (por AC).
@@ -50,17 +57,17 @@ else:
     except Exception: pass
 for x in lin: x.append(vfid.get(x[3].replace('.', ''), ''))
 lin.sort(key=lambda x: (x[0], x[1]), reverse=True)
-# vendas facilitadas (pedido de 07/12/2026): não passam por pasta; regra do usuário (07/12 12:29): G "Venda facilitada" = verdadeiro, SEM FID (Q), contadas pelo mês da "Data Confirmação Venda 2.0" (F); sem F, usa o mês da venda (AK).
-# /tmp/pas/vendas_fac.txt = linhas "AAAA-MM|n". Sem o arquivo, mantém o que já estava publicado.
-fac = {}
-if os.path.exists('/tmp/pas/vendas_fac.txt'):
-    for l in open('/tmp/pas/vendas_fac.txt').read().splitlines():
-        a = l.split('|')
-        if len(a) == 2 and a[1].strip().isdigit(): fac[a[0].strip()] = int(a[1])
+# vendas facilitadas (pedidos de 07/12/2026): aba Vendas com G "Venda facilitada" = verdadeiro e SEM FID (Q); mês = Data Confirmação
+# Venda 2.0 (F), ou o mês da venda (AK) se F estiver vazia. Não passam por pasta. /tmp/pas/fac_lista.json = [[AAAA-MM, Imobiliária (S),
+# Corretor (T), Empreendimento (D)], ...] — nunca a coluna M/Z (cliente). Sem o arquivo, mantém o que já estava publicado.
+fac_l = []
+if os.path.exists('/tmp/pas/fac_lista.json'):
+    for m_, im, co, em in json.load(open('/tmp/pas/fac_lista.json')): fac_l.append([m_, fmt_imob(im), fmt_cor(co), em])
 else:
-    try: fac = json.loads(re.search(r'const PASTAS = (.*);', open('pastas/dados.js').read()).group(1)).get('facilitadas', {})
+    try: fac_l = json.loads(re.search(r'const PASTAS = (.*);', open('pastas/dados.js').read()).group(1)).get('fac', [])
     except Exception: pass
-out = {'atualizado': sys.argv[1], 'pastas': lin, 'facilitadas': fac}
+fac = dict(Counter(x[0] for x in fac_l))
+out = {'atualizado': sys.argv[1], 'pastas': lin, 'facilitadas': fac, 'fac': fac_l}
 open('pastas/dados.js', 'w').write('// gerado por tools/pastas_atualizar.py — não editar à mão (só dados internos: AC, FID, equipe, corretor, empreendimento, correspondente; nada do cliente)\n'
                                    'const PASTAS = ' + json.dumps(out, ensure_ascii=False) + ';\n')
 from collections import Counter

@@ -151,11 +151,11 @@ td.vd small{display:block;color:var(--muted);font-size:11px}
 .rk td:first-child{text-transform:none;white-space:normal}
 .rk{table-layout:fixed}
 .rk th:first-child{width:22%}
-.rk th:nth-child(7){width:15%}
+.rk th:nth-child(7){width:14%}
 .rk .mini{width:60px}
 .rk th{white-space:normal}
 [hidden]{display:none!important}
-@media (max-width:600px){.rk th:first-child{width:30%}.rk th:nth-child(7){width:auto}.rk th:nth-child(4),.rk td:nth-child(4),.rk th:nth-child(7),.rk td:nth-child(7){display:none}.rk td{white-space:nowrap}.rk td:first-child{white-space:normal}.rk .mini{display:none}.rk th,.rk td{padding:7px 4px;font-size:12px}.rk th{font-size:10px;white-space:normal}}
+@media (max-width:600px){.rk th:first-child{width:26%}.rk th:nth-child(7){width:auto}.rk th:nth-child(4),.rk td:nth-child(4),.rk th:nth-child(7),.rk td:nth-child(7){display:none}.rk td{white-space:nowrap}.rk td:first-child{white-space:normal}.rk .mini{display:none}.rk th,.rk td{padding:7px 4px;font-size:12px}.rk th{font-size:10px;white-space:normal}}
 .box h2 small{font-family:var(--body);font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500;margin-left:8px}
 </style>
 </head>
@@ -196,7 +196,7 @@ td.vd small{display:block;color:var(--muted);font-size:11px}
     <section class="box"><h2>Por correspondente</h2><div class="tbl"><table class="rk" id="t-corr"></table></div></section>
   </div>
 
-  <footer>% aprovação = aprovadas ÷ (aprovadas + reprovadas). Vendas comercial = pastas subidas no mês cujo FID aparece na aba Vendas (a venda pode ter sido no mês seguinte); as conversões usam só as vendas comerciais. Vendas facilitada = vendas da aba Vendas marcadas como "Venda facilitada" e sem FID, pelo mês da Data Confirmação Venda 2.0 — sem essa data, pelo mês da venda (não passam por pasta, por isso ficam fora das conversões e dos rankings); % total → vendas = vendas ÷ total de pastas; % aprovadas → vendas = vendas ÷ aprovadas; rascunhos e pastas em análise ficam fora da conta. Clique numa linha do mês a mês para usar o mês nos rankings (ordenados por vendas). GR: pelo GV da pasta; equipes que não existem mais usam o GR atual do corretor. Sem nome do cliente e sem justificativa.</footer>
+  <footer>% aprovação = aprovadas ÷ (aprovadas + reprovadas). Vendas comercial = pastas subidas no mês cujo FID aparece na aba Vendas (a venda pode ter sido no mês seguinte); as conversões usam só as vendas comerciais. Vendas facilitada = vendas da aba Vendas marcadas como "Venda facilitada" e sem FID, pelo mês da Data Confirmação Venda 2.0 — sem essa data, pelo mês da venda (não passam por pasta, por isso ficam fora das conversões; nos rankings entram só na coluna Vendas facilitada, pelo GV, corretor e empreendimento da aba Vendas); % total → vendas = vendas ÷ total de pastas; % aprovadas → vendas = vendas ÷ aprovadas; rascunhos e pastas em análise ficam fora da conta. Clique numa linha do mês a mês para usar o mês nos rankings (ordenados por vendas). GR: pelo GV da pasta; equipes que não existem mais usam o GR atual do corretor. Sem nome do cliente e sem justificativa.</footer>
 </div>
 <script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script><script src="../roleta/dados.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
@@ -223,19 +223,23 @@ const $ = id => document.getElementById(id);
 const conta = l => { const c = {X: 0, E: 0, R: 0, A: 0, V: 0}; l.forEach(p => { c[p.s]++; if (p.venda) c.V++; }); c.T = l.length; return c; };
 $("upd").textContent = PASTAS.atualizado;
 const FAC = PASTAS.facilitadas || {};
+// vendas facilitadas (sem pasta): mesmo formato de campos das pastas para entrar nos rankings
+const FACL = (PASTAS.fac || []).map(([mes, imob, cor, emp]) => ({mes, imob, cor, emp, corr: "Venda facilitada (sem pasta)", s: ""}));
 const yms = [...new Set(D.map(p => p.data.slice(0, 7)))].sort().reverse();
 let sel = "";
 { const h = location.hash.slice(1); if (yms.includes(h)) sel = h; }
 const barra = (k) => { const d = k.A + k.R, p = pct(k.A, d);
   return `<span class="mini"><i style="width:${p}%;background:var(--ok)"></i><i style="width:${d ? 100 - p : 0}%;background:var(--bad)"></i></span>${d ? p + "%" : "—"}`; };
 function ranking(id, chave, rot) {
-  const L = sel ? D.filter(p => p.data.startsWith(sel)) : D, g = {};
+  const L = sel ? D.filter(p => p.data.startsWith(sel)) : D, g = {}, gf = {};
   L.forEach(p => { const k = chave(p) || "—"; (g[k] = g[k] || []).push(p); });
-  const rows = Object.entries(g).map(([k, l]) => ({k, ...conta(l)})).sort((a, b) => b.V - a.V || b.A - a.A || b.T - a.T || a.k.localeCompare(b.k, "pt-BR"));
-  const tot = conta(L);
-  const tr = (r, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${esc(r.k)}</td><td>${r.A}</td><td>${r.A ? pct(r.V, r.A) + "%" : "—"}</td><td>${r.R}</td><td>${r.T}</td><td>${r.T ? pct(r.V, r.T) + "%" : "—"}</td><td>${barra(r)}</td><td class="vd"><b>${r.V || "—"}</b></td></tr>`;
-  $(id).innerHTML = `<thead><tr><th>${rot}</th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas<br>→ vendas</span><span class="sh">% aprov.<br>→ vend.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total<br>→ vendas</span><span class="sh">% total<br>→ vend.</span></th><th><span class="lg">%<br>aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas<br>comercial</span><span class="sh">Vend.<br>com.</span></th></tr></thead><tbody>` +
-    (rows.length ? rows.map(r => tr(r)).join("") + tr({k: "Total", ...tot}, "sel") : `<tr><td colspan="8" class="vazio">Nenhuma pasta.</td></tr>`) + `</tbody>`;
+  const FL = FACL.filter(f => !sel || f.mes === sel);
+  FL.forEach(f => { const k = chave(f) || "—"; gf[k] = (gf[k] || 0) + 1; if (!g[k]) g[k] = []; });
+  const rows = Object.entries(g).map(([k, l]) => ({k, ...conta(l), F: gf[k] || 0})).sort((a, b) => (b.V + b.F) - (a.V + a.F) || b.V - a.V || b.A - a.A || b.T - a.T || a.k.localeCompare(b.k, "pt-BR"));
+  const tot = {...conta(L), F: FL.length};
+  const tr = (r, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${esc(r.k)}</td><td>${r.A}</td><td>${r.A ? pct(r.V, r.A) + "%" : "—"}</td><td>${r.R}</td><td>${r.T}</td><td>${r.T ? pct(r.V, r.T) + "%" : "—"}</td><td>${r.T ? barra(r) : "—"}</td><td class="vd"><b>${r.V || "—"}</b></td><td class="vd fac"><b>${r.F || "—"}</b></td></tr>`;
+  $(id).innerHTML = `<thead><tr><th>${rot}</th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas<br>→ vendas</span><span class="sh">% aprov.<br>→ vend.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total<br>→ vendas</span><span class="sh">% total<br>→ vend.</span></th><th><span class="lg">%<br>aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas<br>comercial</span><span class="sh">Vend.<br>com.</span></th><th><span class="lg">Vendas<br>facilitada</span><span class="sh">Vend.<br>facil.</span></th></tr></thead><tbody>` +
+    (rows.length ? rows.map(r => tr(r)).join("") + tr({k: "Total", ...tot}, "sel") : `<tr><td colspan="9" class="vazio">Nenhuma pasta.</td></tr>`) + `</tbody>`;
 }
 // GR: pelo GV da pasta; GV que não existe mais → GR atual do corretor (lista da roleta); senão "Sem GR"
 const GV_GR = {aldinei: "Takeashi", pina: "Takeashi", icaro: "Takeashi", shirley: "Takeashi", madeleine: "Patricia", mada: "Patricia", bruno: "Patricia", sandro: "Patricia", debora: "Gustavo", ivan: "Gustavo"};
