@@ -121,12 +121,10 @@ const EQUIPE = [
     {nome: "Ana Lucia Menezes de Paula", gv: "Ícaro", gr: "Takeashi"},
     {nome: "José Raimundo da Silva", gv: "Ícaro", gr: "Takeashi"},
     {nome: "Luciana Lemes", gv: "Ícaro", gr: "Takeashi"},
-    {nome: "Paulo Henrique Campos Almeida", gv: "Ícaro", gr: "Takeashi"},
     {nome: "Roseli Martim Tibiriça", gv: "Ícaro", gr: "Takeashi"},
     {nome: "Teresinha Aparecida Crivelaro Lopes", gv: "Ícaro", gr: "Takeashi"},
     {nome: "Valda Terezinha Delanhese Francisco", gv: "Ícaro", gr: "Takeashi"},
     {nome: "Vanderlucia de Oliveira Batista Pereira", gv: "Ícaro", gr: "Takeashi"},
-    {nome: "Flávio Henrique Peres Whiteman", gv: "Bruno", gr: "Patricia"},
     {nome: "Guilherme Garcia", gv: "Bruno", gr: "Patricia"},
     {nome: "Jonathan Pereira da Silva", gv: "Bruno", gr: "Patricia"},
     {nome: "José Paulo Salvador Júnior", gv: "Bruno", gr: "Patricia"},
@@ -147,6 +145,7 @@ const EQUIPE = [
     {nome: "Layane Silva Santos Bispo", gv: "Mada", gr: "Patricia"},
     {nome: "Sonia Maria de Oliveira Maruki", gv: "Mada", gr: "Patricia"},
     {nome: "Márcia Regina Masini Visibelli", gv: "Bruno", gr: "Patricia"},
+    {nome: "Sara Sabino Ligeiro", gv: "Bruno", gr: "Patricia"},
     {nome: "Lincoln Farah", gv: "Débora", gr: "Gustavo"},
     {nome: "Ademir Renaldini", gv: "Débora", gr: "Gustavo"},
     {nome: "Mariana Lazaretti Salomão", gv: "Débora", gr: "Gustavo"},
@@ -157,4 +156,4 @@ const EQUIPE = [
     {nome: "Roseli Sampaio Bastos Ferreira", gv: "Débora", gr: "Gustavo"},
 ];
 // nomes da folha que não estão na base de corretores ativos: GV/GR como escrito na folha
-const FORA_BASE = {"Marlene Santana Corrêa dos Santos": {gv: "Bruno", gr: "Patricia"}, "José Carlos de Faria": {gv: "Pina", gr: "Takeashi"}};
+const FORA_BASE = {"Marlene Santana Corrêa dos Santos": {gv: "Bruno", gr: "Patricia"}, "Flávio Henrique Peres Whiteman": {gv: "Bruno", gr: "Patricia"}, "José Carlos de Faria": {gv: "Pina", gr: "Takeashi"}};

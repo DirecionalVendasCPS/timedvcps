@@ -350,3 +350,6 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Status: "Análise aprovada" = aprovada; "Análise reprovada" = reprovada; "rascunho" ou vazio = rascunho; qualquer outro (enviado/em análise) = enviado p/ análise. % aprovação = A ÷ (A + R).
 - Atualizar em toda rodada automática (junto com o bloco PAS).
 - 05/12 17:26: as listas da página Pastas viraram 2 tabelas (Aprovadas / Reprovadas) com: data, AC (B), FID (C), imobiliária/equipe (E), corretor (F), empreendimento (G), correspondente (H), valor compra e venda (J), renda apurada (K) e financiamento (L). O usuário pediu tudo MENOS a justificativa (I); o nome do cliente (D) NUNCA. Leitura: get_spreadsheet com ranges ["Pastas!A1:C1000","Pastas!E1:H1000","Pastas!Q1:Q1000"] e depois ["Pastas!B1:B1000","Pastas!J1:L1000"] (casar pela AC) → linhas "d/m/aaaa|AC|status|FID|imob|corretor|emp|corresp|valor|renda|financ".
+
+### Atualização da base de ativos (07/12/2026, pedido do usuário)
+- BaseAtivos lida via get_spreadsheet (A nome, D atividade, M status, O nascimento, AJ GR, AL GV) → 55 linhas: 6 GVs + 49 corretores. Saíram Paulo Henrique Campos Almeida e Flávio Henrique Peres Whiteman (Flávio foi para FORA_BASE da roleta, porque aparece em folhas antigas); entrou Sara Sabino Ligeiro (GV Bruno / GR Patricia). GVs Ivan e Sandro não estão mais na base. Márcia Regina continua GV Bruno.
