@@ -60,7 +60,7 @@ tr.sel td{background:#16295a}
 .mini{display:inline-flex;width:120px;height:9px;border-radius:99px;overflow:hidden;background:#0b1630;vertical-align:middle;margin-right:8px}
 .mini i{display:block;height:100%}
 .tbl{overflow:auto}
-@media (max-width:600px){#mes .mini{display:none}#mes th:nth-child(5),#mes td:nth-child(5){display:none}#mes{table-layout:fixed}#mes th:first-child{width:31%}#mes td:first-child{overflow-wrap:normal}#mes th,#mes td{padding:8px 4px;font-size:13px;white-space:normal;overflow-wrap:anywhere}#mes th{font-size:10px;letter-spacing:.02em;white-space:normal}}
+@media (max-width:600px){#mes .mini{display:none}#mes th:nth-child(2),#mes td:nth-child(2){display:none}#mes{table-layout:fixed}#mes th:first-child{width:31%}#mes td:first-child{overflow-wrap:normal}#mes th,#mes td{padding:8px 4px;font-size:13px;white-space:normal;overflow-wrap:anywhere}#mes th{font-size:10px;letter-spacing:.02em;white-space:normal}}
 .listas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:700px){.listas{grid-template-columns:1fr}}
 .lista{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:4px solid var(--line)}
@@ -135,7 +135,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
 .lock-box input{background:#0f1d40;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:16px var(--body)}
 .lock-box button{background:var(--accent);color:var(--bg);border:none;border-radius:999px;padding:12px;font:700 15px var(--body);cursor:pointer}
 .sh{display:none}
-@media (max-width:600px){#mes th:nth-child(6),#mes td:nth-child(6),#mes th:nth-child(4),#mes td:nth-child(4){display:none}#mes th:first-child{width:25%!important}#mes td{white-space:nowrap!important;overflow-wrap:normal!important}.lg{display:none}.sh{display:inline}#mes th{overflow-wrap:normal!important;word-break:normal}td.vd small{display:none!important}}
+@media (max-width:600px){#mes th:nth-child(5),#mes td:nth-child(5),#mes th:nth-child(8),#mes td:nth-child(8){display:none}#mes th:first-child{width:25%!important}#mes td{white-space:nowrap!important;overflow-wrap:normal!important}.lg{display:none}.sh{display:inline}#mes th{overflow-wrap:normal!important;word-break:normal}td.vd small{display:none!important}}
 td.vd b{color:var(--accent);font-size:15px}
 td.vd small{display:block;color:var(--muted);font-size:11px}
 .erro{color:var(--bad);font-size:14px;min-height:1em}
@@ -229,8 +229,8 @@ function ranking(id, chave, rot) {
 function tudo() {
   $("meses").innerHTML = [["", "Todos"], ...yms.map(m => [m, nomeMes(m)])].map(([k, t]) => `<button data-m="${k}" aria-pressed="${k === sel}">${t}</button>`).join("");
   $("meses").querySelectorAll("button").forEach(b => b.onclick = () => { sel = b.dataset.m; try { history.replaceState(null, "", sel ? "#" + sel : location.pathname); } catch (e) {} tudo(); });
-  const linha = (rot, k, cls) => `<tr class="${cls}"><td>${rot}</td><td>${k.T}</td><td>${k.A}</td><td>${k.R}</td><td>${k.X + k.E}</td><td>${barra(k)}</td><td class="vd"><b>${k.V || "—"}</b></td><td>${k.T ? pct(k.V, k.T) + "%" : "—"}</td><td>${k.A ? pct(k.V, k.A) + "%" : "—"}</td></tr>`;
-  $("mes").innerHTML = `<thead><tr><th>Mês</th><th>Total</th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Rascunho / análise</th><th><span class="lg">% aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th><th><span class="lg">% total → vendas</span><span class="sh">% total</span></th><th><span class="lg">% aprovadas → vendas</span><span class="sh">% aprov.</span></th></tr></thead><tbody>` +
+  const linha = (rot, k, cls) => `<tr class="${cls}"><td>${rot}</td><td>${k.X + k.E}</td><td>${k.A}</td><td>${k.A ? pct(k.V, k.A) + "%" : "—"}</td><td>${k.R}</td><td>${k.T}</td><td>${k.T ? pct(k.V, k.T) + "%" : "—"}</td><td>${barra(k)}</td><td class="vd"><b>${k.V || "—"}</b></td></tr>`;
+  $("mes").innerHTML = `<thead><tr><th>Mês</th><th><span class="lg">Rascunho / análise</span><span class="sh">Rasc.</span></th><th><span class="lg">Aprovadas</span><span class="sh">Aprov.</span></th><th><span class="lg">% aprovadas → vendas</span><span class="sh">% aprov.→v</span></th><th><span class="lg">Reprovadas</span><span class="sh">Reprov.</span></th><th>Total</th><th><span class="lg">% total → vendas</span><span class="sh">% total→v</span></th><th><span class="lg">% aprovação</span><span class="sh">% aprov.</span></th><th><span class="lg">Vendas</span><span class="sh">Vend.</span></th></tr></thead><tbody>` +
     yms.map(m => linha(nomeMes(m), conta(D.filter(p => p.data.startsWith(m))), m === sel ? "sel" : "")).join("") + linha("Total", conta(D), sel ? "" : "sel") + `</tbody>`;
   $("mes").querySelectorAll("tbody tr").forEach((tr, i) => { tr.style.cursor = "pointer"; tr.onclick = () => { sel = i < yms.length ? yms[i] : ""; tudo(); }; });
   ranking("t-eq", p => { let t = String(p.imob || "").replace(/^Equipe /, "").replace(/^Direcional Vendas Spi\s*\S?\s*Equipe\s*/i, ""); return t.replace(/\s*-\s*Inativo$/i, " (inativo)"); }, "Equipe");
