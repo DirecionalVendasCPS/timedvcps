@@ -42,6 +42,11 @@ h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.03e
 .kpi.total{border-top-color:var(--accent)} .kpi.total .v{color:var(--accent)}
 .kpi.vcom{border-top-color:#ff8a3d} .kpi.vcom .v{color:#ff8a3d}
 .kpi.vfac{border-top-color:#c8b6ff} .kpi.vfac .v{color:#c8b6ff}
+tr.vendeu td:first-child{box-shadow:inset 4px 0 0 var(--vcor)}
+tr.vc{--vcor:#ff8a3d} tr.vf{--vcor:#c8b6ff}
+tr.vendeu td.ac{color:var(--vcor)}
+@media (max-width:760px){tr.vendeu{box-shadow:inset 4px 0 0 var(--vcor);padding-left:14px!important}tr.vendeu td:first-child{box-shadow:none}}
+.vtag{display:table;margin:3px 0 1px;padding:1px 7px!important;border-radius:999px;font:700 10px var(--body);letter-spacing:.02em;text-transform:uppercase;color:#1b1300;background:var(--vcor);vertical-align:2px;white-space:nowrap}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
 .taxa{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .taxa .big{font-family:var(--display);font-weight:900;font-size:56px;line-height:1;color:var(--ok)}
@@ -172,11 +177,11 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
   <footer>Dados da aba Pastas sem o nome do cliente e sem a justificativa.
     Percentual de aprovação = aprovadas ÷ (aprovadas + reprovadas); rascunhos e pastas ainda em análise ficam fora da conta.
     Pastas sem status na planilha contam como enviadas p/ análise se forem dos últimos 30 dias, e como rascunho se forem mais antigas.
-    Vendas comercial = pastas do período cujo FID aparece na aba Vendas (a venda pode ter sido depois). Vendas facilitada = vendas da aba Vendas marcadas como facilitada e sem FID, pela data da Confirmação Venda 2.0 (ou da venda).</footer>
+    Vendas comercial = pastas do período cujo FID aparece na aba Vendas (a venda pode ter sido depois). Vendas facilitada = vendas da aba Vendas marcadas como facilitada: as sem FID pela data da Confirmação Venda 2.0 (ou da venda) e as que já tinham AC pela data da pasta. ACs que viraram venda ficam marcadas na lista (laranja = comercial, lilás = facilitada).</footer>
 </div>
 <script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
-const D = PASTAS.pastas.map(([data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin, venda, fgts]) => ({data, ac, s, fid, imob, emp, corr, vv, renda, fin, fgts, venda: venda || ""}));
+const D = PASTAS.pastas.map(([data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin, venda, fgts, vtipo]) => ({data, ac, s, fid, imob, emp, corr, vv, renda, fin, fgts, venda: venda || "", vtipo: vtipo || (venda ? "C" : "")}));
 // vendas facilitadas (sem pasta): mês e data da Confirmação Venda 2.0 (ou da venda)
 const FAC = (PASTAS.fac || []).map(f => ({mes: f[0], data: f[4] || ""}));
 const brl = v => v == null || v === 0 ? "—" : v.toLocaleString("pt-BR", {style: "currency", currency: "BRL", maximumFractionDigits: 0});
@@ -255,7 +260,7 @@ function tudo() {
   const L = filtro();
   const c = conta(L);
   $("periodo").innerHTML = "Período: <b>" + desc() + "</b>";
-  $("kpis").innerHTML = [["draft", c.X, "Rascunho"], ["wait", c.E, "Enviado p/ análise"], ["bad", c.R, "Reprovadas"], ["ok", c.A, "Aprovadas"], ["total", c.T, "Total"], ["vcom", L.filter(p => p.venda).length, "Vendas comercial"], ["vfac", facPer().length, "Vendas facilitada"]]
+  $("kpis").innerHTML = [["draft", c.X, "Rascunho"], ["wait", c.E, "Enviado p/ análise"], ["bad", c.R, "Reprovadas"], ["ok", c.A, "Aprovadas"], ["total", c.T, "Total"], ["vcom", L.filter(p => p.venda && p.vtipo !== "F").length, "Vendas comercial"], ["vfac", facPer().length + L.filter(p => p.vtipo === "F").length, "Vendas facilitada"]]
     .map(([k, v, l]) => `<div class="kpi ${k}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
   const dec = c.A + c.R, pa = pct(c.A, dec), pr = dec ? 100 - pa : 0;
   $("taxa").innerHTML = dec
@@ -273,7 +278,7 @@ function listas(L, c) {
   const bloco = (cls, tit, s) => { const l = L.filter(p => p.s === s && casa(p));
     return `<div class="parte ${cls}"><h3><span>${tit}</span><span>${l.length}</span></h3>` +
       (l.length ? `<div class="tbl"><table><thead><tr><th style="width:14%">AC · data</th><th style="width:9%">FID</th><th style="width:15%">Imobiliária</th><th style="width:15%">Empreendimento</th><th style="width:12%">Correspondente</th><th class="n" style="width:9%">Valor C&amp;V</th><th class="n" style="width:9%">Renda</th><th class="n" style="width:9%">Financ.</th><th class="n" style="width:8%">FGTS</th></tr></thead><tbody>` +
-        l.map(p => `<tr><td class="ac" data-l="AC">${esc(p.ac)}<small>${fmt(p.data)}</small></td><td data-l="FID">${esc(p.fid) || "—"}</td><td data-l="Imobiliária">${esc(String(p.imob || "").replace(/^Equipe /, ""))}</td><td data-l="Empreendimento">${esc(p.emp)}</td><td class="sm" data-l="Correspondente" title="${esc(p.corr)}">${esc(curtoCorr(p.corr))}</td><td class="n" data-l="Valor C&amp;V">${mil(p.vv)}</td><td class="n" data-l="Renda">${brl(p.renda)}</td><td class="n" data-l="Financ.">${mil(p.fin)}</td><td class="n" data-l="FGTS">${brl(p.fgts)}</td></tr>`).join("") +
+        l.map(p => `<tr${p.venda ? ` class="vendeu ${p.vtipo === "F" ? "vf" : "vc"}"` : ""}><td class="ac" data-l="AC">${esc(p.ac)}${p.venda ? `<span class="vtag" title="Virou venda ${p.vtipo === "F" ? "facilitada" : "comercial"} (mês da venda: ${nomeMes(p.venda)})">${p.vtipo === "F" ? "venda facilitada" : "venda comercial"}</span>` : ""}<small>${fmt(p.data)}</small></td><td data-l="FID">${esc(p.fid) || "—"}</td><td data-l="Imobiliária">${esc(String(p.imob || "").replace(/^Equipe /, ""))}</td><td data-l="Empreendimento">${esc(p.emp)}</td><td class="sm" data-l="Correspondente" title="${esc(p.corr)}">${esc(curtoCorr(p.corr))}</td><td class="n" data-l="Valor C&amp;V">${mil(p.vv)}</td><td class="n" data-l="Renda">${brl(p.renda)}</td><td class="n" data-l="Financ.">${mil(p.fin)}</td><td class="n" data-l="FGTS">${brl(p.fgts)}</td></tr>`).join("") +
         `</tbody></table></div>` : `<p class="vazio">Nenhuma.</p>`) + `</div>`; };
   $("listas").innerHTML = bloco("ok", "Aprovadas", "A") + bloco("bad", "Reprovadas", "R") +
     (c.E ? bloco("wait", "Enviadas p/ análise", "E") : "") + (c.X ? bloco("draft", "Rascunho / sem status", "X") : "");

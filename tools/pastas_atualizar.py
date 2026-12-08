@@ -46,16 +46,21 @@ for l in sys.stdin.read().splitlines():
 # /tmp/pas/vendas_fid.txt = linhas "FID|AAAA-MM" (FID sem ponto). Sem o arquivo, mantém o que já estava publicado (por AC).
 import os
 vfid = {}
+vtipo = {}
 if os.path.exists('/tmp/pas/vendas_fid.txt'):
     for l in open('/tmp/pas/vendas_fid.txt').read().splitlines():
         a = l.split('|')
-        if len(a) == 2 and a[0].strip(): vfid[a[0].strip()] = a[1].strip()
+        if len(a) >= 2 and a[0].strip():
+            vfid[a[0].strip()] = a[1].strip()
+            if len(a) > 2: vtipo[a[0].strip()] = a[2].strip()  # C = comercial, F = marcada como facilitada (com AC/FID)
 else:
     try:
         old = json.loads(re.search(r'const PASTAS = (.*);', open('pastas/dados.js').read()).group(1))
         ant = {x[1]: x[11] for x in old['pastas'] if len(x) > 11 and x[11]}
+        antt = {x[1]: x[13] for x in old['pastas'] if len(x) > 13 and x[13]}
         for x in lin:
             if x[1] in ant: vfid[x[3].replace('.', '')] = ant[x[1]]
+            if x[1] in antt: vtipo[x[3].replace('.', '')] = antt[x[1]]
     except Exception: pass
 for x in lin: x.append(vfid.get(x[3].replace('.', ''), ''))
 # FGTS apurado (Pastas N, pedido de 07/12/2026) no 13º campo; sem a coluna lida, mantém o publicado (por AC)
@@ -65,6 +70,8 @@ if not fgts:
         fgts = {x[1]: x[12] for x in old['pastas'] if len(x) > 12}
     except Exception: pass
 for x in lin: x.append(fgts.get(x[1]))
+# 14º campo: tipo da venda (C/F) quando a pasta virou venda
+for x in lin: x.append(vtipo.get(x[3].replace('.', ''), 'C') if x[11] else '')
 lin.sort(key=lambda x: (x[0], x[1]), reverse=True)
 # vendas facilitadas (pedidos de 07/12/2026): aba Vendas com G "Venda facilitada" = verdadeiro e SEM FID (Q); mês = Data Confirmação
 # Venda 2.0 (F), ou o mês da venda (AK) se F estiver vazia. Não passam por pasta. /tmp/pas/fac_lista.json = [[AAAA-MM, Imobiliária (S),
