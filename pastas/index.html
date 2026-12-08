@@ -177,7 +177,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
   <footer>Dados da aba Pastas sem o nome do cliente e sem a justificativa.
     Percentual de aprovação = aprovadas ÷ (aprovadas + reprovadas); rascunhos e pastas ainda em análise ficam fora da conta.
     Pastas sem status na planilha contam como enviadas p/ análise se forem dos últimos 30 dias, e como rascunho se forem mais antigas.
-    Vendas comercial = pastas do período cujo FID aparece na aba Vendas (a venda pode ter sido depois). Vendas facilitada = vendas da aba Vendas marcadas como facilitada: as sem FID pela data da Confirmação Venda 2.0 (ou da venda) e as que já tinham AC pela data da pasta. ACs que viraram venda ficam marcadas na lista (laranja = comercial, lilás = facilitada).</footer>
+    Vendas comercial = pastas do período cujo FID está numa venda da aba Vendas com Status "Ativado", Fase "Fechado e ganho" e Data de ativação preenchida (a venda conta no mês da ativação, que pode ser depois da pasta; distratadas não contam). Vendas facilitada = vendas da aba Vendas marcadas como facilitada: as sem FID pela data da Confirmação Venda 2.0 (ou da venda) e as que já tinham AC pela data da pasta. ACs que viraram venda ficam marcadas na lista (laranja = comercial, lilás = facilitada).</footer>
 </div>
 <script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
