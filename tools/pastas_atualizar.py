@@ -71,7 +71,7 @@ lin.sort(key=lambda x: (x[0], x[1]), reverse=True)
 # Corretor (T), Empreendimento (D)], ...] — nunca a coluna M/Z (cliente). Sem o arquivo, mantém o que já estava publicado.
 fac_l = []
 if os.path.exists('/tmp/pas/fac_lista.json'):
-    for m_, im, co, em in json.load(open('/tmp/pas/fac_lista.json')): fac_l.append([m_, fmt_imob(im), fmt_cor(co), em])
+    for x_ in json.load(open('/tmp/pas/fac_lista.json')): fac_l.append([x_[0], fmt_imob(x_[1]), fmt_cor(x_[2]), x_[3]] + ([x_[4]] if len(x_) > 4 else []))  # 5º = data (Confirmação 2.0, ou data da venda)
 else:
     try: fac_l = json.loads(re.search(r'const PASTAS = (.*);', open('pastas/dados.js').read()).group(1)).get('fac', [])
     except Exception: pass

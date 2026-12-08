@@ -29,8 +29,9 @@ h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.03e
 .chips button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 14px;font:600 14px var(--body);cursor:pointer;text-transform:capitalize}
 .chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#1b1300}
 .chips button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi.total{grid-column:1 / -1}}
+.kpis{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi.total{grid-column:1 / -1}.kpi .v{font-size:38px}}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-top:4px solid var(--line)}
 .kpi .v{font-family:var(--display);font-weight:900;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
 .kpi .l{font-size:13px;color:var(--muted);margin-top:6px}
@@ -39,6 +40,8 @@ h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.03e
 .kpi.bad{border-top-color:var(--bad)} .kpi.bad .v{color:var(--bad)}
 .kpi.ok{border-top-color:var(--ok)} .kpi.ok .v{color:var(--ok)}
 .kpi.total{border-top-color:var(--accent)} .kpi.total .v{color:var(--accent)}
+.kpi.vcom{border-top-color:#ff8a3d} .kpi.vcom .v{color:#ff8a3d}
+.kpi.vfac{border-top-color:#c8b6ff} .kpi.vfac .v{color:#c8b6ff}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
 .taxa{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .taxa .big{font-family:var(--display);font-weight:900;font-size:56px;line-height:1;color:var(--ok)}
@@ -168,11 +171,14 @@ footer{font-size:13px;color:var(--muted);line-height:1.5}
 
   <footer>Dados da aba Pastas sem o nome do cliente e sem a justificativa.
     Percentual de aprovação = aprovadas ÷ (aprovadas + reprovadas); rascunhos e pastas ainda em análise ficam fora da conta.
-    Pastas sem status na planilha contam como enviadas p/ análise se forem dos últimos 30 dias, e como rascunho se forem mais antigas.</footer>
+    Pastas sem status na planilha contam como enviadas p/ análise se forem dos últimos 30 dias, e como rascunho se forem mais antigas.
+    Vendas comercial = pastas do período cujo FID aparece na aba Vendas (a venda pode ter sido depois). Vendas facilitada = vendas da aba Vendas marcadas como facilitada e sem FID, pela data da Confirmação Venda 2.0 (ou da venda).</footer>
 </div>
 <script>document.write('<script src="dados.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
-const D = PASTAS.pastas.map(([data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin, venda, fgts]) => ({data, ac, s, fid, imob, emp, corr, vv, renda, fin, fgts}));
+const D = PASTAS.pastas.map(([data, ac, s, fid, imob, cor, emp, corr, vv, renda, fin, venda, fgts]) => ({data, ac, s, fid, imob, emp, corr, vv, renda, fin, fgts, venda: venda || ""}));
+// vendas facilitadas (sem pasta): mês e data da Confirmação Venda 2.0 (ou da venda)
+const FAC = (PASTAS.fac || []).map(f => ({mes: f[0], data: f[4] || ""}));
 const brl = v => v == null || v === 0 ? "—" : v.toLocaleString("pt-BR", {style: "currency", currency: "BRL", maximumFractionDigits: 0});
 const curtoCorr = t => { t = String(t || ""); if (/^direcional/i.test(t)) return "Direcional"; const m = /^(.*?\))/.exec(t); return m ? m[1] : t.split(" ").slice(0, 2).join(" "); };
 const mil = v => v == null || v === 0 ? "—" : v >= 1000 ? "R$ " + (v / 1000).toLocaleString("pt-BR", {maximumFractionDigits: 0}) + " mil" : brl(v);
@@ -198,6 +204,7 @@ let P = {t: "mes", m: HOJE.slice(0, 7)}, mesVisto = HOJE.slice(0, 7), modoSoma =
   else if (/^\d{4}-\d{2}$/.test(h)) { P = {t: "mes", m: h}; mesVisto = h; }
   else { const d = h.split(",").filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)); if (d.length) { P = {t: "dias", d: d.sort()}; mesVisto = d[d.length - 1].slice(0, 7); if (d.length > 1) modoSoma = true; } } }
 const filtro = () => P.t === "todos" ? D : P.t === "mes" ? D.filter(p => p.data.startsWith(P.m)) : D.filter(p => P.d.includes(p.data));
+const facPer = () => P.t === "todos" ? FAC : P.t === "mes" ? FAC.filter(f => f.mes === P.m) : FAC.filter(f => P.d.includes(f.data));
 const desc = () => P.t === "todos" ? "todos os meses" : P.t === "mes" ? nomeMes(P.m) : P.d.length === 1 ? fmt(P.d[0]) : P.d.length + " dias (" + P.d.map(dm).join(", ") + ")";
 const em = () => P.t === "todos" ? " no total" : P.t === "mes" ? " em " + nomeMes(P.m) : P.d.length === 1 ? " em " + dm(P.d[0]) : " nos " + P.d.length + " dias";
 function escolher(np) {
@@ -248,7 +255,7 @@ function tudo() {
   const L = filtro();
   const c = conta(L);
   $("periodo").innerHTML = "Período: <b>" + desc() + "</b>";
-  $("kpis").innerHTML = [["draft", c.X, "Rascunho"], ["wait", c.E, "Enviado p/ análise"], ["bad", c.R, "Reprovadas"], ["ok", c.A, "Aprovadas"], ["total", c.T, "Total"]]
+  $("kpis").innerHTML = [["draft", c.X, "Rascunho"], ["wait", c.E, "Enviado p/ análise"], ["bad", c.R, "Reprovadas"], ["ok", c.A, "Aprovadas"], ["total", c.T, "Total"], ["vcom", L.filter(p => p.venda).length, "Vendas comercial"], ["vfac", facPer().length, "Vendas facilitada"]]
     .map(([k, v, l]) => `<div class="kpi ${k}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
   const dec = c.A + c.R, pa = pct(c.A, dec), pr = dec ? 100 - pa : 0;
   $("taxa").innerHTML = dec
