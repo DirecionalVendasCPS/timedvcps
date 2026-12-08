@@ -260,8 +260,8 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
 // ===== Dados (atualizar a cada leitura da planilha) =====
 const DADOS = {
   mes: "2026-12",          // mês vigente
-  atualizado: "2026-12-08T12:47:00-03:00",
-  refresh: "08/12/2026 09:49", // horário do último refresh da planilha
+  atualizado: "2026-12-08T14:08:00-03:00",
+  refresh: "08/12/2026 13:49", // horário do último refresh da planilha
   inicio: "2026-09",    // primeiro mês que aparece no calendário
   // metas por mês e equipe (só os meses com meta no painel de Gestão Semanal)
   metas: {
@@ -321,8 +321,11 @@ const DADOS = {
     {"mes": "2026-10", "nome": "Isabella Garcia Silva", "gv": "Aldinei", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Takeashi"},
     {"mes": "2026-10", "nome": "Guilherme Garcia", "gv": "Bruno", "projeto": "Cores da Mata Mangará", "tipo": "Facilitada", "gr": "Patricia"},
     {"mes": "2026-10", "nome": "Julia Chiosini", "gv": "Bruno", "projeto": "Cores da Mata Mangará", "tipo": "Facilitada", "gr": "Patricia"},
-    {"mes": "2026-10", "nome": "Amekion Ferreira Cruz", "gv": "Gianlucca", "projeto": "Alta Vista Mangará", "tipo": "Comercial"},
+    {"mes": "2026-10", "nome": "Ana Lucia Menezes de Paula", "gv": "Icaro", "projeto": "Alta Vista Mangará", "tipo": "Comercial"},
+    {"mes": "2026-10", "nome": "Roseli Martim Tibiriça", "gv": "Icaro", "projeto": "Alta Vista Mangará", "tipo": "Comercial"},
+    {"mes": "2026-10", "nome": "Teresinha Aparecida Crivelaro Lopes", "gv": "Icaro", "projeto": "Alta Vista Mangará", "tipo": "Comercial"},
     {"mes": "2026-10", "nome": "Larissa Gabriele Vitor", "gv": "Ivan", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Gustavo"},
+    {"mes": "2026-10", "nome": "Amekion Ferreira Cruz", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Patricia"},
     {"mes": "2026-10", "nome": "Claudio Sena Borges", "gv": "Mada", "projeto": "Cores da Mata Mangará", "tipo": "Facilitada", "gr": "Patricia"},
     {"mes": "2026-10", "nome": "Claudio Sena Borges", "gv": "Mada", "projeto": "Cores da Mata Mangará", "tipo": "Comercial", "gr": "Patricia"},
     {"mes": "2026-10", "nome": "Ellen Cassia Pereira Cassemiro de Campos", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Patricia"},
@@ -334,26 +337,23 @@ const DADOS = {
     {"mes": "2026-10", "nome": "Flavia Maria Ramos", "gv": "Mada", "projeto": "Cores da Mata Mangará", "tipo": "Comercial", "gr": "Patricia"},
     {"mes": "2026-10", "nome": "Jorge Luiz de Lima", "gv": "Mada", "projeto": "Cores da Mata Mangará", "tipo": "Comercial", "gr": "Patricia"},
     {"mes": "2026-10", "nome": "Madeleine Kassia de Campos Sena Borges", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
-    {"mes": "2026-10", "nome": "Ana Lucia Menezes de Paula", "gv": "Ícaro", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Takeashi"},
-    {"mes": "2026-10", "nome": "Roseli Martim Tibiriça", "gv": "Ícaro", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Takeashi"},
-    {"mes": "2026-10", "nome": "Teresinha Aparecida Crivelaro Lopes", "gv": "Ícaro", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Takeashi"},
     {"mes": "2026-11", "nome": "Guilherme Garcia", "gv": "Bruno", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Guilherme Garcia", "gv": "Bruno", "projeto": "Cores da Mata Mangará", "tipo": "Facilitada", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Guilherme Garcia", "gv": "Bruno", "projeto": "Seleto Amoreiras", "tipo": "Comercial", "gr": "Patricia"},
-    {"mes": "2026-11", "nome": "Aloisio Antonio Mache Tavares", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
+    {"mes": "2026-11", "nome": "Roseli Martim Tibiriça", "gv": "Icaro", "projeto": "Alta Vista Mangará", "tipo": "Facilitada"},
     {"mes": "2026-11", "nome": "Aloisio Antonio Mache Tavares", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Aloisio Antonio Mache Tavares", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Amekion Ferreira Cruz", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Amekion Ferreira Cruz", "gv": "Mada", "projeto": "Cores da Mata Mangará", "tipo": "Comercial", "gr": "Patricia"},
-    {"mes": "2026-11", "nome": "Claudio Sena Borges", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Claudio Sena Borges", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Fernanda Guilherme dos Santos", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Fernanda Guilherme dos Santos", "gv": "Mada", "projeto": "Seleto Amoreiras", "tipo": "Comercial", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Flavia Maria Ramos", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Flavia Maria Ramos", "gv": "Mada", "projeto": "Rise Parque Prado", "tipo": "Comercial", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Layane Silva Santos Bispo", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
-    {"mes": "2026-11", "nome": "Roseli Martim Tibiriça", "gv": "Ícaro", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Takeashi"},
-    {"mes": "2026-12", "nome": "José Eleno Martins Filho", "gv": "Pina", "projeto": "Alta Vista Mangará", "tipo": "Comercial", "gr": "Takeashi"}
+    {"mes": "2026-12", "nome": "Aloisio Antonio Mache Tavares", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Claudio Sena Borges", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "José Eleno Martins Filho", "gv": "Shirley", "projeto": "Alta Vista Mangará", "tipo": "Comercial"}
   ]
 };
 // =========================================================
