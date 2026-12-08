@@ -4,6 +4,7 @@
 #   ## SW  -> select A,S,T,U,W where A is not null and (U >= date 'INICIO' or W >= date 'INICIO')
 #   ## D   -> select A,D (mesmo where)      ## P -> select A,P (mesmo where)      ## M -> select A,M (mesmo where)
 # INICIO = primeiro mês do calendário (DADOS.inicio, hoje 2026-09-01).
+# (08/12/2026: com a seção ## ST vale a regra nova — ver no código.)
 # Regras do usuário: 1) se o mês da confirmação (W) existir, a venda conta nesse mês; senão no mês da venda (U);
 # 2) o placar mostra o mês vigente (o calendário mostra os outros); 3) com FID (S) OU com
 # Data Confirmação Venda 2.0 (T) = Comercial; 4) Facilitada só quando FID e T estão ambos em branco.
@@ -13,7 +14,7 @@ P = 'vendas/index.html'
 txt = sys.stdin.read()
 partes, atual = {}, None
 for l in txt.splitlines():
-    m = re.match(r'\s*##\s*(SW|D|P|M)\b', l)
+    m = re.match(r'\s*##\s*(SW|D|P|M|ST)\b', l)
     if m: atual = m.group(1); partes[atual] = {}; continue
     m = re.match(r'\s*(OP-\d+)\s+(.*?)\s*$', l)
     if m and atual: partes[atual][m.group(1)] = m.group(2)
@@ -46,8 +47,22 @@ for op, resto in partes['SW'].items():
         mg = {'mes': mu, 'nome': nome_bonito(partes['P'].get(op, '?'), base), 'gv': gv, 'projeto': partes['M'].get(op, '?'), 'tipo': 'Facilitada Migrada'}
         if gv in GR: mg['gr'] = GR[gv]
         migradas.append(mg)
-    if not ym or ym < inicio: continue
-    tipo = 'Comercial' if fid or t else 'Facilitada'
+    # REGRA NOVA (usuário 08/12/2026 12:31/12:46), quando há a seção ## ST ("OP Status;Fase;Data de ativação;G"):
+    # Comercial = Status "Ativado" + Fase "Fechado e ganho" + Data de ativação -> conta no mês da ATIVAÇÃO.
+    # Facilitada = coluna G "Venda facilitada" verdadeira e não comercial -> mês da confirmação (W) ou da venda (U).
+    # O resto (distratadas, rascunho/proposta não facilitada) não conta.
+    if 'ST' in partes:
+        stt = (partes['ST'].get(op, '') + ';;;').split(';')
+        if stt[0] == 'Ativado' and stt[1].lower().startswith('fechado e ganh') and mes(stt[2]):
+            tipo, ym = 'Comercial', mes(stt[2])
+        elif stt[3] == 'G' and not fid:
+            tipo = 'Facilitada'
+        else:
+            continue
+        if not ym or ym < inicio: continue
+    else:
+        if not ym or ym < inicio: continue
+        tipo = 'Comercial' if fid or t else 'Facilitada'
     dono = partes['D'].get(op, '')
     gv = DONO.get(norm(dono), dono.split()[0].title() if dono else '?')
     if gv == 'Ivan' and ym >= '2026-12': gv = 'Débora'  # 02/12: equipe do Ivan foi para a Débora (segue a planilha)
