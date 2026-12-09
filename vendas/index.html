@@ -43,10 +43,10 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,4vw,38px);let
 .btn-upd svg{width:16px;height:16px}
 .upd-ok{font-size:12px;color:var(--done)}
 /* hero: resumo à esquerda, prédio no centro, painel da meta à direita */
-.hero{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 24px 0;display:grid;grid-template-columns:300px 220px minmax(0,1fr);gap:24px;align-items:end;overflow:hidden}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 24px 0;display:grid;grid-template-columns:300px 290px minmax(0,1fr);gap:24px;align-items:end;overflow:hidden}
 .hero-left{padding-bottom:28px;align-self:center;min-width:0}
 .hero-left .banner{max-width:380px;margin:0 auto}
-@media (max-width:1100px) and (min-width:861px){.hero{grid-template-columns:250px 200px minmax(0,1fr)}}
+@media (max-width:1100px) and (min-width:861px){.hero{grid-template-columns:230px 230px minmax(0,1fr)}}
 .hero.sem-banner{grid-template-columns:minmax(240px,340px) 1fr}
 @media (max-width:860px){.hero.sem-banner{grid-template-columns:1fr}}
 .team-faltam.sem-meta{color:var(--ink)}
@@ -79,7 +79,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,4vw,38px);let
 .bv-mes{font-family:var(--display);font-size:30px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--ink,#fff);opacity:.8}
 .bv-txt{font-size:14px;line-height:1.4}
 .hero-txt{padding-bottom:28px;align-self:center;text-align:right}
-.tower{width:200px;max-width:100%;display:block;justify-self:center}
+.tower{width:100%;max-width:290px;display:block;justify-self:center}
 .rule{font-size:15px;line-height:1.45;color:var(--muted)}
 .rule b{color:var(--ink)}
 .bar{height:12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
@@ -91,7 +91,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,4vw,38px);let
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;text-align:center;gap:16px}
   .hero-txt{order:1;text-align:center;padding-bottom:0}
-  .tower{order:2;width:260px;max-width:100%}
+  .tower{order:2;width:300px;max-width:100%}
   .hero-left{order:3;padding-bottom:20px;max-width:420px;justify-self:center}
   .mini{justify-content:center}
   .hero>*{min-width:0}
