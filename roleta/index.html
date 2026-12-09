@@ -214,7 +214,9 @@ const ESCALA_DOM = {inicio: "2026-11-22", ordem: ["Paty", "Take", "Guga"]};
 function grDomingo(iso) {
   if (iso < ESCALA_DOM.inicio || new Date(iso + "T12:00:00-03:00").getDay() !== 0) return "";
   const sem = Math.round((new Date(iso + "T12:00:00-03:00") - new Date(ESCALA_DOM.inicio + "T12:00:00-03:00")) / 6048e5);
-  return ESCALA_DOM.ordem[sem % ESCALA_DOM.ordem.length];
+  const g = ESCALA_DOM.ordem[sem % ESCALA_DOM.ordem.length];
+  // a partir de 09/12/2026 Take e Guga saíram; a GR Bruna assumiu as equipes deles
+  return iso >= "2026-12-09" && (g === "Take" || g === "Guga") ? "Bruna" : g;
 }
 const k = (r) => r.turno === "M" ? "m" : r.turno === "I" ? "i" : "t";
 let somando = false;
