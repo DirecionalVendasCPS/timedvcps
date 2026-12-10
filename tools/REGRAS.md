@@ -392,3 +392,4 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 ## Competição dos GVs — regra de pontos (pedido de 10/12/2026, simplificada às 14:43; desde 14:45 SÓ GVs, sem GR; prêmio R$ 100,00 desde 14:50; vale a partir do corujão de 10/12)
 - Cada corretor: agendou (≥1 válido) = 1 ponto; bateu o compromisso (válidos ≥ prometido) = + o número prometido. Nota da equipe = pontos ÷ corretores ativos (2 casas). Empate: total de agendamentos.
 - corujao_atualizar.py grava em competicao.js o `prom` (nome completo → prometido) a partir de DADOS.corretores + equipe.lista.
+- Desde 10/12 16:03: a Competição dos GVs (competicao.js) é atualizada junto com o placar (corujao_atualizar.py) e o print `corujao-6-competicao-gvs.png` vai SEMPRE junto com os prints do corujão.
