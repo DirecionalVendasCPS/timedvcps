@@ -2,7 +2,7 @@
 const COMP = {
  "dia": "2026-12-10",
  "ate": "2026-12-13",
- "refresh": "10/12/2026 17:49",
+ "refresh": "10/12/2026 18:47",
  "base": [
   {
    "nome": "Ana Luiza Martins",
@@ -237,25 +237,30 @@ const COMP = {
  ],
  "ag": {
   "Amekion Ferreira Cruz": 1,
-  "Ana Luiza Martins": 2,
+  "Ana Luiza Martins": 3,
   "Antonio Duarte Lobo Neto": 1,
   "Clarice Pereira": 3,
   "Claudio Sena Borges": 2,
   "Fabio Carlo da Silva": 2,
   "Flavia Maria Ramos": 2,
   "Guilherme Garcia": 1,
+  "José Eleno Martins Filho": 2,
   "José Paulo Salvador Júnior": 1,
   "José Raimundo da Silva": 1,
   "João Gabriel Campos Carvalho da Silva": 1,
+  "Larissa Gabriele Vitor": 1,
   "Layane Silva Santos Bispo": 1,
   "Lincoln Farah": 1,
   "Luciana Lemes": 2,
   "Marcelo Vicentini Coelho": 1,
   "Maria Guilhermina dos Santos": 1,
+  "Mauro de Pinho Micaela": 1,
   "Márcio Antônio Custódio": 1,
-  "Robson de Oliveira": 1,
+  "Robson de Oliveira": 2,
   "Roseli Martim Tibiriça": 1,
   "Sara Sabino Ligeiro": 1,
+  "Sonia Maria de Oliveira Maruki": 1,
+  "Valda Terezinha Delanhese Francisco": 1,
   "Vanessa Ribeiro de Lima": 2
  },
  "prom": {

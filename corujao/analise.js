@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-10"
   ],
   "ate": "2026-12-13",
-  "refresh": "10/12/2026 17:49",
+  "refresh": "10/12/2026 18:47",
   "ag": [
    {
     "nome": "Flavia Maria Ramos",
@@ -23,6 +23,13 @@ const ANALISES = [
     "gr": "Patricia",
     "data": "2026-12-10",
     "vis": true
+   },
+   {
+    "nome": "Larissa Gabriele Vitor",
+    "gv": "Débora",
+    "gr": "Bruna",
+    "data": "2026-12-11",
+    "vis": false
    },
    {
     "nome": "Layane Silva Santos Bispo",
@@ -49,6 +56,13 @@ const ANALISES = [
     "nome": "Amekion Ferreira Cruz",
     "gv": "Mada",
     "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Ana Luiza Martins",
+    "gv": "Aldinei",
+    "gr": "Bruna",
     "data": "2026-12-12",
     "vis": false
    },
@@ -130,6 +144,20 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "José Eleno Martins Filho",
+    "gv": "Pina",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "José Eleno Martins Filho",
+    "gv": "Pina",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "José Paulo Salvador Júnior",
     "gv": "Bruno",
     "gr": "Patricia",
@@ -186,9 +214,23 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Mauro de Pinho Micaela",
+    "gv": "Pina",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "Márcio Antônio Custódio",
     "gv": "Bruno",
     "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Robson de Oliveira",
+    "gv": "Pina",
+    "gr": "Bruna",
     "data": "2026-12-12",
     "vis": false
    },
@@ -207,10 +249,31 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Sonia Maria de Oliveira Maruki",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Valda Terezinha Delanhese Francisco",
+    "gv": "Ícaro",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "Vanessa Ribeiro de Lima",
     "gv": "Pina",
     "gr": "Bruna",
     "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Ronaldo Luis de Souza Chaves",
+    "gv": "Pina",
+    "gr": "Bruna",
+    "data": "2026-12-14",
     "vis": false
    }
   ]
