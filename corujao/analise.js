@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-10"
   ],
   "ate": "2026-12-13",
-  "refresh": "10/12/2026 15:55",
+  "refresh": "10/12/2026 17:41",
   "ag": [
    {
     "nome": "Flavia Maria Ramos",
@@ -32,8 +32,29 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Amekion Ferreira Cruz",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "Ana Luiza Martins",
     "gv": "Aldinei",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Ana Luiza Martins",
+    "gv": "Aldinei",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Antonio Duarte Lobo Neto",
+    "gv": "Débora",
     "gr": "Bruna",
     "data": "2026-12-12",
     "vis": false
@@ -67,6 +88,20 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Fabio Carlo da Silva",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Guilherme Garcia",
+    "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "João Gabriel Campos Carvalho da Silva",
     "gv": "Bruno",
     "gr": "Patricia",
@@ -74,8 +109,57 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Lincoln Farah",
+    "gv": "Débora",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "Luciana Lemes",
     "gv": "Ícaro",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Luciana Lemes",
+    "gv": "Ícaro",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Marcelo Vicentini Coelho",
+    "gv": "Débora",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Maria Guilhermina dos Santos",
+    "gv": "Débora",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Márcio Antônio Custódio",
+    "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Sara Sabino Ligeiro",
+    "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Vanessa Ribeiro de Lima",
+    "gv": "Pina",
     "gr": "Bruna",
     "data": "2026-12-12",
     "vis": false
