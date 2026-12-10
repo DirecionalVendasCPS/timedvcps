@@ -15,11 +15,6 @@ const COMP = {
    "gr": "Bruna"
   },
   {
-   "nome": "João Eduardo de Moraes",
-   "gv": "Aldinei",
-   "gr": "Bruna"
-  },
-  {
    "nome": "Luis Fernando Maestro",
    "gv": "Aldinei",
    "gr": "Bruna"
@@ -56,6 +51,11 @@ const COMP = {
   },
   {
    "nome": "Marcelo Vicentini Coelho",
+   "gv": "Débora",
+   "gr": "Bruna"
+  },
+  {
+   "nome": "Maria Guilhermina dos Santos",
    "gv": "Débora",
    "gr": "Bruna"
   },
@@ -165,11 +165,6 @@ const COMP = {
    "gr": "Patricia"
   },
   {
-   "nome": "Lucas Vinícius Ferreira Chaves",
-   "gv": "Bruno",
-   "gr": "Patricia"
-  },
-  {
    "nome": "Márcia Regina Masini Visibelli",
    "gv": "Bruno",
    "gr": "Patricia"
@@ -205,11 +200,6 @@ const COMP = {
    "gr": "Patricia"
   },
   {
-   "nome": "Ellen Cassia Pereira Cassemiro de Campos",
-   "gv": "Mada",
-   "gr": "Patricia"
-  },
-  {
    "nome": "Fabiana Sertori de Oliveira",
    "gv": "Mada",
    "gr": "Patricia"
@@ -226,11 +216,6 @@ const COMP = {
   },
   {
    "nome": "Flavia Maria Ramos",
-   "gv": "Mada",
-   "gr": "Patricia"
-  },
-  {
-   "nome": "Franciely Gomes",
    "gv": "Mada",
    "gr": "Patricia"
   },

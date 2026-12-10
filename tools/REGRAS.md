@@ -371,7 +371,7 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - **Rotina (08/12):** vendas = UMA leitura get_spreadsheet ranges ["Vendas!B1:H120","Vendas!N1:Q120","Vendas!S1:T120","Vendas!AK1:AK120"] → `python3 tools/vendas_montar.py ARQ` (gera todos os arquivos de vendas) → vendas_atualizar.py e pastas_atualizar.py. OPs/PAS da semana: `python3 tools/semana_recontar.py ARQ_OPS AAAA-MM-DD /tmp/pas/pastas.txt`.
 
 - **Contador de vendas, padrão único (pedido do usuário 09/12):** todos os meses com o mesmo layout de novembro: banner à esquerda no tamanho do de novembro (720x964; sem banner = espaço reservado do mesmo tamanho com o nome do mês), prédio no meio com tamanho fixo e maior (coluna de 290px; caixa de 6 andares, mesma escala) e placar 2x2 com Total, Comercial, Facilitada e Facilitada Migrada (sempre visíveis, mesmo com 0).
-- **Roleta, GR Bruna (pedido do usuário 09/12):** os GRs Takeashi e Gustavo saíram; a GR Bruna assumiu as duas equipes. As planilhas não mudaram; na roleta (dados.js) Takeashi e Gustavo são apresentados como Bruna, histórico incluído. Folhas novas: gr "Bruna" ou "Patricia". Cache dados.js?v=41.
+- **Roleta, GR Bruna (pedido do usuário 09/12):** os GRs Takeashi e Gustavo saíram; a GR Bruna assumiu as duas equipes. As planilhas não mudaram; na roleta (dados.js) Takeashi e Gustavo são apresentados como Bruna, histórico incluído. Folhas novas: gr "Bruna" ou "Patricia". Cache dados.js?v=42.
 - **Contador de acessos (pedido do usuário 09/12):** GoatCounter, painel https://direcionalvendascps.goatcounter.com/ (conta do usuário). Toda página .html tem, antes de </body>: <script data-goatcounter="https://direcionalvendascps.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>. Página nova = colocar a mesma linha. Anônimo (não identifica a pessoa); acessos de localhost não contam.
 
 ### Corujão de 10/12/2026 (quinta, p/ 12/12)
@@ -380,3 +380,11 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Promessas: Cláudio 5, Ronaldo 1, Lincoln 3, Guilherme 3, Clarice 3, Amekion 3, Aloisio 3, Isabella 2, Luciana 2 (Lemes), Valda 2, Luís Fernando 2, Paola 1, Teca 2, Sônia Maruki 3, Custódio 4, Antonio 2 (Duarte Lobo Neto), Jonathan 2 (Pereira da Silva), Ana Luiza 3 (Martins).
 - Análise: `python3 tools/corujao_analise.py "DD/MM/AAAA HH:MM" --dias 2026-12-10 --ate 2026-12-13 --rotulo "Corujão 10/12 p/ 12-13/12" < /tmp/cja/linhas.txt` (linhas "E|H|J" dos criados em 10/12) em toda rodada até 14/12 (link analise.html?c=2026-12-10).
 - Atualizar com `tools/corujao_atualizar.py` (Agendamentos A,E,J criados em 10/12) em cada atualização do dia e mandar os prints (`tools/prints_corujao.py`).
+
+## Checagem de corretores ativos — 1ª atualização do dia (pedido de 10/12/2026, SEMPRE)
+- Na 1ª rodada do dia (02:05): ler BaseAtivos!A2:A200 e D2:D200 (nome e Atividade; GVs = "Gerente de Vendas") e, só para quem entrou, M, O, AJ, AL da linha. Comparar com a EQUIPE de roleta/dados.js.
+- Quem saiu: tirar de /tmp/a/base_ativos.txt e rodar `base_atualizar.py /tmp/a/gvs_ativos.txt < /tmp/a/base_ativos.txt` + `aniv_filtrar.py /tmp/a/ativos.txt`; tirar da EQUIPE da roleta (subir o ?v= do dados.js) e de DADOS.equipe do corujão; rodar visitas_atualizar, corretores_atualizar, conv_atualizar (a equipe dessas páginas vem do agendamentos).
+- Quem entrou: linha em base_ativos.txt, tools/gv.json (GV pela coluna AL), EQUIPE da roleta e equipe do corujão.
+- Vendas: nome de quem não está na EQUIPE ativa aparece como "Ex-corretor(a)" (a venda continua contando) — vendas/index.html carrega ../roleta/dados.js.
+- Conferir com Playwright o texto das páginas (agendamentos, visitas, corretores, conversao, vendas de cada mês, roleta, corujao) procurando nomes que não estão na base.
+- 10/12/2026 14:30: saíram Ellen Cassia, Franciely Gomes, João Eduardo de Moraes e Lucas Vinícius; entrou Maria Guilhermina dos Santos (GV Débora, GR Gustavo → Bruna na roleta/corujão). Base: 46 corretores + 6 GVs.
