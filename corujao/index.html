@@ -236,14 +236,14 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
   <footer>Promessas feitas no grupo do WhatsApp "Time Corretores Direcional Campinas". Agendamentos contados pela data de criação no relatório do sistema (planilha "Contadores do mês e corujão").</footer>
 </div>
 
-<script src="datas.js?v=202612101105"></script>
+<script src="datas.js?v=202612101203"></script>
 <script>
 // ===== Dados (atualizar a cada leitura do relatório) =====
 const DADOS = {
   dia: "2026-12-10",
   ate: "2026-12-13", // só valem agendamentos marcados até esta data (regra do grupo)
   regra: "Só valem agendamentos até 13/12 (domingo).",
-  atualizado: "2026-12-10T11:05:00-03:00",
+  atualizado: "2026-12-10T12:03:00-03:00",
   refresh: "10/12/2026 10:06", // horário dos dados do último corujão
   corretores: [
     {nome: "Cláudio", prometido: 5, feito: 0},
@@ -263,7 +263,11 @@ const DADOS = {
     {nome: "Custódio", prometido: 4, feito: 0},
     {nome: "Antonio", prometido: 2, feito: 0},
     {nome: "Jonathan", prometido: 2, feito: 0},
-    {nome: "Ana Luiza", prometido: 3, feito: 0}
+    {nome: "Ana Luiza", prometido: 3, feito: 0},
+    {nome: "Flavia", prometido: 3, feito: 0},
+    {nome: "Paulo", prometido: 2, feito: 0},
+    {nome: "João Gabriel", prometido: 2, feito: 0},
+    {nome: "Ana Lu", prometido: 1, feito: 0}
   ],
   // base de corretores por GR e GV (lista = nome usado na promessa do grupo)
   equipe: [
@@ -288,7 +292,7 @@ const DADOS = {
     {nome: "Robson de Oliveira", gv: "Pina", gr: "Bruna", lista: null},
     {nome: "Ronaldo Luis de Souza Chaves", gv: "Pina", gr: "Bruna", lista: "Ronaldo"},
     {nome: "Vanessa Ribeiro de Lima", gv: "Pina", gr: "Bruna", lista: null},
-    {nome: "Ana Lucia Menezes de Paula", gv: "Ícaro", gr: "Bruna", lista: null},
+    {nome: "Ana Lucia Menezes de Paula", gv: "Ícaro", gr: "Bruna", lista: "Ana Lu"},
     {nome: "José Raimundo da Silva", gv: "Ícaro", gr: "Bruna", lista: null},
     {nome: "Luciana Lemes", gv: "Ícaro", gr: "Bruna", lista: "Luciana"},
     {nome: "Roseli Martim Tibiriça", gv: "Ícaro", gr: "Bruna", lista: null},
@@ -297,8 +301,8 @@ const DADOS = {
     {nome: "Vanderlucia de Oliveira Batista Pereira", gv: "Ícaro", gr: "Bruna", lista: null},
     {nome: "Guilherme Garcia", gv: "Bruno", gr: "Patricia", lista: "Guilherme"},
     {nome: "Jonathan Pereira da Silva", gv: "Bruno", gr: "Patricia", lista: "Jonathan"},
-    {nome: "José Paulo Salvador Júnior", gv: "Bruno", gr: "Patricia", lista: null},
-    {nome: "João Gabriel Campos Carvalho da Silva", gv: "Bruno", gr: "Patricia", lista: null},
+    {nome: "José Paulo Salvador Júnior", gv: "Bruno", gr: "Patricia", lista: "Paulo"},
+    {nome: "João Gabriel Campos Carvalho da Silva", gv: "Bruno", gr: "Patricia", lista: "João Gabriel"},
     {nome: "Lucas Vinícius Ferreira Chaves", gv: "Bruno", gr: "Patricia", lista: null},
     {nome: "Márcia Regina Masini Visibelli", gv: "Bruno", gr: "Patricia", lista: null},
     {nome: "Márcio Antônio Custódio", gv: "Bruno", gr: "Patricia", lista: "Custódio"},
@@ -311,7 +315,7 @@ const DADOS = {
     {nome: "Fabiana Sertori de Oliveira", gv: "Mada", gr: "Patricia", lista: null},
     {nome: "Fabio Carlo da Silva", gv: "Mada", gr: "Patricia", lista: null},
     {nome: "Fernanda Guilherme dos Santos", gv: "Mada", gr: "Patricia", lista: null},
-    {nome: "Flavia Maria Ramos", gv: "Mada", gr: "Patricia", lista: null},
+    {nome: "Flavia Maria Ramos", gv: "Mada", gr: "Patricia", lista: "Flavia"},
     {nome: "Franciely Gomes", gv: "Mada", gr: "Patricia", lista: null},
     {nome: "Jorge Luiz de Lima", gv: "Mada", gr: "Patricia", lista: null},
     {nome: "Layane Silva Santos Bispo", gv: "Mada", gr: "Patricia", lista: null},
