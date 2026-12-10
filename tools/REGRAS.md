@@ -394,3 +394,4 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - corujao_atualizar.py grava em competicao.js o `prom` (nome completo → prometido) a partir de DADOS.corretores + equipe.lista.
 - Desde 10/12 16:03: a Competição dos GVs (competicao.js) é atualizada junto com o placar (corujao_atualizar.py) e o print `corujao-6-competicao-gvs.png` vai SEMPRE junto com os prints do corujão.
 - **Escala de domingo dos GRs (10/12/2026):** a partir de 13/12 alterna Paty → Bruna (13/12 Paty, 20/12 Bruna, 27/12 Paty...). Até 06/12 vale o rodízio antigo Paty → Take → Guga. Está em calendario/index.html (grDomingo) e roleta/index.html.
+- 10/12/2026: Marcio Takeashi e Gustavo Moura saíram dos aniversários do calendário (não são mais GRs do time).
