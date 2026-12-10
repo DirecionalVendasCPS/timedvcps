@@ -236,7 +236,10 @@ const COMP = {
   }
  ],
  "ag": {
+  "Ana Luiza Martins": 1,
   "Clarice Pereira": 2,
+  "Claudio Sena Borges": 2,
+  "Flavia Maria Ramos": 1,
   "João Gabriel Campos Carvalho da Silva": 1,
   "Luciana Lemes": 1,
   "Roseli Martim Tibiriça": 1,
@@ -249,6 +252,8 @@ const COMP = {
   "Antonio Duarte Lobo Neto": 2,
   "Larissa Gabriele Vitor": 2,
   "Lincoln Farah": 3,
+  "Marcelo Vicentini Coelho": 1,
+  "Maria Guilhermina dos Santos": 2,
   "Paola Cassanelli da Rocha": 1,
   "Ronaldo Luis de Souza Chaves": 1,
   "Vanessa Ribeiro de Lima": 3,
@@ -263,12 +268,16 @@ const COMP = {
   "José Paulo Salvador Júnior": 2,
   "João Gabriel Campos Carvalho da Silva": 2,
   "Márcio Antônio Custódio": 4,
+  "Sara Sabino Ligeiro": 2,
   "Aloisio Antonio Mache Tavares": 3,
   "Amekion Ferreira Cruz": 3,
   "Clarice Pereira": 3,
   "Claudio Sena Borges": 5,
   "Fabiana Sertori de Oliveira": 2,
+  "Fabio Carlo da Silva": 3,
+  "Fernanda Guilherme dos Santos": 3,
   "Flavia Maria Ramos": 3,
+  "Jorge Luiz de Lima": 3,
   "Sonia Maria de Oliveira Maruki": 3
  }
 };

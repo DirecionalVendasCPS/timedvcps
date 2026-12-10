@@ -11,6 +11,13 @@ const ANALISES = [
   "refresh": "10/12/2026 15:55",
   "ag": [
    {
+    "nome": "Flavia Maria Ramos",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-10",
+    "vis": false
+   },
+   {
     "nome": "Roseli Martim Tibiriça",
     "gv": "Ícaro",
     "gr": "Bruna",
@@ -25,6 +32,13 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Ana Luiza Martins",
+    "gv": "Aldinei",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "Clarice Pereira",
     "gv": "Mada",
     "gr": "Patricia",
@@ -33,6 +47,20 @@ const ANALISES = [
    },
    {
     "nome": "Clarice Pereira",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-12",
