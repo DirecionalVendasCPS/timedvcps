@@ -66,6 +66,9 @@ for f in glob.glob('corujao/*.html'):
 eq = re.findall(r'\{nome: "([^"]+)", gv: "([^"]+)", gr: "([^"]+)", lista:', novo)
 comp = {'dia': dia, 'ate': ate, 'refresh': sys.argv[1],
         'base': [{'nome': n, 'gv': gv, 'gr': gr} for n, gv, gr in eq],
-        'ag': {n: v for n, v in sorted(full.items())}}
+        'ag': {n: v for n, v in sorted(full.items())},
+        # compromisso de cada corretor (nome completo -> prometido), para a regra de 10/12/2026
+        'prom': {n: int(dict(re.findall(r'\{nome: "([^"]+)", prometido: (\d+), feito: \d+\}', novo)).get(l, 0))
+                 for n, l in re.findall(r'\{nome: "([^"]+)", gv: "[^"]+", gr: "[^"]+", lista: "([^"]+)"\}', novo)}}
 open('corujao/competicao.js', 'w').write('// gerado por tools/corujao_atualizar.py — não editar à mão\nconst COMP = ' + json.dumps(comp, ensure_ascii=False, indent=1) + ';\n')
 print('competição: base', len(eq), '| agendamentos válidos', sum(full.values()))
