@@ -91,7 +91,7 @@ document.getElementById("lock-form").addEventListener("submit", async e => {
 });
 try { if (sessionStorage.getItem("analise_ok") === SENHA_HASH) liberar(); } catch (x) {}
 if (document.getElementById("conteudo").hidden) document.getElementById("senha").focus();
-const PREMIO = "R$ 200,00";
+const PREMIO = "R$ 100,00";
 const fmtD = iso => iso.slice(8,10) + "/" + iso.slice(5,7);
 const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const dow = iso => DIAS[new Date(iso + "T12:00:00").getDay()];
