@@ -8,13 +8,27 @@ const ANALISES = [
    "2026-12-10"
   ],
   "ate": "2026-12-13",
-  "refresh": "10/12/2026 17:41",
+  "refresh": "10/12/2026 17:49",
   "ag": [
    {
     "nome": "Flavia Maria Ramos",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-10",
+    "vis": false
+   },
+   {
+    "nome": "Flavia Maria Ramos",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-10",
+    "vis": true
+   },
+   {
+    "nome": "Layane Silva Santos Bispo",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-11",
     "vis": false
    },
    {
@@ -74,6 +88,13 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Clarice Pereira",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "Claudio Sena Borges",
     "gv": "Mada",
     "gr": "Patricia",
@@ -95,9 +116,30 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Fabio Carlo da Silva",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "Guilherme Garcia",
     "gv": "Bruno",
     "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "José Paulo Salvador Júnior",
+    "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "José Raimundo da Silva",
+    "gv": "Ícaro",
+    "gr": "Bruna",
     "data": "2026-12-12",
     "vis": false
    },
@@ -147,6 +189,13 @@ const ANALISES = [
     "nome": "Márcio Antônio Custódio",
     "gv": "Bruno",
     "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Robson de Oliveira",
+    "gv": "Pina",
+    "gr": "Bruna",
     "data": "2026-12-12",
     "vis": false
    },
