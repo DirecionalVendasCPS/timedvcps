@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-10"
   ],
   "ate": "2026-12-13",
-  "refresh": "10/12/2026 19:18",
+  "refresh": "10/12/2026 19:35",
   "ag": [
    {
     "nome": "Flavia Maria Ramos",
@@ -151,6 +151,13 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Isabella Garcia Silva",
+    "gv": "Aldinei",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "José Eleno Martins Filho",
     "gv": "Pina",
     "gr": "Bruna",
@@ -207,6 +214,13 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Luis Fernando Maestro",
+    "gv": "Aldinei",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "Marcelo Vicentini Coelho",
     "gv": "Débora",
     "gr": "Bruna",
@@ -251,6 +265,20 @@ const ANALISES = [
    {
     "nome": "Sara Sabino Ligeiro",
     "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Sonia Maria de Oliveira Maruki",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Sonia Maria de Oliveira Maruki",
+    "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-12",
     "vis": false
