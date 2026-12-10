@@ -258,6 +258,7 @@ const COMP = {
   "Ana Luiza Martins": 3,
   "Isabella Garcia Silva": 2,
   "Luis Fernando Maestro": 2,
+  "Roberto Oliveira da Silva Souza": 1,
   "Antonio Duarte Lobo Neto": 2,
   "Larissa Gabriele Vitor": 2,
   "Lincoln Farah": 3,
