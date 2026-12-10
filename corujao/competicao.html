@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../favicon.png">
-<title>Corujão · Competição GVs e GRs</title>
+<title>Corujão · Competição dos GVs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:75ch}
 <div class="lock" id="lock">
   <form class="lock-box" id="lock-form" autocomplete="off">
     <a class="voltar" href="./">← Placar do Corujão</a>
-    <h1>Competição <span style="color:var(--accent)">GVs</span> e <span style="color:var(--accent)">GRs</span></h1>
+    <h1>Competição dos <span style="color:var(--accent)">GVs</span></h1>
     <p>Página restrita. Digite a senha.</p>
     <input type="password" id="senha" placeholder="Senha" aria-label="Senha" required>
     <button type="submit">Entrar</button>
@@ -67,14 +67,13 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:75ch}
   <header>
     <a class="voltar" href="./">← Placar do Corujão</a>
     <div class="eyebrow">Direcional Vendas · Campinas · Corujão de <span id="dia">—</span></div>
-    <h1>Competição <span>GVs</span> e <span>GRs</span></h1>
+    <h1>Competição dos <span>GVs</span></h1>
     <div class="upd">Dados da planilha até <b id="refresh">—</b></div>
   </header>
 
   <div class="regra" id="regra"></div>
 
   <section><h2>GVs</h2><div class="grid" id="gvs"></div></section>
-  <section><h2>GRs</h2><div class="grid" id="grs"></div></section>
 
   <footer id="nota"></footer>
 </div>
@@ -109,7 +108,7 @@ document.getElementById("regra").innerHTML =
   `🎯 Bateu o compromisso do grupo = <b>+ o número que prometeu</b> (prometeu 3 e fez 3 = +3)<br>` +
   `<b>Nota da equipe = pontos ÷ corretores ativos.</b> Empate: mais agendamentos. ` +
   `Só contam agendamentos marcados <b>até ${dow(COMP.ate)} ${fmtD(COMP.ate)}</b>. ` +
-  `O GV com a maior nota leva <b>${PREMIO}</b> e o GR com a maior nota leva <b>${PREMIO}</b>. Pagamento na roleta da tarde do dia seguinte ao corujão.`;
+  `O GV com a maior nota leva <b>${PREMIO}</b>. Pagamento na roleta da tarde do dia seguinte ao corujão.`;
 
 function grupo(chave) {
   const m = {};
@@ -144,7 +143,6 @@ function desenha(id, lista, rot) {
 }
 
 desenha("gvs", grupo("gv"), n => n);
-desenha("grs", grupo("gr"), n => GR_NOME[n] || n);
 const tot = Object.values(COMP.ag).reduce((a, b) => a + b, 0);
 document.getElementById("nota").textContent =
   `Corretores ativos: ${COMP.base.length} (BaseAtivos, sem gerentes de vendas). Agendamentos válidos até agora: ${tot}. ` +
