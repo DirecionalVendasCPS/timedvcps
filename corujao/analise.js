@@ -8,12 +8,47 @@ const ANALISES = [
    "2026-12-10"
   ],
   "ate": "2026-12-13",
-  "refresh": "10/12/2026 12:55",
+  "refresh": "10/12/2026 13:49",
   "ag": [
+   {
+    "nome": "Roseli Martim Tibiriça",
+    "gv": "Ícaro",
+    "gr": "Bruna",
+    "data": "2026-12-11",
+    "vis": false
+   },
+   {
+    "nome": "Vanessa Ribeiro de Lima",
+    "gv": "Pina",
+    "gr": "Bruna",
+    "data": "2026-12-11",
+    "vis": false
+   },
+   {
+    "nome": "Clarice Pereira",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Clarice Pereira",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
    {
     "nome": "João Gabriel Campos Carvalho da Silva",
     "gv": "Bruno",
     "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Luciana Lemes",
+    "gv": "Ícaro",
+    "gr": "Bruna",
     "data": "2026-12-12",
     "vis": false
    }
