@@ -389,6 +389,6 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Conferir com Playwright o texto das páginas (agendamentos, visitas, corretores, conversao, vendas de cada mês, roleta, corujao) procurando nomes que não estão na base.
 - 10/12/2026 14:30: saíram Ellen Cassia, Franciely Gomes, João Eduardo de Moraes e Lucas Vinícius; entrou Maria Guilhermina dos Santos (GV Débora, GR Gustavo → Bruna na roleta/corujão). Base: 46 corretores + 6 GVs.
 
-## Competição GVs × GRs — regra de pontos (pedido de 10/12/2026, vale a partir do corujão de 10/12)
-- Nota = ① % de corretores ativos que agendaram + ② % de corretores ativos que bateram o compromisso (agendamentos válidos ≥ prometido) + ③ compromissos cumpridos (soma do prometido de quem bateu ÷ corretores ativos × 100). Prometeu 3 e fez 3 vale 3; prometeu 1 e fez 1 vale 1. Empate: total de agendamentos. Ordena pelo valor exato; mostra arredondado.
+## Competição GVs × GRs — regra de pontos (pedido de 10/12/2026, simplificada às 14:43; vale a partir do corujão de 10/12)
+- Cada corretor: agendou (≥1 válido) = 1 ponto; bateu o compromisso (válidos ≥ prometido) = + o número prometido. Nota da equipe = pontos ÷ corretores ativos (2 casas). Empate: total de agendamentos.
 - corujao_atualizar.py grava em competicao.js o `prom` (nome completo → prometido) a partir de DADOS.corretores + equipe.lista.

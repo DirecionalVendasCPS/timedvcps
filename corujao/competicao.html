@@ -104,13 +104,12 @@ document.getElementById("dia").textContent = fmtD(COMP.dia);
 document.getElementById("refresh").textContent = COMP.refresh;
 const PROM = COMP.prom || {};
 document.getElementById("regra").innerHTML =
-  `<b>Regra de hoje (pontos)</b>, sempre por corretor ativo da equipe, para equipe grande e pequena competirem igual:<br>` +
-  `① <b>% de corretores que agendaram</b> (pelo menos 1 agendamento criado no corujão de ${fmtD(COMP.dia)}) +<br>` +
-  `② <b>% de corretores que bateram o compromisso</b> (fizeram pelo menos o que prometeram no grupo) +<br>` +
-  `③ <b>compromissos cumpridos</b>: soma do que cada um que bateu tinha prometido ÷ corretores ativos × 100 — quem prometeu 3 e fez 3 vale 3, quem prometeu 1 e fez 1 vale 1.<br>` +
-  `Nota = ① + ② + ③. Empate: desempata pelo total de agendamentos. ` +
+  `<b>Cada corretor soma pontos para a equipe:</b><br>` +
+  `✅ Agendou (pelo menos 1 agendamento criado no corujão de ${fmtD(COMP.dia)}) = <b>1 ponto</b><br>` +
+  `🎯 Bateu o compromisso do grupo = <b>+ o número que prometeu</b> (prometeu 3 e fez 3 = +3)<br>` +
+  `<b>Nota da equipe = pontos ÷ corretores ativos.</b> Empate: mais agendamentos. ` +
   `Só contam agendamentos marcados <b>até ${dow(COMP.ate)} ${fmtD(COMP.ate)}</b>. ` +
-  `O GV com mais pontos leva <b>${PREMIO}</b> e o GR com mais pontos leva <b>${PREMIO}</b>. Pagamento na roleta da tarde do dia seguinte ao corujão.`;
+  `O GV com a maior nota leva <b>${PREMIO}</b> e o GR com a maior nota leva <b>${PREMIO}</b>. Pagamento na roleta da tarde do dia seguinte ao corujão.`;
 
 function grupo(chave) {
   const m = {};
@@ -121,26 +120,24 @@ function grupo(chave) {
     if (n) { g.ag += n; g.fez++; g.quem.push([c.nome, n, p]); }
     if (p && n >= p) { g.bateu++; g.cumpr += p; }
   }
-  const l = Object.values(m).map(g => {
-    const a = g.base ? g.fez / g.base * 100 : 0, b = g.base ? g.bateu / g.base * 100 : 0, c = g.base ? g.cumpr / g.base * 100 : 0;
-    return {...g, a, b, c, pts: Math.round((a + b + c) * 100) / 100};
-  });
-  l.sort((x, y) => y.pts - x.pts || y.ag - x.ag || x.nome.localeCompare(y.nome));
+  const l = Object.values(m).map(g => ({...g, pontos: g.fez + g.cumpr, nota: g.base ? (g.fez + g.cumpr) / g.base : 0}));
+  l.sort((x, y) => y.nota - x.nota || y.ag - x.ag || x.nome.localeCompare(y.nome));
   return l;
 }
 
 function desenha(id, lista, rot) {
-  const max = Math.max(...lista.map(g => g.pts), 0);
-  const top = lista[0]; const lideres = lista.filter(g => max > 0 && g.pts === max && g.ag === top.ag).length;
-  const maxBar = Math.max(max, 1);
+  const max = Math.max(...lista.map(g => g.nota), 0);
+  const top = lista[0]; const lideres = lista.filter(g => max > 0 && g.nota === max && g.ag === top.ag).length;
+  const maxBar = Math.max(max, 0.0001);
+  const f2 = v => v.toFixed(2).replace(".", ",");
   document.getElementById(id).innerHTML = lista.map((g, i) => {
-    const lider = max > 0 && g.pts === max && g.ag === top.ag;
-    const quem = g.quem.sort((a, b) => b[1] - a[1]).map(([n, v, p]) => `<span>${esc(curto(n))} · ${v}${p ? (v >= p ? ` ✅ ${p}` : `/${p}`) : ""}</span>`).join("");
+    const lider = max > 0 && g.nota === max && g.ag === top.ag;
+    const quem = g.quem.sort((a, b) => b[1] - a[1]).map(([n, v, p]) => `<span>${esc(curto(n))} · ${v}${p ? (v >= p ? ` 🎯 +${p}` : `/${p}`) : ""}</span>`).join("");
     return `<div class="card${lider ? " lider" : ""}">
       ${lider ? `<div class="premio">🏆 ${lideres > 1 ? "Empate · " : ""}${PREMIO}</div>` : ""}
-      <div class="top"><div class="pos">${i + 1}º</div><div class="nome">${esc(rot(g.nome))}</div><div class="pct">${Math.round(g.pts)}<small style="font-size:18px"> pts</small></div></div>
-      <div class="bar"><i style="width:${Math.min(100, g.pts / maxBar * 100)}%"></i></div>
-      <div class="sub">① <b>${g.fez}</b> de <b>${g.base}</b> agendaram (${Math.round(g.a)}) · ② <b>${g.bateu}</b> bateram o compromisso (${Math.round(g.b)}) · ③ <b>${g.cumpr}</b> compromisso${g.cumpr === 1 ? "" : "s"} cumprido${g.cumpr === 1 ? "" : "s"} (${Math.round(g.c)}) · ${g.ag} agendamento${g.ag === 1 ? "" : "s"}</div>
+      <div class="top"><div class="pos">${i + 1}º</div><div class="nome">${esc(rot(g.nome))}</div><div class="pct">${f2(g.nota)}</div></div>
+      <div class="bar"><i style="width:${Math.min(100, g.nota / maxBar * 100)}%"></i></div>
+      <div class="sub"><b>${g.pontos}</b> ponto${g.pontos === 1 ? "" : "s"} ÷ <b>${g.base}</b> corretores ativos · ✅ ${g.fez} agendaram · 🎯 ${g.bateu} bateram o compromisso (+${g.cumpr}) · ${g.ag} agendamento${g.ag === 1 ? "" : "s"}</div>
       ${quem ? `<div class="quem">${quem}</div>` : `<div class="quem">Nenhum agendamento ainda.</div>`}
     </div>`;
   }).join("");
