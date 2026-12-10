@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-10"
   ],
   "ate": "2026-12-13",
-  "refresh": "10/12/2026 18:47",
+  "refresh": "10/12/2026 19:18",
   "ag": [
    {
     "nome": "Flavia Maria Ramos",
@@ -76,6 +76,13 @@ const ANALISES = [
    {
     "nome": "Ana Luiza Martins",
     "gv": "Aldinei",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Antonio Duarte Lobo Neto",
+    "gv": "Débora",
     "gr": "Bruna",
     "data": "2026-12-12",
     "vis": false
@@ -256,6 +263,13 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Teresinha Aparecida Crivelaro Lopes",
+    "gv": "Ícaro",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "Valda Terezinha Delanhese Francisco",
     "gv": "Ícaro",
     "gr": "Bruna",
@@ -274,6 +288,13 @@ const ANALISES = [
     "gv": "Pina",
     "gr": "Bruna",
     "data": "2026-12-14",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-16",
     "vis": false
    }
   ]
