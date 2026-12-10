@@ -375,7 +375,7 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - **Contador de acessos (pedido do usuário 09/12):** GoatCounter, painel https://direcionalvendascps.goatcounter.com/ (conta do usuário). Toda página .html tem, antes de </body>: <script data-goatcounter="https://direcionalvendascps.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>. Página nova = colocar a mesma linha. Anônimo (não identifica a pessoa); acessos de localhost não contam.
 
 ### Corujão de 10/12/2026 (quinta, p/ 12/12)
-- 03/12 arquivado em corujao/2026-12-03.html; corujao/ = 10/12, `ate` 13/12 (domingo), 15 promessas = 39 agendamentos (Custódio 4 entrou às 10:55).
+- 03/12 arquivado em corujao/2026-12-03.html; corujao/ = 10/12, `ate` 13/12 (domingo), 18 promessas = 46 agendamentos (Custódio 4 entrou às 10:55; Antonio 2, Jonathan 2, Ana Luiza 3 às 11:05).
 - Primeiro corujão com GR Bruna (Takeashi e Gustavo saíram): equipe do corujão = EQUIPE ativa da roleta (49), GRs Bruna (15 prometidos) e Patricia (20). corujao_atualizar.py ordena os GRs dinamicamente (Bruna, Patricia, e os antigos se aparecerem).
-- Promessas: Cláudio 5, Ronaldo 1, Lincoln 3, Guilherme 3, Clarice 3, Amekion 3, Aloisio 3, Isabella 2, Luciana 2 (Lemes), Valda 2, Luís Fernando 2, Paola 1, Teca 2, Sônia Maruki 3, Custódio 4.
+- Promessas: Cláudio 5, Ronaldo 1, Lincoln 3, Guilherme 3, Clarice 3, Amekion 3, Aloisio 3, Isabella 2, Luciana 2 (Lemes), Valda 2, Luís Fernando 2, Paola 1, Teca 2, Sônia Maruki 3, Custódio 4, Antonio 2 (Duarte Lobo Neto), Jonathan 2 (Pereira da Silva), Ana Luiza 3 (Martins).
 - Atualizar com `tools/corujao_atualizar.py` (Agendamentos A,E,J criados em 10/12) em cada atualização do dia e mandar os prints (`tools/prints_corujao.py`).
