@@ -373,3 +373,9 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - **Contador de vendas, padrão único (pedido do usuário 09/12):** todos os meses com o mesmo layout de novembro: banner à esquerda no tamanho do de novembro (720x964; sem banner = espaço reservado do mesmo tamanho com o nome do mês), prédio no meio com tamanho fixo e maior (coluna de 290px; caixa de 6 andares, mesma escala) e placar 2x2 com Total, Comercial, Facilitada e Facilitada Migrada (sempre visíveis, mesmo com 0).
 - **Roleta, GR Bruna (pedido do usuário 09/12):** os GRs Takeashi e Gustavo saíram; a GR Bruna assumiu as duas equipes. As planilhas não mudaram; na roleta (dados.js) Takeashi e Gustavo são apresentados como Bruna, histórico incluído. Folhas novas: gr "Bruna" ou "Patricia". Cache dados.js?v=40.
 - **Contador de acessos (pedido do usuário 09/12):** GoatCounter, painel https://direcionalvendascps.goatcounter.com/ (conta do usuário). Toda página .html tem, antes de </body>: <script data-goatcounter="https://direcionalvendascps.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>. Página nova = colocar a mesma linha. Anônimo (não identifica a pessoa); acessos de localhost não contam.
+
+### Corujão de 10/12/2026 (quinta, p/ 12/12)
+- 03/12 arquivado em corujao/2026-12-03.html; corujao/ = 10/12, `ate` 13/12 (domingo), 14 promessas = 35 agendamentos.
+- Primeiro corujão com GR Bruna (Takeashi e Gustavo saíram): equipe do corujão = EQUIPE ativa da roleta (49), GRs Bruna (15 prometidos) e Patricia (20). corujao_atualizar.py ordena os GRs dinamicamente (Bruna, Patricia, e os antigos se aparecerem).
+- Promessas: Cláudio 5, Ronaldo 1, Lincoln 3, Guilherme 3, Clarice 3, Amekion 3, Aloisio 3, Isabella 2, Luciana 2 (Lemes), Valda 2, Luís Fernando 2, Paola 1, Teca 2, Sônia Maruki 3.
+- Atualizar com `tools/corujao_atualizar.py` (Agendamentos A,E,J criados em 10/12) em cada atualização do dia e mandar os prints (`tools/prints_corujao.py`).

@@ -166,7 +166,7 @@ const GERAL = !SO && !location.hash.slice(1);
 const fmtD = iso => iso.slice(8,10) + "/" + iso.slice(5,7);
 const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const dow = iso => DIAS[new Date(iso + "T12:00:00").getDay()];
-const GR_NOME = {Takeashi: "Take", Patricia: "Paty", Gustavo: "Gustavo"};
+const GR_NOME = {Takeashi: "Take", Patricia: "Paty", Gustavo: "Gustavo", Bruna: "Bruna"};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const curto = n => { const p = n.split(" "); if (p.length < 2) return n; const u = p[p.length - 1]; return p[0] + " " + (/^(silva|santos|souza|oliveira|lima|filho|júnior)$/i.test(u) && !/^(de|da|do|dos|das|e)$/i.test(p[1]) ? p[1] : u); };
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -252,7 +252,7 @@ function desenha() {
   document.querySelectorAll("#th th[data-o]").forEach(th => th.onclick = () => { ordem = th.dataset.o; desenha(); });
   const f = document.getElementById("filtro"); f.hidden = chave !== "nome";
   document.getElementById("leg").hidden = chave !== "nome";
-  f.innerHTML = [["", "Todos"], ["Takeashi", "Take"], ["Patricia", "Paty"], ["Gustavo", "Gustavo"]]
+  f.innerHTML = [["", "Todos"], ["Bruna", "Bruna"], ["Takeashi", "Take"], ["Patricia", "Paty"], ["Gustavo", "Gustavo"]]
     .map(([k, t]) => `<button data-g="${k}" aria-pressed="${filtroGR === k}">${t}</button>`).join("");
   f.querySelectorAll("button").forEach(b => b.onclick = () => { filtroGR = b.dataset.g; desenha(); });
 }

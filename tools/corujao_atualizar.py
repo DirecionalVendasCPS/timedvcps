@@ -42,7 +42,6 @@ prom = sum(int(x) for x in re.findall(r'\{nome: "[^"]+", prometido: (\d+), feito
 feito_tot = sum(cont.values()) + sum(fora.values())
 gr_de = {norm(n): g for n, g in re.findall(r'\{nome: "([^"]+)", gv: "[^"]+", gr: "([^"]+)"', novo)}
 gr_lista = {l: g for n, g, l in re.findall(r'\{nome: "([^"]+)", gv: "[^"]+", gr: "([^"]+)", lista: "([^"]+)"\}', novo)}
-gr_lista.update({'Vanessa': 'Takeashi'})  # fora da base (mesma regra da roleta)
 grs = {}
 for n, pr in re.findall(r'\{nome: "([^"]+)", prometido: (\d+), feito: \d+\}', novo):
     g = gr_lista.get(n)
@@ -50,7 +49,7 @@ for n, pr in re.findall(r'\{nome: "([^"]+)", prometido: (\d+), feito: \d+\}', no
 for n, v in fora.items():
     g = gr_de.get(norm(n))
     if g: grs.setdefault(g, [0, 0]); grs[g][0] += v
-ordem = ['Takeashi', 'Patricia', 'Gustavo']
+ordem = [g for g in ['Bruna', 'Patricia', 'Takeashi', 'Gustavo'] if g in grs or g in set(gr_lista.values())]  # desde 10/12 GR Bruna no lugar de Takeashi e Gustavo
 gtxt = ', '.join('%s: [%d, %d]' % (g, *grs.get(g, [0, 0])) for g in ordem)
 D = 'corujao/datas.js'; ds = open(D).read()
 ds = re.sub(r'  \{dia: "%s", rotulo: "([^"]+)".*\}(?=,?\n)' % dia, lambda m: '  {dia: "%s", rotulo: "%s", feito: %d, prometido: %d, placar: "%d/%d", gr: {%s}}' % (dia, m.group(1), feito_tot, prom, feito_tot, prom, gtxt), ds)
