@@ -326,6 +326,9 @@ const ESCALA_GR = ["Paty", "Take", "Guga"], ESCALA_INICIO = Date.UTC(2026, 10, 2
 function grDomingo(s) {
   const t = Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
   if (t < ESCALA_INICIO || new Date(t).getUTCDay() !== 0) return null;
+  // a partir de 13/12/2026 (pedido de 10/12): Paty → Bruna, alternando
+  const NOVA = Date.UTC(2026, 11, 13);
+  if (t >= NOVA) return ["Paty", "Bruna"][Math.round((t - NOVA) / 864e5 / 7) % 2];
   return ESCALA_GR[Math.round((t - ESCALA_INICIO) / 864e5 / 7) % 3];
 }
 // Evento Black só existiu em novembro/2026: de dezembro em diante some da legenda e da lista de tipos (pedido de 02/12)
