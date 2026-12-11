@@ -8,14 +8,14 @@ const ANALISES = [
    "2026-12-10"
   ],
   "ate": "2026-12-13",
-  "refresh": "11/12/2026 10:06",
+  "refresh": "11/12/2026 18:08",
   "ag": [
    {
     "nome": "Flavia Maria Ramos",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-10",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Flavia Maria Ramos",

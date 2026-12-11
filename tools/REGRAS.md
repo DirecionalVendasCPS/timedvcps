@@ -395,3 +395,10 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Desde 10/12 16:03: a Competição dos GVs (competicao.js) é atualizada junto com o placar (corujao_atualizar.py) e o print `corujao-6-competicao-gvs.png` vai SEMPRE junto com os prints do corujão.
 - **Escala de domingo dos GRs (10/12/2026):** a partir de 13/12 alterna Paty → Bruna (13/12 Paty, 20/12 Bruna, 27/12 Paty...). Até 06/12 vale o rodízio antigo Paty → Take → Guga. Está em calendario/index.html (grDomingo) e roleta/index.html.
 - 10/12/2026: Marcio Takeashi e Gustavo Moura saíram dos aniversários do calendário (não são mais GRs do time).
+
+## Reconstrução do /tmp (11/12/2026 18:05: o ambiente foi trocado e o /tmp sumiu)
+- `python3 tools/reconstruir_tmp.py` recria /tmp/a/semanas.txt (das semanas de corretores/index.html) e /tmp/a/calc.txt (da tendência de gestao/index.html).
+- /tmp/a/mes.txt: "Realizado Semanal" + linhas "EQUIPE GV GR valores..." (de 'Dezembro/26'!C26:AY35) + "Meta GRs".
+- /tmp/a/ag_final.txt e /tmp/a/real_final.txt: ler Agendamentos!E2:E3000, H2:H3000, J2:J3000 e Visitas!I2:K1500 (nunca C); ag_final = "AAAA-MM-DD NOME 1" por data da visita (E), real_final = Visitas K + I; manter só datas >= 2026-10-01 (início da página de visitas).
+- Corujão: /tmp/cj10.txt e /tmp/cja/linhas.txt saem direto da aba Agendamentos (linhas com A = data do corujão; E, H, J).
+- Hook .git/hooks/pre-commit (versao.json) e fontes em /tmp/fonts precisam ser recriados.
