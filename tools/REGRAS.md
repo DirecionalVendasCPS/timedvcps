@@ -402,3 +402,8 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - /tmp/a/ag_final.txt e /tmp/a/real_final.txt: ler Agendamentos!E2:E3000, H2:H3000, J2:J3000 e Visitas!I2:K1500 (nunca C); ag_final = "AAAA-MM-DD NOME 1" por data da visita (E), real_final = Visitas K + I; manter só datas >= 2026-10-01 (início da página de visitas).
 - Corujão: /tmp/cj10.txt e /tmp/cja/linhas.txt saem direto da aba Agendamentos (linhas com A = data do corujão; E, H, J).
 - Hook .git/hooks/pre-commit (versao.json) e fontes em /tmp/fonts precisam ser recriados.
+
+## GR Bruna no site todo (pedido de 11/12/2026 18:14)
+- A partir de 08/12/2026 não aparece mais GR Takeashi nem GR Gustavo: todos os GVs e corretores deles são da GR Bruna (Aldinei, Ícaro, Pina e Débora). A planilha ainda traz Takeashi/Gustavo: os scripts trocam (base_atualizar, gestao_atualizar a partir de dez/2026, vendas_atualizar a partir de dez/2026, corujao_analise a partir de 08/12).
+- Equipes das páginas (agendamentos, visitas, corretores, conversão, pastas/análise) = Bruna e Patricia. Histórico antes de 08/12 (meses anteriores da gestão, ativações de meses anteriores, corujões antigos) continua com os GRs da época.
+- Calendário: Ativo Dalben de Take/Guga a partir de 08/12 virou Bruna. Aniversário da GR Bruna Mello = 16/12.
