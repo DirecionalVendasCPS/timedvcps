@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-10"
   ],
   "ate": "2026-12-13",
-  "refresh": "10/12/2026 19:35",
+  "refresh": "10/12/2026 21:49",
   "ag": [
    {
     "nome": "Flavia Maria Ramos",
@@ -50,6 +50,34 @@ const ANALISES = [
     "gv": "Pina",
     "gr": "Bruna",
     "data": "2026-12-11",
+    "vis": false
+   },
+   {
+    "nome": "Aloisio Antonio Mache Tavares",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Aloisio Antonio Mache Tavares",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Aloisio Antonio Mache Tavares",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Aloisio Antonio Mache Tavares",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
     "vis": false
    },
    {
@@ -130,6 +158,13 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "Fabio Carlo da Silva",
     "gv": "Mada",
     "gr": "Patricia",
@@ -139,6 +174,13 @@ const ANALISES = [
    {
     "nome": "Fabio Carlo da Silva",
     "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Guilherme Garcia",
+    "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-12",
     "vis": false
@@ -242,9 +284,30 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Mauro de Pinho Micaela",
+    "gv": "Pina",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
     "nome": "Márcio Antônio Custódio",
     "gv": "Bruno",
     "gr": "Patricia",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Paola Cassanelli da Rocha",
+    "gv": "Pina",
+    "gr": "Bruna",
+    "data": "2026-12-12",
+    "vis": false
+   },
+   {
+    "nome": "Paola Cassanelli da Rocha",
+    "gv": "Pina",
+    "gr": "Bruna",
     "data": "2026-12-12",
     "vis": false
    },
@@ -312,10 +375,31 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "José Paulo Salvador Júnior",
+    "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-13",
+    "vis": false
+   },
+   {
+    "nome": "Fabiana Sertori de Oliveira",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-14",
+    "vis": false
+   },
+   {
     "nome": "Ronaldo Luis de Souza Chaves",
     "gv": "Pina",
     "gr": "Bruna",
     "data": "2026-12-14",
+    "vis": false
+   },
+   {
+    "nome": "Fabiana Sertori de Oliveira",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-15",
     "vis": false
    },
    {
