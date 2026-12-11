@@ -26,6 +26,12 @@ async def main():
         await pg.screenshot(path=f"{OUT}/roleta-1-placar.png", clip={"x": 0, "y": max(0, top - 16), "width": 1100, "height": hb - top + 32}, full_page=True)
         await pg.locator('section:has(.tabs2)').screenshot(path=f"{OUT}/roleta-2-squad.png")
         await pg.locator('section:has(#grs)').screenshot(path=f"{OUT}/roleta-3-grs.png")
+        await pg.add_style_tag(content='#grs > *{align-self:start}')
+        cards = pg.locator('#grs > *')
+        for k in range(await cards.count()):
+            c = cards.nth(k)
+            nome = (await c.inner_text()).split('\n')[0].strip().lower().replace('gr ','').replace(' ','-')
+            await c.screenshot(path=f"{OUT}/roleta-3-gr-{nome}.png")
         await pg.locator('section:has(#registros)').screenshot(path=f"{OUT}/roleta-4-listas.png")
         await b.close()
 asyncio.run(main())
