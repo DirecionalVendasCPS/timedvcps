@@ -119,6 +119,7 @@ const REGISTROS = [
   {data: "2026-12-10", turno: "T", gr: "Bruna", squad: ["Valda Terezinha Delanhese Francisco", "Ana Luiza Martins", "Isabella Garcia Silva", "José Eleno Martins Filho", "Luis Fernando Maestro", "Teresinha Aparecida Crivelaro Lopes", "Robson de Oliveira", "Marcelo Vicentini Coelho", "Antonio Duarte Lobo Neto", "Luciana Lemes", "Roseli Martim Tibiriça"], fora: ["Lincoln Farah", "Ronaldo Luis de Souza Chaves", "Mauro de Pinho Micaela", "Vanessa Ribeiro de Lima", "Paola Cassanelli da Rocha"]},
   {data: "2026-12-11", turno: "M", gr: "Patricia", squad: ["Jorge Luiz de Lima", "Fabio Carlo da Silva", "Claudio Sena Borges"], fora: []},
   {data: "2026-12-11", turno: "M", gr: "Bruna", squad: ["Roseli Martim Tibiriça", "Luis Fernando Maestro", "Isabella Garcia Silva", "Roseli Sampaio Bastos Ferreira", "Luciana Lemes", "Marcelo Vicentini Coelho"], fora: ["Roberto Oliveira da Silva Souza", "Paola Cassanelli da Rocha", "Ronaldo Luis de Souza Chaves", "Lincoln Farah", "Ademir Renaldini", "Vanessa Ribeiro de Lima"]},
+  {data: "2026-12-11", turno: "T", gr: "Patricia", squad: ["Fabio Carlo da Silva", "Claudio Sena Borges", "Layane Silva Santos Bispo", "Flavia Maria Ramos", "Amekion Ferreira Cruz", "Jorge Luiz de Lima"], fora: ["João Gabriel Campos Carvalho da Silva", "Jonathan Pereira da Silva", "Clarice Pereira", "Sara Sabino Ligeiro", "Márcio Antônio Custódio"]},
 ];
 const EQUIPE = [
     {nome: "Ana Luiza Martins", gv: "Aldinei", gr: "Takeashi"},
