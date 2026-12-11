@@ -1200,7 +1200,7 @@ const ANALISES = [
    {
     "nome": "Antonio Duarte Lobo Neto",
     "gv": "Débora",
-    "gr": "Gustavo",
+    "gr": "Bruna",
     "data": "2026-12-15",
     "vis": false
    }

@@ -242,11 +242,11 @@ function ranking(id, chave, rot, so) {
     (rows.length ? rows.map(r => tr(r)).join("") + tr({k: "Total", ...tot}, "sel") : `<tr><td colspan="9" class="vazio">Nenhuma pasta.</td></tr>`) + `</tbody>`;
 }
 // GR: pelo GV da pasta; GV que não existe mais → GR atual do corretor (lista da roleta); senão "Sem GR"
-const GV_GR = {aldinei: "Takeashi", pina: "Takeashi", icaro: "Takeashi", shirley: "Takeashi", madeleine: "Patricia", mada: "Patricia", bruno: "Patricia", sandro: "Patricia", debora: "Gustavo", ivan: "Gustavo"};
+const GV_GR = {aldinei: "Bruna", pina: "Bruna", icaro: "Bruna", shirley: "Bruna", madeleine: "Patricia", mada: "Patricia", bruno: "Patricia", sandro: "Patricia", debora: "Bruna", ivan: "Bruna"};
 const semAc = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const COR_ATIVO = new Set(); try { EQUIPE.forEach(e => COR_ATIVO.add(semAc(e.nome))); } catch (e) {}
 const COR_GR = {}; try { EQUIPE.forEach(e => COR_GR[semAc(e.nome)] = e.gr); Object.entries(FORA_BASE).forEach(([n, e]) => COR_GR[semAc(n)] = e.gr); } catch (e) {}
-const NOME_GR = {Takeashi: "Take", Patricia: "Paty", Gustavo: "Guga"};
+const NOME_GR = {Bruna: "Bruna", Takeashi: "Take", Patricia: "Paty", Gustavo: "Guga"};
 const GV_ATIVOS = {aldinei: "Aldinei Rezende", bruno: "Bruno Miccoli", debora: "Débora Feriani", madeleine: "Madeleine Borges", mada: "Madeleine Borges", shirley: "Shirley Pina", pina: "Shirley Pina", icaro: "Ícaro Miranda"};
 const gvDe = p => { const t = String(p.imob || "").replace(/^Equipe /, "").replace(/^Direcional Vendas Spi\s*\S?\s*Equipe\s*/i, "");
   if (/-\s*Inativo$/i.test(t)) return "Sem GV (equipe inativa)";

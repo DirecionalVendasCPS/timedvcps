@@ -11,7 +11,7 @@
 import re, sys, json
 sys.path.insert(0, 'tools'); from comum import *
 ATIVOS = {'ATIVO', 'REATIVADO'}
-GRS = {'TAKEASHI': 'Takeashi', 'PATRICIA': 'Patricia', 'GUSTAVO': 'Gustavo'}
+GRS = {'TAKEASHI': 'Bruna', 'PATRICIA': 'Patricia', 'GUSTAVO': 'Bruna', 'BRUNA': 'Bruna'}  # 11/12: desde 08/12 GR Bruna no lugar de Takeashi e Gustavo
 gvmap = {norm(k): v for k, v in json.load(open('tools/gv.json')).items()}
 # quem saiu e não deve mais aparecer (pedido de 01/12/2026: Ivan de Aguiar Nascimento, ex-GV)
 SAIRAM = {norm('Ivan de Aguiar Nascimento')}
@@ -37,7 +37,7 @@ for nome, gr, dm in linhas:
     if not gv: gv = 'A definir'; novos.append(nb)
     equipe.append((nb, gv, gr))
     aniv.append({'nome': nb, 'dia': dm})
-ORD_GR = {'Takeashi': 0, 'Patricia': 1, 'Gustavo': 2}
+ORD_GR = {'Bruna': 0, 'Patricia': 1, 'Takeashi': 2, 'Gustavo': 3}
 equipe.sort(key=lambda e: (ORD_GR.get(e[2], 9), e[1] == 'A definir', e[1], e[0]))
 # agendamentos: troca o bloco equipe
 P = 'agendamentos/index.html'; s = open(P).read()

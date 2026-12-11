@@ -40,6 +40,7 @@ for l in sys.stdin.read().splitlines():
     k = norm(nb)
     n, gv, gr = por_nome.get(k) or (base[k] if k in base else None) or antigos.get(k) or (nb, '—', '—')
     if norm(n).startswith('marcia regina'): gv = 'Bruno'
+    if gr in ('Takeashi', 'Gustavo') and f'{y}-{int(mo):02d}-{int(d):02d}' >= '2026-12-08': gr = 'Bruna'  # 11/12: desde 08/12 GR Bruna no lugar de Takeashi e Gustavo
     ag.append({'nome': n, 'gv': gv, 'gr': gr, 'data': f'{y}-{int(mo):02d}-{int(d):02d}', 'vis': p[1].strip().upper().startswith('T')})
 ag.sort(key=lambda x: (x['data'], x['nome']))
 chave = '+'.join(dias)

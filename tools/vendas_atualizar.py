@@ -45,7 +45,7 @@ for op, resto in partes['SW'].items():
         dono = partes['D'].get(op, '')
         gv = DONO.get(norm(dono), dono.split()[0].title() if dono else '?')
         mg = {'mes': mu, 'nome': nome_bonito(partes['P'].get(op, '?'), base), 'gv': gv, 'projeto': partes['M'].get(op, '?'), 'tipo': 'Facilitada Migrada'}
-        if gv in GR: mg['gr'] = GR[gv]
+        if gv in GR: mg['gr'] = 'Bruna' if mu >= '2026-12' and GR[gv] in ('Takeashi', 'Gustavo') else GR[gv]
         migradas.append(mg)
     # REGRA NOVA (usuário 08/12/2026 12:31/12:46), quando há a seção ## ST ("OP Status;Fase;Data de ativação;G"):
     # Comercial = Status "Ativado" + Fase "Fechado e ganho" + Data de ativação -> conta no mês da ATIVAÇÃO.
@@ -67,7 +67,7 @@ for op, resto in partes['SW'].items():
     gv = DONO.get(norm(dono), dono.split()[0].title() if dono else '?')
     if gv == 'Ivan' and ym >= '2026-12': gv = 'Débora'  # 02/12: equipe do Ivan foi para a Débora (segue a planilha)
     v = {'mes': ym, 'nome': nome_bonito(partes['P'].get(op, '?'), base), 'gv': gv, 'projeto': partes['M'].get(op, '?'), 'tipo': tipo}
-    if gv in GR: v['gr'] = GR[gv]
+    if gv in GR: v['gr'] = 'Bruna' if ym >= '2026-12' and GR[gv] in ('Takeashi', 'Gustavo') else GR[gv]
     vendas.append(v)
 if ruins: print('linhas que não consegui ler:', ruins)
 vendas.sort(key=lambda v: (v['mes'], v['gv'], v['nome']))

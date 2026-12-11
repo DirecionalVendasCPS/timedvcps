@@ -13,7 +13,7 @@ sys.path.insert(0, 'tools'); from comum import *
 P = 'gestao/index.html'
 MIG = {"Mada": 10, "Bruno": 2}  # vendas de 10/11 migradas de meses anteriores (aba Vendas: Mada 10, Bruno 2)
 NOME = {"Icaro": "Ícaro", "Debora": "Débora"}
-GRS = ("Takeashi", "Patricia", "Gustavo")
+GRS = ("Takeashi", "Patricia", "Gustavo", "Bruna")
 mes = open(sys.argv[2], encoding='utf-8').read()
 calc = sys.stdin.read()
 s = open(P, encoding='utf-8').read()
@@ -30,6 +30,7 @@ for l in bloco.splitlines():
     gi = next((i for i, x in enumerate(t) if x in GRS and i > 0), None)
     if gi is None: continue
     gv = NOME.get(t[gi - 1], t[gi - 1]); gr = t[gi]; v = t[gi + 1:]
+    if gr in ("Takeashi", "Gustavo") and MES_ATUAL >= "2026-12": gr = "Bruna"  # 11/12: GR Bruna desde 08/12
     g, i = {}, 0
     for k in ("ops", "ag", "vis", "pas"):
         g[k] = [int(x) for x in v[i:i + 6]]; i += 9
