@@ -2,7 +2,7 @@
 const COMP = {
  "dia": "2026-12-10",
  "ate": "2026-12-13",
- "refresh": "11/12/2026 18:08",
+ "refresh": "12/12/2026 02:07",
  "base": [
   {
    "nome": "Ana Luiza Martins",
@@ -36,11 +36,6 @@ const COMP = {
   },
   {
    "nome": "Antonio Duarte Lobo Neto",
-   "gv": "Débora",
-   "gr": "Bruna"
-  },
-  {
-   "nome": "Larissa Gabriele Vitor",
    "gv": "Débora",
    "gr": "Bruna"
   },
@@ -165,11 +160,6 @@ const COMP = {
    "gr": "Patricia"
   },
   {
-   "nome": "Márcia Regina Masini Visibelli",
-   "gv": "Bruno",
-   "gr": "Patricia"
-  },
-  {
    "nome": "Márcio Antônio Custódio",
    "gv": "Bruno",
    "gr": "Patricia"
@@ -273,7 +263,6 @@ const COMP = {
   "Isabella Garcia Silva": 2,
   "Luis Fernando Maestro": 2,
   "Antonio Duarte Lobo Neto": 2,
-  "Larissa Gabriele Vitor": 2,
   "Lincoln Farah": 3,
   "Marcelo Vicentini Coelho": 1,
   "Maria Guilhermina dos Santos": 2,

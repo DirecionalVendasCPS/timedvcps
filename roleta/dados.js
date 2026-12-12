@@ -120,7 +120,7 @@ const REGISTROS = [
   {data: "2026-12-11", turno: "M", gr: "Patricia", squad: ["Jorge Luiz de Lima", "Fabio Carlo da Silva", "Claudio Sena Borges"], fora: []},
   {data: "2026-12-11", turno: "M", gr: "Bruna", squad: ["Roseli Martim Tibiriça", "Luis Fernando Maestro", "Isabella Garcia Silva", "Roseli Sampaio Bastos Ferreira", "Luciana Lemes", "Marcelo Vicentini Coelho"], fora: ["Roberto Oliveira da Silva Souza", "Paola Cassanelli da Rocha", "Ronaldo Luis de Souza Chaves", "Lincoln Farah", "Ademir Renaldini", "Vanessa Ribeiro de Lima"]},
   {data: "2026-12-11", turno: "T", gr: "Patricia", squad: ["Fabio Carlo da Silva", "Claudio Sena Borges", "Layane Silva Santos Bispo", "Flavia Maria Ramos", "Amekion Ferreira Cruz", "Jorge Luiz de Lima"], fora: ["João Gabriel Campos Carvalho da Silva", "Jonathan Pereira da Silva", "Clarice Pereira", "Sara Sabino Ligeiro", "Márcio Antônio Custódio"]},
-  {data: "2026-12-11", turno: "T", gr: "Bruna", squad: ["Ana Lucia Menezes de Paula", "Marcelo Vicentini Coelho", "Roseli Martim Tibiriça", "Robson de Oliveira", "José Eleno Martins Filho", "Ana Luiza Martins", "Isabella Garcia Silva", "Luis Fernando Maestro", "Roseli Sampaio Bastos Ferreira"], fora: ["Lincoln Farah", "Paola Cassanelli da Rocha", "Mauro de Pinho Micaela", "Roberto Oliveira da Silva Souza"]},
+  {data: "2026-12-11", turno: "T", gr: "Bruna", squad: ["Ana Lucia Menezes de Paula", "Marcelo Vicentini Coelho", "Roseli Martim Tibiriça", "Robson de Oliveira", "José Eleno Martins Filho", "Ana Luiza Martins", "Isabella Garcia Silva", "Luis Fernando Maestro", "Roseli Sampaio Bastos Ferreira"], fora: ["Lincoln Farah", "Paola Cassanelli da Rocha", "Mauro de Pinho Micaela", "Roberto Oliveira da Silva Souza"]}
 ];
 const EQUIPE = [
     {nome: "Ana Luiza Martins", gv: "Aldinei", gr: "Takeashi"},
@@ -158,7 +158,6 @@ const EQUIPE = [
     {nome: "Jorge Luiz de Lima", gv: "Mada", gr: "Patricia"},
     {nome: "Layane Silva Santos Bispo", gv: "Mada", gr: "Patricia"},
     {nome: "Sonia Maria de Oliveira Maruki", gv: "Mada", gr: "Patricia"},
-    {nome: "Márcia Regina Masini Visibelli", gv: "Bruno", gr: "Patricia"},
     {nome: "Sara Sabino Ligeiro", gv: "Bruno", gr: "Patricia"},
     {nome: "Lincoln Farah", gv: "Débora", gr: "Gustavo"},
     {nome: "Ademir Renaldini", gv: "Débora", gr: "Gustavo"},
@@ -166,9 +165,8 @@ const EQUIPE = [
     {nome: "Mariana Lazaretti Salomão", gv: "Débora", gr: "Gustavo"},
     {nome: "Sirlene Aparecida da Silva", gv: "Débora", gr: "Gustavo"},
     {nome: "Antonio Duarte Lobo Neto", gv: "Débora", gr: "Gustavo"},
-    {nome: "Larissa Gabriele Vitor", gv: "Débora", gr: "Gustavo"},
     {nome: "Marcelo Vicentini Coelho", gv: "Débora", gr: "Gustavo"},
-    {nome: "Roseli Sampaio Bastos Ferreira", gv: "Débora", gr: "Gustavo"},
+    {nome: "Roseli Sampaio Bastos Ferreira", gv: "Débora", gr: "Gustavo"}
 ];
 // nomes da folha que não estão na base de corretores ativos: GV/GR como escrito na folha
 const FORA_BASE = {"Marlene Santana Corrêa dos Santos": {gv: "Bruno", gr: "Patricia"}, "Flávio Henrique Peres Whiteman": {gv: "Bruno", gr: "Patricia"}, "José Carlos de Faria": {gv: "Pina", gr: "Takeashi"}};
