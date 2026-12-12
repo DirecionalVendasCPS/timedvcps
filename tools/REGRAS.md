@@ -388,6 +388,7 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Vendas: nome de quem não está na EQUIPE ativa aparece como "Ex-corretor(a)" (a venda continua contando) — vendas/index.html carrega ../roleta/dados.js.
 - Conferir com Playwright o texto das páginas (agendamentos, visitas, corretores, conversao, vendas de cada mês, roleta, corujao) procurando nomes que não estão na base.
 - 10/12/2026 14:30: saíram Ellen Cassia, Franciely Gomes, João Eduardo de Moraes e Lucas Vinícius; entrou Maria Guilhermina dos Santos (GV Débora, GR Gustavo → Bruna na roleta/corujão). Base: 46 corretores + 6 GVs.
+- 12/12/2026 02:05: saíram Larissa Gabriele Vitor (GV Débora) e Márcia Regina Masini Visibelli (GV Bruno). Base: 44 corretores + 6 GVs. Ficaram só nos registros históricos (visitas já feitas e corujão de 10/12, onde a Larissa tinha prometido 2).
 
 ## Competição dos GVs — regra de pontos (pedido de 10/12/2026, simplificada às 14:43; desde 14:45 SÓ GVs, sem GR; prêmio R$ 100,00 desde 14:50; vale a partir do corujão de 10/12)
 - Cada corretor: agendou (≥1 válido) = 1 ponto; bateu o compromisso (válidos ≥ prometido) = + o número prometido. Nota da equipe = pontos ÷ corretores ativos (2 casas). Empate: total de agendamentos.
