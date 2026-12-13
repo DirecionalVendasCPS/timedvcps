@@ -408,3 +408,7 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - A partir de 08/12/2026 não aparece mais GR Takeashi nem GR Gustavo: todos os GVs e corretores deles são da GR Bruna (Aldinei, Ícaro, Pina e Débora). A planilha ainda traz Takeashi/Gustavo: os scripts trocam (base_atualizar, gestao_atualizar a partir de dez/2026, vendas_atualizar a partir de dez/2026, corujao_analise a partir de 08/12).
 - Equipes das páginas (agendamentos, visitas, corretores, conversão, pastas/análise) = Bruna e Patricia. Histórico antes de 08/12 (meses anteriores da gestão, ativações de meses anteriores, corujões antigos) continua com os GRs da época.
 - Calendário: Ativo Dalben de Take/Guga a partir de 08/12 virou Bruna. Aniversário da GR Bruna Mello = 16/12.
+
+## GV novo João Guilherme (13/12/2026 02:05)
+- Apareceu na BaseAtivos o GV João Guilherme de Oliveira Alves (Reativado, GR Patricia, conta "EQUIPE JOÃO GUILHERME") com 5 corretores: Amanda Tais Lima Sabino, Bianca Camargo, Carlos Renato Chagas Dias, José Gustavo de Campos da Silva, Thais Cristina de Oliveira Lima. Entraram nas equipes (agendamentos/roleta), em tools/gv.json e nos aniversários (só dia/mês). Não entram no corujão de 10/12 (histórico). Na 'Dezembro/26' ainda não há linha dele (só "---" na Patricia).
+- Semana 13/12 aberta no /tmp/a/semanas.txt e no calc.
