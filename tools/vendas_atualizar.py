@@ -46,7 +46,10 @@ for op, resto in partes['SW'].items():
         gv = DONO.get(norm(dono), dono.split()[0].title() if dono else '?')
         mg = {'mes': mu, 'nome': nome_bonito(partes['P'].get(op, '?'), base), 'gv': gv, 'projeto': partes['M'].get(op, '?'), 'tipo': 'Facilitada Migrada'}
         if gv in GR: mg['gr'] = 'Bruna' if mu >= '2026-12' and GR[gv] in ('Takeashi', 'Gustavo') else GR[gv]
-        migradas.append(mg)
+        # 14/12: se virou comercial (Ativado + Fechado e ganho), conta como Comercial e sai das migradas
+        _st = (partes.get('ST', {}).get(op, '') + ';;;').split(';')
+        if not (_st[0] == 'Ativado' and _st[1].lower().startswith('fechado e ganh') and mes(_st[2])):
+            migradas.append(mg)
     # REGRA NOVA (usuário 08/12/2026 12:31/12:46), quando há a seção ## ST ("OP Status;Fase;Data de ativação;G"):
     # Comercial = Status "Ativado" + Fase "Fechado e ganho" + Data de ativação -> conta no mês da ATIVAÇÃO.
     # Facilitada = coluna G "Venda facilitada" verdadeira e não comercial -> mês da confirmação (W) ou da venda (U).

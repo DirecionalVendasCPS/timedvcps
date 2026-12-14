@@ -274,8 +274,8 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
 // ===== Dados (atualizar a cada leitura da planilha) =====
 const DADOS = {
   mes: "2026-12",          // mês vigente
-  atualizado: "2026-12-14T12:03:00-03:00",
-  refresh: "14/12/2026 12:05", // horário do último refresh da planilha
+  atualizado: "2026-12-14T12:58:00-03:00",
+  refresh: "14/12/2026 13:00", // horário do último refresh da planilha
   inicio: "2026-09",    // primeiro mês que aparece no calendário
   // metas por mês e equipe (só os meses com meta no painel de Gestão Semanal)
   metas: {
@@ -475,7 +475,7 @@ function render(ym) {
     return;
   } else if (equipes) {
     const meta = equipes.reduce((a, e) => a + e.meta, 0);
-    const conta = total + nMig; // as facilitadas migradas também contam para a meta do mês
+    const conta = total; // 14/12: facilitadas migradas NÃO contam para a meta nem acendem o prédio (só no total e no card de migradas)
     const faltam = Math.max(0, meta - conta);
     $("faltam-lbl").textContent = "Faltam";
     $("faltam").textContent = faltam;
@@ -493,7 +493,7 @@ function render(ym) {
   }
   $("pl-com").textContent = nCom;
   $("pl-fac").textContent = nFac;
-  torre(Math.max(slots, total + nMig), total + nMig, TIPOS.concat(migs.map((v) => v.tipo)));
+  torre(slots, total, TIPOS);
   times(equipes, vendas);
   vendedores(vendas);
 }
