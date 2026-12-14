@@ -412,3 +412,5 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 ## GV novo João Guilherme (13/12/2026 02:05)
 - Apareceu na BaseAtivos o GV João Guilherme de Oliveira Alves (Reativado, GR Patricia, conta "EQUIPE JOÃO GUILHERME") com 5 corretores: Amanda Tais Lima Sabino, Bianca Camargo, Carlos Renato Chagas Dias, José Gustavo de Campos da Silva, Thais Cristina de Oliveira Lima. Entraram nas equipes (agendamentos/roleta), em tools/gv.json e nos aniversários (só dia/mês). Não entram no corujão de 10/12 (histórico). Na 'Dezembro/26' ainda não há linha dele (só "---" na Patricia).
 - Semana 13/12 aberta no /tmp/a/semanas.txt e no calc.
+
+- Roleta: ao publicar folhas, atualizar também `const ATUALIZADO` na linha 3 de roleta/dados.js (data/hora da publicação).
