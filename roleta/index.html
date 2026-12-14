@@ -203,7 +203,7 @@ const SEM = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const GRS = ["Bruna", "Patricia"];
 const NOME_GR = {Bruna: "GR Bruna", Patricia: "GR Patricia"};
 const POR_NOME = Object.fromEntries(EQUIPE.map((p) => [p.nome, p]));
-const CURTO_FIXO = {"Maria Guilhermina dos Santos": "Maria Guilhermina"};
+const CURTO_FIXO = {"Maria Guilhermina dos Santos": "Maria Guilhermina", "Mauro de Pinho Micaela": "Mauro de Pinho"};
 const curto = (n) => { if (CURTO_FIXO[n]) return CURTO_FIXO[n]; const p = n.split(" "); return p.length > 1 ? p[0] + " " + p[p.length - 1] : n; };
 const fmtD = (iso) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
 const DIAS = [...new Set(REGISTROS.map((r) => r.data))].sort();

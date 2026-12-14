@@ -416,3 +416,4 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Roleta: ao publicar folhas, atualizar também `const ATUALIZADO` na linha 3 de roleta/dados.js (data/hora da publicação).
 
 - Nome curto: "Maria Guilhermina dos Santos" aparece como "Maria Guilhermina" (CURTO_FIXO nas páginas da roleta). Na folha da roleta, "Maria"/"Maria G." da GV Débora = Maria Guilhermina.
+- Nome curto: "Mauro de Pinho Micaela" aparece como "Mauro de Pinho" (CURTO_FIXO).
