@@ -417,3 +417,6 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 
 - Nome curto: "Maria Guilhermina dos Santos" aparece como "Maria Guilhermina" (CURTO_FIXO nas páginas da roleta). Na folha da roleta, "Maria"/"Maria G." da GV Débora = Maria Guilhermina.
 - Nome curto: "Mauro de Pinho Micaela" aparece como "Mauro de Pinho" (CURTO_FIXO).
+
+## Vendas: meses fechados congelados (pedido de 14/12/2026 12:02)
+- O usuário liberou a atualização de dezembro. Regra: meses anteriores ao mês vigente ficam como estavam publicados (vendas e Facilitadas Migradas, para não perder o histórico); o mês vigente vem inteiro da planilha, INCLUSIVE as Facilitadas Migradas que a planilha passou para ele (as 11 de novembro aparecem em novembro e também em dezembro). Implementado em tools/vendas_atualizar.py. NÃO fazer mais `git checkout vendas/index.html`.

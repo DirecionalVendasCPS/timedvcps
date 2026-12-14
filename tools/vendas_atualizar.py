@@ -24,7 +24,7 @@ base = base_corretores()
 DONO = {'MADELEINE BORGES': 'Mada', 'BRUNO MICCOLI DE OLIVEIRA': 'Bruno', 'ALDINEI REZENDE FAGUNDES': 'Aldinei', 'ICARO ZIVKO MIRANDA': 'Ícaro',
         'IVAN DE AGUIAR NASCIMENTO': 'Ivan', 'SHIRLEY DO NASCIMENTO PINA': 'Pina', 'SANDRO ANTONIO DA SILVA': 'Sandro', 'LAIS SILVA BASTOS PASLAUSKI': 'Lais',
         'GIANLUCCA VASCONCELOS PUGLIESI': 'Gianlucca', 'ARTHUR SIMAS ANDRIACA': 'Arthur'}
-GR = {'Aldinei': 'Takeashi', 'Ícaro': 'Takeashi', 'Pina': 'Takeashi', 'Mada': 'Patricia', 'Bruno': 'Patricia', 'Sandro': 'Patricia', 'Ivan': 'Gustavo', 'Gustavo': 'Gustavo', 'Débora': 'Gustavo'}
+GR = {'Aldinei': 'Takeashi', 'Ícaro': 'Takeashi', 'Icaro': 'Takeashi', 'Pina': 'Takeashi', 'Mada': 'Patricia', 'Bruno': 'Patricia', 'Sandro': 'Patricia', 'Ivan': 'Gustavo', 'Gustavo': 'Gustavo', 'Débora': 'Gustavo'}
 s0 = open(P).read()
 inicio = re.search(r'  inicio: "(\d{4}-\d{2})"', s0).group(1)
 def mes(txt):
@@ -71,6 +71,15 @@ for op, resto in partes['SW'].items():
     vendas.append(v)
 if ruins: print('linhas que não consegui ler:', ruins)
 vendas.sort(key=lambda v: (v['mes'], v['gv'], v['nome']))
+# 14/12/2026 (pedido do usuário 12:02): meses já fechados (antes do mês vigente) ficam como estavam publicados
+# (vendas e Facilitadas Migradas), para não perder o histórico; o mês vigente vem inteiro da planilha, inclusive as
+# migradas que a planilha passou para ele (elas aparecem no mês antigo E no mês atual).
+_vig = agora().strftime('%Y-%m')
+def _lista(nome):
+    i0 = s0.index(f'  {nome}: [\n'); f0 = s0.index('\n  ]', i0)
+    return [json.loads(l.strip().rstrip(',')) for l in s0[i0:f0].splitlines()[1:] if l.strip().startswith('{')]
+vendas = [v for v in _lista('vendas') if v['mes'] < _vig] + [v for v in vendas if v['mes'] >= _vig]
+migradas = [v for v in _lista('migradas') if v['mes'] < _vig] + [v for v in migradas if v['mes'] >= _vig]
 migradas.sort(key=lambda v: (v['mes'], v['gv'], v['nome']))
 s = s0
 mi = s.index('  migradas: [\n'); mf = s.index('\n  ],\n', mi)

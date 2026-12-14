@@ -274,8 +274,8 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
 // ===== Dados (atualizar a cada leitura da planilha) =====
 const DADOS = {
   mes: "2026-12",          // mês vigente
-  atualizado: "2026-12-14T11:25:00-03:00",
-  refresh: "14/12/2026 11:26", // horário do último refresh da planilha
+  atualizado: "2026-12-14T12:03:00-03:00",
+  refresh: "14/12/2026 12:05", // horário do último refresh da planilha
   inicio: "2026-09",    // primeiro mês que aparece no calendário
   // metas por mês e equipe (só os meses com meta no painel de Gestão Semanal)
   metas: {
@@ -319,7 +319,25 @@ const DADOS = {
     {"mes": "2026-11", "nome": "Fabio Carlo da Silva", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Fabio Carlo da Silva", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Flavia Maria Ramos", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
-    {"mes": "2026-11", "nome": "Madeleine Kassia de Campos Sena Borges", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"}
+    {"mes": "2026-11", "nome": "Madeleine Kassia de Campos Sena Borges", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Guilherme Garcia", "gv": "Bruno", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Guilherme Garcia", "gv": "Bruno", "projeto": "Cores da Mata Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Guilherme Garcia", "gv": "Bruno", "projeto": "Cores da Mata Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Julia Chiosini", "gv": "Bruno", "projeto": "Cores da Mata Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Roseli Martim Tibiriça", "gv": "Icaro", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Bruna"},
+    {"mes": "2026-12", "nome": "Aloisio Antonio Mache Tavares", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Amekion Ferreira Cruz", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Claudio Sena Borges", "gv": "Mada", "projeto": "Seleto Amoreiras", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Claudio Sena Borges", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Claudio Sena Borges", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Claudio Sena Borges", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Claudio Sena Borges", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Fabio Carlo da Silva", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Fabio Carlo da Silva", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Flavia Maria Ramos", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Flavia Maria Ramos", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Layane Silva Santos Bispo", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Madeleine Kassia de Campos Sena Borges", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada Migrada", "gr": "Patricia"}
   ],
   vendas: [
     {"mes": "2026-09", "nome": "Guilherme Garcia", "gv": "Bruno", "projeto": "Seleto Amoreiras", "tipo": "Comercial", "gr": "Patricia"},
@@ -370,6 +388,9 @@ const DADOS = {
     {"mes": "2026-11", "nome": "Flavia Maria Ramos", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Flavia Maria Ramos", "gv": "Mada", "projeto": "Rise Parque Prado", "tipo": "Comercial", "gr": "Patricia"},
     {"mes": "2026-11", "nome": "Layane Silva Santos Bispo", "gv": "Mada", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Guilherme Garcia", "gv": "Bruno", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Patricia"},
+    {"mes": "2026-12", "nome": "Ana Lucia Menezes de Paula", "gv": "Icaro", "projeto": "Alta Vista Mangará", "tipo": "Facilitada", "gr": "Bruna"},
+    {"mes": "2026-12", "nome": "Jorge Luiz de Lima", "gv": "Mada", "projeto": "Cores da Mata Mangará", "tipo": "Facilitada", "gr": "Patricia"},
     {"mes": "2026-12", "nome": "José Eleno Martins Filho", "gv": "Shirley", "projeto": "Alta Vista Mangará", "tipo": "Comercial"}
   ]
 };
