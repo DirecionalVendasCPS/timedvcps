@@ -414,3 +414,5 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Semana 13/12 aberta no /tmp/a/semanas.txt e no calc.
 
 - Roleta: ao publicar folhas, atualizar também `const ATUALIZADO` na linha 3 de roleta/dados.js (data/hora da publicação).
+
+- Nome curto: "Maria Guilhermina dos Santos" aparece como "Maria Guilhermina" (CURTO_FIXO nas páginas da roleta). Na folha da roleta, "Maria"/"Maria G." da GV Débora = Maria Guilhermina.
