@@ -44,6 +44,7 @@ for op, resto in partes['SW'].items():
     if not fid and mt and mu and mt < mu and mu >= inicio:
         dono = partes['D'].get(op, '')
         gv = DONO.get(norm(dono), dono.split()[0].title() if dono else '?')
+        if gv.startswith('Shirley'): gv = 'Pina'
         mg = {'mes': mu, 'nome': nome_bonito(partes['P'].get(op, '?'), base), 'gv': gv, 'projeto': partes['M'].get(op, '?'), 'tipo': 'Facilitada Migrada'}
         if gv in GR: mg['gr'] = 'Bruna' if mu >= '2026-12' and GR[gv] in ('Takeashi', 'Gustavo') else GR[gv]
         # 14/12: se virou comercial (Ativado + Fechado e ganho), conta como Comercial e sai das migradas
@@ -68,6 +69,7 @@ for op, resto in partes['SW'].items():
         tipo = 'Comercial' if fid or t else 'Facilitada'
     dono = partes['D'].get(op, '')
     gv = DONO.get(norm(dono), dono.split()[0].title() if dono else '?')
+    if gv.startswith('Shirley'): gv = 'Pina'  # 14/12: GV Shirley = Pina (mesma pessoa)
     if gv == 'Ivan' and ym >= '2026-12': gv = 'Débora'  # 02/12: equipe do Ivan foi para a Débora (segue a planilha)
     v = {'mes': ym, 'nome': nome_bonito(partes['P'].get(op, '?'), base), 'gv': gv, 'projeto': partes['M'].get(op, '?'), 'tipo': tipo}
     if gv in GR: v['gr'] = 'Bruna' if ym >= '2026-12' and GR[gv] in ('Takeashi', 'Gustavo') else GR[gv]

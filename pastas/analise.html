@@ -247,7 +247,7 @@ const semAc = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, 
 const COR_ATIVO = new Set(); try { EQUIPE.forEach(e => COR_ATIVO.add(semAc(e.nome))); } catch (e) {}
 const COR_GR = {}; try { EQUIPE.forEach(e => COR_GR[semAc(e.nome)] = e.gr); Object.entries(FORA_BASE).forEach(([n, e]) => COR_GR[semAc(n)] = e.gr); } catch (e) {}
 const NOME_GR = {Bruna: "Bruna", Takeashi: "Take", Patricia: "Paty", Gustavo: "Guga"};
-const GV_ATIVOS = {aldinei: "Aldinei Rezende", bruno: "Bruno Miccoli", debora: "Débora Feriani", madeleine: "Madeleine Borges", mada: "Madeleine Borges", shirley: "Shirley Pina", pina: "Shirley Pina", icaro: "Ícaro Miranda"};
+const GV_ATIVOS = {aldinei: "Aldinei Rezende", bruno: "Bruno Miccoli", debora: "Débora Feriani", madeleine: "Madeleine Borges", mada: "Madeleine Borges", shirley: "Pina", pina: "Pina", icaro: "Ícaro Miranda"};
 const gvDe = p => { const t = String(p.imob || "").replace(/^Equipe /, "").replace(/^Direcional Vendas Spi\s*\S?\s*Equipe\s*/i, "");
   if (/-\s*Inativo$/i.test(t)) return "Sem GV (equipe inativa)";
   return GV_ATIVOS[semAc(t).split(" ")[0]] || "Sem GV (equipe inativa)"; };
