@@ -25,7 +25,7 @@ const COMP = {
    "gr": "Bruna"
   },
   {
-   "nome": "Wanderson de Carvalho Coutinho",
+   "nome": "Ex-corretor 65",
    "gv": "Aldinei",
    "gr": "Bruna"
   },
@@ -240,7 +240,7 @@ const COMP = {
   "José Paulo Salvador Júnior": 2,
   "José Raimundo da Silva": 1,
   "João Gabriel Campos Carvalho da Silva": 1,
-  "Larissa Gabriele Vitor": 1,
+  "Ex-corretor 18": 1,
   "Layane Silva Santos Bispo": 1,
   "Lincoln Farah": 1,
   "Luciana Lemes": 2,

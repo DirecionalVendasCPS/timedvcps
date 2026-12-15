@@ -422,3 +422,10 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - O usuário liberou a atualização de dezembro. Regra: meses anteriores ao mês vigente ficam como estavam publicados (vendas e Facilitadas Migradas, para não perder o histórico); o mês vigente vem inteiro da planilha, INCLUSIVE as Facilitadas Migradas que a planilha passou para ele (as 11 de novembro aparecem em novembro e também em dezembro). Implementado em tools/vendas_atualizar.py. NÃO fazer mais `git checkout vendas/index.html`.
 - 14/12 12:58: Facilitadas Migradas NÃO contam para a meta, nem para o "Faltam"/"Meta batida", nem acendem o prédio. Só aparecem no card "Facilitada Migrada" e no TOTAL. Se uma migrada virar Comercial (Ativado + Fechado e ganho) no mês vigente, conta como Comercial e sai das migradas (vendas_atualizar.py).
 - 14/12 13:01: Equipe/GV "Shirley" = Pina (mesma pessoa): padronizado para "Pina" (pastas_atualizar, vendas_atualizar, pastas/analise).
+
+## Só corretores ATIVOS no site (15/12/2026)
+- Pedido do usuário: "limpar a base do site dos corretores inativos, deixar apenas corretores ATIVOS". Escolha dele: tirar o NOME e MANTER os números.
+- `tools/anonimizar.py` troca o nome de cada inativo por um rótulo próprio "Ex-corretor N" (mapa estável em `tools/ex_corretores.json`) em todas as páginas de dados (menos gestao/index.html e calendario). Totais e contagens não mudam.
+- Roda sozinho dentro do `carimbo.py` (toda atualização). Inativos novos são descobertos sozinhos (pastas, vendas, dias, roleta) comparando com `tools/ativos.txt`.
+- Na checagem diária das 02:05: reescrever `tools/ativos.txt` com a coluna A da BaseAtivos (um nome por linha).
+- Apelidos de inativos nas promessas do corujão: dicionário APELIDOS no script.

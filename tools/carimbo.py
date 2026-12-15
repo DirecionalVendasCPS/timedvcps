@@ -13,6 +13,9 @@ from datetime import datetime, timezone, timedelta
 if len(sys.argv) < 2 or not re.fullmatch(r"\d\d/\d\d/\d{4} \d\d:\d\d", sys.argv[1]):
     sys.exit('uso: carimbo.py "DD/MM/AAAA HH:MM"')
 refresh = sys.argv[1]
+# tira nomes de corretores inativos (pedido 15/12: só ATIVOS no site, números mantidos)
+import subprocess, os
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "anonimizar.py")], check=False)
 agora = datetime.now(timezone(timedelta(hours=-3)))
 iso = agora.strftime("%Y-%m-%dT%H:%M:00-03:00")
 curto = agora.strftime("%d/%m às %H:%M")

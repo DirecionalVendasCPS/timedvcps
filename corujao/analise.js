@@ -1,5 +1,5 @@
 // gerado por tools/corujao_analise.py — não editar à mão
-const BASE = [{"nome": "Ana Luiza Martins", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Isabella Garcia Silva", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Luis Fernando Maestro", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Roberto Oliveira da Silva Souza", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Wanderson de Carvalho Coutinho", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Ademir Renaldini", "gv": "Débora", "gr": "Bruna"}, {"nome": "Antonio Duarte Lobo Neto", "gv": "Débora", "gr": "Bruna"}, {"nome": "Lincoln Farah", "gv": "Débora", "gr": "Bruna"}, {"nome": "Marcelo Vicentini Coelho", "gv": "Débora", "gr": "Bruna"}, {"nome": "Maria Guilhermina dos Santos", "gv": "Débora", "gr": "Bruna"}, {"nome": "Mariana Lazaretti Salomão", "gv": "Débora", "gr": "Bruna"}, {"nome": "Roseli Sampaio Bastos Ferreira", "gv": "Débora", "gr": "Bruna"}, {"nome": "Sirlene Aparecida da Silva", "gv": "Débora", "gr": "Bruna"}, {"nome": "José Eleno Martins Filho", "gv": "Pina", "gr": "Bruna"}, {"nome": "José Luis Gomes de Araujo", "gv": "Pina", "gr": "Bruna"}, {"nome": "Mauro de Pinho Micaela", "gv": "Pina", "gr": "Bruna"}, {"nome": "Paola Cassanelli da Rocha", "gv": "Pina", "gr": "Bruna"}, {"nome": "Robson de Oliveira", "gv": "Pina", "gr": "Bruna"}, {"nome": "Ronaldo Luis de Souza Chaves", "gv": "Pina", "gr": "Bruna"}, {"nome": "Vanessa Ribeiro de Lima", "gv": "Pina", "gr": "Bruna"}, {"nome": "Ana Lucia Menezes de Paula", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "José Raimundo da Silva", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Luciana Lemes", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Roseli Martim Tibiriça", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Teresinha Aparecida Crivelaro Lopes", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Valda Terezinha Delanhese Francisco", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Vanderlucia de Oliveira Batista Pereira", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Guilherme Garcia", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Jonathan Pereira da Silva", "gv": "Bruno", "gr": "Patricia"}, {"nome": "José Paulo Salvador Júnior", "gv": "Bruno", "gr": "Patricia"}, {"nome": "João Gabriel Campos Carvalho da Silva", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Márcio Antônio Custódio", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Sara Sabino Ligeiro", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Aloisio Antonio Mache Tavares", "gv": "Mada", "gr": "Patricia"}, {"nome": "Amekion Ferreira Cruz", "gv": "Mada", "gr": "Patricia"}, {"nome": "Clarice Pereira", "gv": "Mada", "gr": "Patricia"}, {"nome": "Claudio Sena Borges", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fabiana Sertori de Oliveira", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fabio Carlo da Silva", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fernanda Guilherme dos Santos", "gv": "Mada", "gr": "Patricia"}, {"nome": "Flavia Maria Ramos", "gv": "Mada", "gr": "Patricia"}, {"nome": "Jorge Luiz de Lima", "gv": "Mada", "gr": "Patricia"}, {"nome": "Layane Silva Santos Bispo", "gv": "Mada", "gr": "Patricia"}, {"nome": "Sonia Maria de Oliveira Maruki", "gv": "Mada", "gr": "Patricia"}];
+const BASE = [{"nome": "Ana Luiza Martins", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Isabella Garcia Silva", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Luis Fernando Maestro", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Roberto Oliveira da Silva Souza", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Ex-corretor 65", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Ademir Renaldini", "gv": "Débora", "gr": "Bruna"}, {"nome": "Antonio Duarte Lobo Neto", "gv": "Débora", "gr": "Bruna"}, {"nome": "Lincoln Farah", "gv": "Débora", "gr": "Bruna"}, {"nome": "Marcelo Vicentini Coelho", "gv": "Débora", "gr": "Bruna"}, {"nome": "Maria Guilhermina dos Santos", "gv": "Débora", "gr": "Bruna"}, {"nome": "Mariana Lazaretti Salomão", "gv": "Débora", "gr": "Bruna"}, {"nome": "Roseli Sampaio Bastos Ferreira", "gv": "Débora", "gr": "Bruna"}, {"nome": "Sirlene Aparecida da Silva", "gv": "Débora", "gr": "Bruna"}, {"nome": "José Eleno Martins Filho", "gv": "Pina", "gr": "Bruna"}, {"nome": "José Luis Gomes de Araujo", "gv": "Pina", "gr": "Bruna"}, {"nome": "Mauro de Pinho Micaela", "gv": "Pina", "gr": "Bruna"}, {"nome": "Paola Cassanelli da Rocha", "gv": "Pina", "gr": "Bruna"}, {"nome": "Robson de Oliveira", "gv": "Pina", "gr": "Bruna"}, {"nome": "Ronaldo Luis de Souza Chaves", "gv": "Pina", "gr": "Bruna"}, {"nome": "Vanessa Ribeiro de Lima", "gv": "Pina", "gr": "Bruna"}, {"nome": "Ana Lucia Menezes de Paula", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "José Raimundo da Silva", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Luciana Lemes", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Roseli Martim Tibiriça", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Teresinha Aparecida Crivelaro Lopes", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Valda Terezinha Delanhese Francisco", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Vanderlucia de Oliveira Batista Pereira", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Guilherme Garcia", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Jonathan Pereira da Silva", "gv": "Bruno", "gr": "Patricia"}, {"nome": "José Paulo Salvador Júnior", "gv": "Bruno", "gr": "Patricia"}, {"nome": "João Gabriel Campos Carvalho da Silva", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Márcio Antônio Custódio", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Sara Sabino Ligeiro", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Aloisio Antonio Mache Tavares", "gv": "Mada", "gr": "Patricia"}, {"nome": "Amekion Ferreira Cruz", "gv": "Mada", "gr": "Patricia"}, {"nome": "Clarice Pereira", "gv": "Mada", "gr": "Patricia"}, {"nome": "Claudio Sena Borges", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fabiana Sertori de Oliveira", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fabio Carlo da Silva", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fernanda Guilherme dos Santos", "gv": "Mada", "gr": "Patricia"}, {"nome": "Flavia Maria Ramos", "gv": "Mada", "gr": "Patricia"}, {"nome": "Jorge Luiz de Lima", "gv": "Mada", "gr": "Patricia"}, {"nome": "Layane Silva Santos Bispo", "gv": "Mada", "gr": "Patricia"}, {"nome": "Sonia Maria de Oliveira Maruki", "gv": "Mada", "gr": "Patricia"}];
 const ANALISES = [
  {
   "chave": "2026-12-10",
@@ -25,7 +25,7 @@ const ANALISES = [
     "vis": true
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Bruna",
     "data": "2026-12-11",
@@ -722,7 +722,7 @@ const ANALISES = [
     "vis": true
    },
    {
-    "nome": "Ellen Cassia Pereira Cassemiro de Campos",
+    "nome": "Ex-corretor 60",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-05",
@@ -785,14 +785,14 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Flávio Henrique Peres Whiteman",
+    "nome": "Ex-corretor 52",
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-05",
     "vis": false
    },
    {
-    "nome": "Franciely Gomes",
+    "nome": "Ex-corretor 17",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-05",
@@ -897,7 +897,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Lucas Vinícius Ferreira Chaves",
+    "nome": "Ex-corretor 32",
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-05",
@@ -1072,7 +1072,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Wanderson de Carvalho Coutinho",
+    "nome": "Ex-corretor 65",
     "gv": "Aldinei",
     "gr": "Takeashi",
     "data": "2026-12-05",
@@ -1156,7 +1156,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Márcia Regina Masini Visibelli",
+    "nome": "Ex-corretor 20",
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-06",
@@ -1301,7 +1301,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Ana Paula de Souza Leite Aguiar",
+    "nome": "Ex-corretor 27",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-27",
@@ -1350,21 +1350,21 @@ const ANALISES = [
     "vis": true
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-27",
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-27",
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-27",
@@ -1413,7 +1413,7 @@ const ANALISES = [
     "vis": true
    },
    {
-    "nome": "Rickelle Quirino de Oliveira",
+    "nome": "Ex-corretor 26",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-27",
@@ -1441,7 +1441,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Taíssa Ayane Oliveira da Silva",
+    "nome": "Ex-corretor 66",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-27",
@@ -1553,21 +1553,21 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Ana Paula de Souza Leite Aguiar",
+    "nome": "Ex-corretor 27",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-28",
     "vis": true
    },
    {
-    "nome": "Ana Paula de Souza Leite Aguiar",
+    "nome": "Ex-corretor 27",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-28",
     "vis": false
    },
    {
-    "nome": "Ana Paula de Souza Leite Aguiar",
+    "nome": "Ex-corretor 27",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-28",
@@ -1658,28 +1658,28 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Ellen Cassia Pereira Cassemiro de Campos",
+    "nome": "Ex-corretor 60",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-11-28",
     "vis": false
    },
    {
-    "nome": "Ellen Cassia Pereira Cassemiro de Campos",
+    "nome": "Ex-corretor 60",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-11-28",
     "vis": false
    },
    {
-    "nome": "Ellen Cassia Pereira Cassemiro de Campos",
+    "nome": "Ex-corretor 60",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-11-28",
     "vis": true
    },
    {
-    "nome": "Elton Fagundes Merzete",
+    "nome": "Ex-corretor 37",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-28",
@@ -1714,14 +1714,14 @@ const ANALISES = [
     "vis": true
    },
    {
-    "nome": "Flávio Henrique Peres Whiteman",
+    "nome": "Ex-corretor 52",
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-11-28",
     "vis": true
    },
    {
-    "nome": "Flávio Henrique Peres Whiteman",
+    "nome": "Ex-corretor 52",
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-11-28",
@@ -1861,35 +1861,35 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-28",
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-28",
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-28",
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-28",
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-28",
@@ -2057,7 +2057,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Taíssa Ayane Oliveira da Silva",
+    "nome": "Ex-corretor 66",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-28",
@@ -2078,35 +2078,35 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Wanderson de Carvalho Coutinho",
+    "nome": "Ex-corretor 65",
     "gv": "Aldinei",
     "gr": "Takeashi",
     "data": "2026-11-28",
     "vis": false
    },
    {
-    "nome": "Wanderson de Carvalho Coutinho",
+    "nome": "Ex-corretor 65",
     "gv": "Aldinei",
     "gr": "Takeashi",
     "data": "2026-11-28",
     "vis": false
    },
    {
-    "nome": "Wanderson de Carvalho Coutinho",
+    "nome": "Ex-corretor 65",
     "gv": "Aldinei",
     "gr": "Takeashi",
     "data": "2026-11-28",
     "vis": false
    },
    {
-    "nome": "Flávio Henrique Peres Whiteman",
+    "nome": "Ex-corretor 52",
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-11-29",
     "vis": false
    },
    {
-    "nome": "Flávio Henrique Peres Whiteman",
+    "nome": "Ex-corretor 52",
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-11-29",
@@ -2155,7 +2155,7 @@ const ANALISES = [
     "vis": true
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-30",
@@ -2169,7 +2169,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Wanderson de Carvalho Coutinho",
+    "nome": "Ex-corretor 65",
     "gv": "Aldinei",
     "gr": "Takeashi",
     "data": "2026-11-30",
@@ -2334,14 +2334,14 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-20",
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-20",
@@ -2432,7 +2432,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Ellen Cassia Pereira Cassemiro de Campos",
+    "nome": "Ex-corretor 60",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-11-21",
@@ -2446,7 +2446,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Flávio Henrique Peres Whiteman",
+    "nome": "Ex-corretor 52",
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-11-21",
@@ -2530,7 +2530,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Ellen Cassia Pereira Cassemiro de Campos",
+    "nome": "Ex-corretor 60",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-11-22",
@@ -2590,7 +2590,7 @@ const ANALISES = [
     "vis": true
    },
    {
-    "nome": "Daniel Alves Silva",
+    "nome": "Ex-corretor 14",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-13",
@@ -2604,7 +2604,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Mayara Soares Diogo",
+    "nome": "Ex-corretor 42",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-13",
@@ -2639,14 +2639,14 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Ana Paula de Souza Leite Aguiar",
+    "nome": "Ex-corretor 27",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-14",
     "vis": false
    },
    {
-    "nome": "Ana Paula de Souza Leite Aguiar",
+    "nome": "Ex-corretor 27",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-14",
@@ -2695,21 +2695,21 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Daniel Alves Silva",
+    "nome": "Ex-corretor 14",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-14",
     "vis": false
    },
    {
-    "nome": "Ellen Cassia Pereira Cassemiro de Campos",
+    "nome": "Ex-corretor 60",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-11-14",
     "vis": false
    },
    {
-    "nome": "Ellen Cassia Pereira Cassemiro de Campos",
+    "nome": "Ex-corretor 60",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-11-14",
@@ -2751,7 +2751,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Franciely Gomes",
+    "nome": "Ex-corretor 17",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-11-14",
@@ -2793,14 +2793,14 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-14",
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-14",
@@ -2842,14 +2842,14 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Mayara Soares Diogo",
+    "nome": "Ex-corretor 42",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-14",
     "vis": false
    },
    {
-    "nome": "Mayara Soares Diogo",
+    "nome": "Ex-corretor 42",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-14",
@@ -2870,7 +2870,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Rickelle Quirino de Oliveira",
+    "nome": "Ex-corretor 26",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-14",
@@ -2905,35 +2905,35 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Wanderson de Carvalho Coutinho",
+    "nome": "Ex-corretor 65",
     "gv": "Aldinei",
     "gr": "Takeashi",
     "data": "2026-11-14",
     "vis": false
    },
    {
-    "nome": "Wanderson de Carvalho Coutinho",
+    "nome": "Ex-corretor 65",
     "gv": "Aldinei",
     "gr": "Takeashi",
     "data": "2026-11-14",
     "vis": false
    },
    {
-    "nome": "Wanderson de Carvalho Coutinho",
+    "nome": "Ex-corretor 65",
     "gv": "Aldinei",
     "gr": "Takeashi",
     "data": "2026-11-14",
     "vis": false
    },
    {
-    "nome": "Ana Paula de Souza Leite Aguiar",
+    "nome": "Ex-corretor 27",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-15",
     "vis": false
    },
    {
-    "nome": "Ana Paula de Souza Leite Aguiar",
+    "nome": "Ex-corretor 27",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-15",
@@ -2947,28 +2947,28 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-15",
     "vis": false
    },
    {
-    "nome": "Marlene Santana Corrêa dos Santos",
+    "nome": "Ex-corretor 68",
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-11-15",
     "vis": false
    },
    {
-    "nome": "Marli Teixieira da Costa",
+    "nome": "Ex-corretor 49",
     "gv": "—",
     "gr": "—",
     "data": "2026-11-15",
     "vis": false
    },
    {
-    "nome": "Mayara Soares Diogo",
+    "nome": "Ex-corretor 42",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-15",
@@ -2993,7 +2993,7 @@ const ANALISES = [
   "refresh": "03/12/2026 21:49",
   "ag": [
    {
-    "nome": "Emerson Gonçalves Pereira",
+    "nome": "Ex-corretor 4",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-05",
@@ -3021,7 +3021,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Daniel Alves Silva",
+    "nome": "Ex-corretor 14",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-06",
@@ -3084,14 +3084,14 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Benedito Thomaz Siqueira",
+    "nome": "Ex-corretor 34",
     "gv": "Aldinei",
     "gr": "Takeashi",
     "data": "2026-11-07",
     "vis": false
    },
    {
-    "nome": "Benedito Thomaz Siqueira",
+    "nome": "Ex-corretor 34",
     "gv": "Aldinei",
     "gr": "Takeashi",
     "data": "2026-11-07",
@@ -3140,7 +3140,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Franciely Gomes",
+    "nome": "Ex-corretor 17",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-11-07",
@@ -3161,7 +3161,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Larissa Gabriele Vitor",
+    "nome": "Ex-corretor 18",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-07",
@@ -3182,7 +3182,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Marlene Santana Corrêa dos Santos",
+    "nome": "Ex-corretor 68",
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-11-07",
