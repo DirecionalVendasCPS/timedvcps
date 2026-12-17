@@ -1,8 +1,8 @@
 // gerado por tools/corujao_atualizar.py — não editar à mão
 const COMP = {
- "dia": "2026-12-10",
- "ate": "2026-12-13",
- "refresh": "14/12/2026 02:07",
+ "dia": "2026-12-17",
+ "ate": "2026-12-20",
+ "refresh": "17/12/2026 11:32",
  "base": [
   {
    "nome": "Ana Luiza Martins",
@@ -21,11 +21,6 @@ const COMP = {
   },
   {
    "nome": "Roberto Oliveira da Silva Souza",
-   "gv": "Aldinei",
-   "gr": "Bruna"
-  },
-  {
-   "nome": "Ex-corretor 65",
    "gv": "Aldinei",
    "gr": "Bruna"
   },
@@ -80,6 +75,11 @@ const COMP = {
    "gr": "Bruna"
   },
   {
+   "nome": "Luiz Claudio Pissini Machado",
+   "gv": "Pina",
+   "gr": "Bruna"
+  },
+  {
    "nome": "Mauro de Pinho Micaela",
    "gv": "Pina",
    "gr": "Bruna"
@@ -126,11 +126,6 @@ const COMP = {
   },
   {
    "nome": "Teresinha Aparecida Crivelaro Lopes",
-   "gv": "Ícaro",
-   "gr": "Bruna"
-  },
-  {
-   "nome": "Ex-corretor 74",
    "gv": "Ícaro",
    "gr": "Bruna"
   },
@@ -225,74 +220,41 @@ const COMP = {
    "gr": "Patricia"
   }
  ],
- "ag": {
-  "Aloisio Antonio Mache Tavares": 4,
-  "Amekion Ferreira Cruz": 1,
-  "Ana Luiza Martins": 3,
-  "Antonio Duarte Lobo Neto": 2,
-  "Clarice Pereira": 3,
-  "Claudio Sena Borges": 3,
-  "Fabio Carlo da Silva": 2,
-  "Flavia Maria Ramos": 2,
-  "Guilherme Garcia": 2,
-  "Isabella Garcia Silva": 1,
-  "José Eleno Martins Filho": 2,
-  "José Paulo Salvador Júnior": 2,
-  "José Raimundo da Silva": 1,
-  "João Gabriel Campos Carvalho da Silva": 1,
-  "Ex-corretor 18": 1,
-  "Layane Silva Santos Bispo": 1,
-  "Lincoln Farah": 1,
-  "Luciana Lemes": 2,
-  "Luis Fernando Maestro": 1,
-  "Marcelo Vicentini Coelho": 1,
-  "Maria Guilhermina dos Santos": 1,
-  "Mauro de Pinho Micaela": 2,
-  "Márcio Antônio Custódio": 1,
-  "Paola Cassanelli da Rocha": 2,
-  "Robson de Oliveira": 2,
-  "Roseli Martim Tibiriça": 1,
-  "Sara Sabino Ligeiro": 1,
-  "Sonia Maria de Oliveira Maruki": 3,
-  "Teresinha Aparecida Crivelaro Lopes": 1,
-  "Ex-corretor 74": 1,
-  "Vanessa Ribeiro de Lima": 2
- },
+ "ag": {},
  "prom": {
-  "Ana Luiza Martins": 3,
-  "Isabella Garcia Silva": 2,
-  "Luis Fernando Maestro": 2,
-  "Antonio Duarte Lobo Neto": 2,
-  "Lincoln Farah": 3,
-  "Marcelo Vicentini Coelho": 1,
-  "Maria Guilhermina dos Santos": 2,
-  "José Eleno Martins Filho": 2,
-  "Mauro de Pinho Micaela": 1,
-  "Paola Cassanelli da Rocha": 1,
-  "Robson de Oliveira": 1,
-  "Ronaldo Luis de Souza Chaves": 1,
-  "Vanessa Ribeiro de Lima": 3,
-  "Ana Lucia Menezes de Paula": 1,
-  "José Raimundo da Silva": 1,
-  "Luciana Lemes": 2,
-  "Teresinha Aparecida Crivelaro Lopes": 2,
-  "Ex-corretor 74": 2,
-  "Vanderlucia de Oliveira Batista Pereira": 2,
-  "Guilherme Garcia": 3,
-  "Jonathan Pereira da Silva": 2,
-  "José Paulo Salvador Júnior": 2,
-  "João Gabriel Campos Carvalho da Silva": 2,
-  "Márcio Antônio Custódio": 4,
-  "Sara Sabino Ligeiro": 2,
-  "Aloisio Antonio Mache Tavares": 3,
-  "Amekion Ferreira Cruz": 3,
-  "Clarice Pereira": 3,
+  "Ana Luiza Martins": 0,
+  "Isabella Garcia Silva": 0,
+  "Luis Fernando Maestro": 0,
+  "Antonio Duarte Lobo Neto": 0,
+  "Lincoln Farah": 0,
+  "Marcelo Vicentini Coelho": 0,
+  "Maria Guilhermina dos Santos": 0,
+  "José Eleno Martins Filho": 0,
+  "Mauro de Pinho Micaela": 0,
+  "Paola Cassanelli da Rocha": 0,
+  "Robson de Oliveira": 0,
+  "Ronaldo Luis de Souza Chaves": 0,
+  "Vanessa Ribeiro de Lima": 0,
+  "Ana Lucia Menezes de Paula": 0,
+  "José Raimundo da Silva": 0,
+  "Luciana Lemes": 0,
+  "Teresinha Aparecida Crivelaro Lopes": 0,
+  "Vanderlucia de Oliveira Batista Pereira": 0,
+  "Guilherme Garcia": 5,
+  "Jonathan Pereira da Silva": 0,
+  "José Paulo Salvador Júnior": 3,
+  "João Gabriel Campos Carvalho da Silva": 0,
+  "Márcio Antônio Custódio": 0,
+  "Sara Sabino Ligeiro": 0,
+  "Aloisio Antonio Mache Tavares": 5,
+  "Amekion Ferreira Cruz": 0,
+  "Clarice Pereira": 5,
   "Claudio Sena Borges": 5,
-  "Fabiana Sertori de Oliveira": 2,
-  "Fabio Carlo da Silva": 3,
-  "Fernanda Guilherme dos Santos": 3,
-  "Flavia Maria Ramos": 3,
-  "Jorge Luiz de Lima": 3,
-  "Sonia Maria de Oliveira Maruki": 3
+  "Fabiana Sertori de Oliveira": 0,
+  "Fabio Carlo da Silva": 4,
+  "Fernanda Guilherme dos Santos": 0,
+  "Flavia Maria Ramos": 0,
+  "Jorge Luiz de Lima": 0,
+  "Sonia Maria de Oliveira Maruki": 0
  }
 };
