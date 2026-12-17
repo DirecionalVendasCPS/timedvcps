@@ -2,7 +2,7 @@
 const COMP = {
  "dia": "2026-12-17",
  "ate": "2026-12-20",
- "refresh": "17/12/2026 13:40",
+ "refresh": "17/12/2026 14:08",
  "base": [
   {
    "nome": "Ana Luiza Martins",
@@ -222,6 +222,7 @@ const COMP = {
  ],
  "ag": {
   "Aloisio Antonio Mache Tavares": 3,
+  "Amekion Ferreira Cruz": 1,
   "Claudio Sena Borges": 1,
   "Fabio Carlo da Silva": 3,
   "Guilherme Garcia": 1,
