@@ -84,6 +84,15 @@ td .nm{font-weight:600} td .sm{display:block;font-size:12px;color:var(--muted);f
 .dia .t{font-weight:700} .dia .t span{color:var(--muted);font-weight:500;font-size:13px}
 .dia .n{font-family:var(--display);font-weight:900;font-size:32px;line-height:1}
 .dia.fora{opacity:.6}
+.selbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.selbox .lb{font-weight:700;font-size:14px;margin-right:4px}
+.selbox button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:6px 14px;font:600 13px var(--body);cursor:pointer}
+.selbox button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#1b1300}
+.selbox button.todos[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.selbox .dica{flex-basis:100%;font-size:12px;color:var(--muted)}
+.dia{cursor:pointer}
+.dia.off{opacity:.35}
+.dia.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 header{position:relative}
 .geral-btn{position:absolute;top:50%;right:0;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;background:#8fb8ff;color:#0b1630;font-weight:700;font-size:13px;text-decoration:none;padding:6px 12px;border-radius:99px}
 @media (max-width:640px){.geral-btn{position:static;transform:none;margin-top:12px}}
@@ -121,6 +130,7 @@ header{position:relative}
 
   <div id="pordia">
   <div class="regra" id="regra"></div>
+  <div class="selbox" id="selbox" role="group" aria-label="Escolher os dias da visita"></div>
   <div class="kpis" id="kpis"></div>
 
   <section><h2>Por dia da visita</h2><div class="dias" id="dias"></div></section>
@@ -173,6 +183,14 @@ const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 // "hoje" no fuso de Brasília
 const HOJE = new Intl.DateTimeFormat("en-CA", {timeZone: "America/Sao_Paulo"}).format(new Date());
 const status = x => x.data > A.ate ? "f" : x.vis ? "v" : x.data >= HOJE ? "a" : "n";
+// seleção de dias da visita (pedido de 17/12/2026): vazio = todos; fica no endereço (&d=AAAA-MM-DD,AAAA-MM-DD)
+let SEL = new Set((new URLSearchParams(location.search).get("d") || "").split(",").filter(Boolean));
+const noFiltro = x => !SEL.size || SEL.has(x.data);
+const AG = () => A.ag.filter(noFiltro);
+function guardaSel() {
+  try { const u = new URL(location.href); if (SEL.size) u.searchParams.set("d", [...SEL].sort().join(",")); else u.searchParams.delete("d"); history.replaceState(null, "", u); } catch (e) {}
+}
+function alterna(d) { if (d === "") SEL.clear(); else if (SEL.has(d)) SEL.delete(d); else SEL.add(d); guardaSel(); topo(); desenha(); }
 
 const diasTxt = x => x.dias.map(fmtD).join(" + ");
 function topo() {
@@ -182,7 +200,7 @@ document.getElementById("regra").innerHTML =
   `Só os <b>agendamentos criados no corujão (${diasTxt(A)})</b>, com visita marcada <b>até ${dow(A.ate)} ${fmtD(A.ate)}</b>. ` +
   `Para cada um: <b>virou visita?</b> (coluna "Visita Realizada" da planilha). Conversão = visitas realizadas ÷ agendamentos válidos.`;
 
-const val = A.ag.filter(x => x.data <= A.ate), fora = A.ag.filter(x => x.data > A.ate);
+const val = AG().filter(x => x.data <= A.ate), fora = AG().filter(x => x.data > A.ate);
 const nV = val.filter(x => x.vis).length, nA = val.filter(x => status(x) === "a").length, nN = val.filter(x => status(x) === "n").length;
 document.getElementById("kpis").innerHTML = [
   ["gold", val.length, `agendamentos válidos<br>(visita até ${fmtD(A.ate)})`],
@@ -198,18 +216,24 @@ for (const x of A.ag) { const d = porDia[x.data] ||= {ag: 0, vis: 0}; d.ag++; if
 document.getElementById("dias").innerHTML = Object.keys(porDia).sort().map(d => {
   const g = porDia[d], f = d > A.ate;
   const sit = f ? "fora do prazo" : d > HOJE ? "ainda não chegou" : d === HOJE ? "hoje" : "já passou";
-  return `<div class="dia${f ? " fora" : ""}"><div class="t">${fmtD(d)} <span>${dow(d)} · ${sit}</span></div>
+  return `<div class="dia${f ? " fora" : ""}${SEL.size ? (SEL.has(d) ? " sel" : " off") : ""}" data-d="${d}" title="Toque para escolher este dia"><div class="t">${fmtD(d)} <span>${dow(d)} · ${sit}</span></div>
     <div class="n">${g.vis}<span style="font-size:18px;color:var(--muted)"> / ${g.ag}</span></div>
     <div class="bar"><i style="width:${pct(g.vis, g.ag)}%"></i></div>
     <div class="sub">${g.vis} visita${g.vis === 1 ? "" : "s"} de ${g.ag} agendamento${g.ag === 1 ? "" : "s"} · ${pct(g.vis, g.ag)}%</div></div>`;
-}).join("");
+}).join("");document.querySelectorAll("#dias .dia").forEach(el => el.onclick = () => alterna(el.dataset.d));
+const ds = Object.keys(porDia).sort();
+document.getElementById("selbox").innerHTML = `<span class="lb">Dias da visita:</span>` +
+  `<button class="todos" data-d="" aria-pressed="${!SEL.size}">Todos</button>` +
+  ds.map(d => `<button data-d="${d}" aria-pressed="${SEL.has(d)}">${dow(d).slice(0, 3)} ${fmtD(d)}</button>`).join("") +
+  `<span class="dica">${SEL.size ? "Mostrando só as visitas de " + [...SEL].sort().map(fmtD).join(", ") + ". Os números, as tabelas por GR/GV/corretor e a conversão usam só esses dias." : "Escolha um ou mais dias para ver a análise só deles (ex.: só o sábado)."}</span>`;
+document.querySelectorAll("#selbox button").forEach(b => b.onclick = () => alterna(b.dataset.d));
 }
 
 let vista = "gr", filtroGR = "", ordem = "vis";
 function linhas(chave) {
   const m = {};
   if (chave === "nome") for (const c of BASE) m[c.nome] = {nome: c.nome, gv: c.gv, gr: c.gr, ag: 0, vis: 0, a: 0, n: 0, f: 0, itens: []};
-  for (const x of A.ag) {
+  for (const x of AG()) {
     const k = x[chave];
     const g = m[k] ||= {nome: k, gv: x.gv, gr: x.gr, ag: 0, vis: 0, a: 0, n: 0, f: 0, itens: [], cor: new Set()};
     const st = status(x);
