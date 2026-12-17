@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-17"
   ],
   "ate": "2026-12-20",
-  "refresh": "17/12/2026 17:05",
+  "refresh": "17/12/2026 18:08",
   "ag": [
    {
     "nome": "Amekion Ferreira Cruz",
@@ -22,18 +22,25 @@ const ANALISES = [
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-17",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Jorge Luiz de Lima",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-17",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Aloisio Antonio Mache Tavares",
     "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-18",
+    "vis": false
+   },
+   {
+    "nome": "Guilherme Garcia",
+    "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-18",
     "vis": false
