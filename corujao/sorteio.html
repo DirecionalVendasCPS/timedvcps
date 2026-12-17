@@ -27,9 +27,10 @@ h1 span{color:var(--accent)}
 .topo img:hover{transform:scale(1.02)}
 .zoom-dica{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
 .lb[hidden]{display:none}
-.lb{position:fixed;inset:0;background:rgba(5,10,24,.92);display:grid;place-items:center;z-index:50;padding:16px;cursor:zoom-out}
-.lb img{max-width:min(100%,900px);max-height:100%;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.lb button{position:fixed;top:14px;right:16px;background:var(--accent);color:#1b1300;border:none;border-radius:99px;width:40px;height:40px;font:800 20px var(--body);cursor:pointer}
+.lb{position:fixed;inset:0;background:rgba(5,10,24,.95);z-index:50;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;justify-content:center;padding:60px 8px 12px}
+.lb img{display:block;max-width:100%;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);width:auto;height:auto;border-radius:12px;margin:auto}
+.lb-x[hidden]{display:none}
+.lb-x{position:fixed;top:12px;right:14px;z-index:60;box-shadow:0 4px 16px rgba(0,0,0,.5);background:var(--accent);color:#1b1300;border:none;border-radius:99px;width:40px;height:40px;font:800 20px var(--body);cursor:pointer}
 .regra{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;line-height:1.6;font-size:15px}
 .regra ol{margin:6px 0 10px;padding-left:22px}
 .regra b{color:var(--accent)}
@@ -91,7 +92,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:80ch}
     <div class="legenda"><span class="y">✓</span> cumpriu · <span class="w">⏳</span> ainda pode cumprir · <span class="n">✗</span> não cumpriu</div>
   </section>
 
-  <div class="lb" id="lb" hidden><button type="button" aria-label="Fechar">✕</button><img src="sorteio-2026-12-17.png" alt="Arte do sorteio ampliada"></div>
+  <button class="lb-x" id="lb-x" type="button" aria-label="Fechar" hidden>✕</button><div class="lb" id="lb" hidden><img src="sorteio-2026-12-17.png" alt="Arte do sorteio ampliada"></div>
   <footer id="nota">Agendamentos contados como no placar do corujão: criados em 17/12 com visita até 20/12 (domingo). Conversão de sábado = agendamentos de 17/12 com visita marcada para 19/12 que viraram visita realizada (coluna "Visita Realizada" da planilha). A tabela segue atualizando até a apuração.</footer>
 </div>
 <script>document.write('<script src="sorteio.js?t=' + Date.now() + '"><\/script><script src="analise.js?t=' + Date.now() + '"><\/script>')</script>
@@ -123,10 +124,12 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:80ch}
 <script>
 (function () {
   const a = document.getElementById("arte"), lb = document.getElementById("lb");
-  const abre = () => { lb.hidden = false; document.body.style.overflow = "hidden"; };
-  const fecha = () => { lb.hidden = true; document.body.style.overflow = ""; };
+  const x = document.getElementById("lb-x");
+  const abre = () => { lb.hidden = false; x.hidden = false; lb.scrollTop = 0; document.body.style.overflow = "hidden"; };
+  const fecha = () => { lb.hidden = true; x.hidden = true; document.body.style.overflow = ""; };
   a.addEventListener("click", abre);
   a.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abre(); } });
+  x.addEventListener("click", fecha);
   lb.addEventListener("click", fecha);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) fecha(); });
 })();
