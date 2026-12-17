@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-17"
   ],
   "ate": "2026-12-20",
-  "refresh": "17/12/2026 16:26",
+  "refresh": "17/12/2026 17:03",
   "ag": [
    {
     "nome": "Amekion Ferreira Cruz",

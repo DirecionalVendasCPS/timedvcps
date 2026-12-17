@@ -3,7 +3,7 @@ const SORTEIO = {
  "dia": "2026-12-17",
  "sabado": "2026-12-19",
  "apuracao": "2026-12-21",
- "refresh": "17/12/2026 16:26",
+ "refresh": "17/12/2026 17:03",
  "linhas": [
   {
    "lista": "Fábio",
@@ -193,6 +193,22 @@ const SORTEIO = {
    "lista": "Jonathan",
    "nome": "Jonathan Pereira da Silva",
    "gv": "Bruno",
+   "gr": "Patricia",
+   "prometido": 3,
+   "feito": 0
+  },
+  {
+   "lista": "Maria Guilhermina",
+   "nome": "Maria Guilhermina dos Santos",
+   "gv": "Débora",
+   "gr": "Bruna",
+   "prometido": 1,
+   "feito": 0
+  },
+  {
+   "lista": "Layane",
+   "nome": "Layane Silva Santos Bispo",
+   "gv": "Mada",
    "gr": "Patricia",
    "prometido": 3,
    "feito": 0

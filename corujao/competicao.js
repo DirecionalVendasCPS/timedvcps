@@ -2,7 +2,7 @@
 const COMP = {
  "dia": "2026-12-17",
  "ate": "2026-12-20",
- "refresh": "17/12/2026 16:26",
+ "refresh": "17/12/2026 17:03",
  "base": [
   {
    "nome": "Ana Luiza Martins",
@@ -237,7 +237,7 @@ const COMP = {
   "Antonio Duarte Lobo Neto": 2,
   "Lincoln Farah": 0,
   "Marcelo Vicentini Coelho": 1,
-  "Maria Guilhermina dos Santos": 0,
+  "Maria Guilhermina dos Santos": 1,
   "Roseli Sampaio Bastos Ferreira": 2,
   "José Eleno Martins Filho": 0,
   "Mauro de Pinho Micaela": 0,
@@ -266,6 +266,7 @@ const COMP = {
   "Fernanda Guilherme dos Santos": 0,
   "Flavia Maria Ramos": 0,
   "Jorge Luiz de Lima": 3,
+  "Layane Silva Santos Bispo": 3,
   "Sonia Maria de Oliveira Maruki": 5
  }
 };
