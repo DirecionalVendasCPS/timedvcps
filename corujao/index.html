@@ -153,6 +153,20 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
 .comp-ic{display:inline-flex;align-items:center;gap:5px;background:#ffb627;color:#1b1300;font-weight:700;font-size:12px;text-decoration:none;padding:5px 10px;border-radius:99px;line-height:1.2}
 .comp-ic span{font-size:14px;line-height:1}
 .an-ic{background:#8fb8ff;color:#0b1630}
+
+/* sorteio do último corujão do ano (17/12/2026) */
+.sorteio{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+.sorteio img{width:100%;border-radius:14px;border:1px solid var(--line)}
+.srt-regras{font-size:14px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.srt-regras b{color:var(--ink)}
+.srt-t{width:100%;border-collapse:collapse;font-size:14px}
+.srt-t th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px 4px;border-bottom:1px solid var(--line)}
+.srt-t th:first-child,.srt-t td:first-child{text-align:left}
+.srt-t td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+.srt-t tr.ok td{background:rgba(61,220,151,.10)}
+.srt-t .y{color:var(--done);font-weight:700}.srt-t .n{color:#ff6b6b;font-weight:700}.srt-t .w{color:var(--accent)}
+.srt-res{margin-top:10px;font-size:15px}
+@media (max-width:760px){.sorteio{grid-template-columns:1fr}.sorteio img{max-width:320px;margin:auto}}
 </style>
 </head>
 <body>
@@ -205,6 +219,19 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch}
     <div class="stat g"><div class="n" id="s-ok">—</div><div class="t">corretores já cumpriram a promessa</div></div>
     <div class="stat"><div class="n" id="s-and">—</div><div class="t">corretores no caminho</div></div>
     <div class="stat"><div class="n" id="s-zero">—</div><div class="t">corretores ainda sem agendamento</div></div>
+  </section>
+
+
+  <section aria-label="Sorteio do último corujão do ano" id="sorteio-sec">
+    <h2>🎁 Sorteio · último corujão do ano</h2>
+    <div class="sorteio">
+      <img src="sorteio-2026-12-17.png" alt="Último corujão do ano: regras e prêmios do sorteio">
+      <div>
+        <p class="srt-regras">Concorre quem cumprir as 3 regras: <b>agendar no mínimo 2 visitas hoje (17/12)</b>, <b>bater a promessa do corujão</b> e <b>conversão em visitas acima de 50%</b> (vale para as visitas de sábado, 19/12). Prêmios: PIX R$ 100,00 e R$ 50,00, 1 panetone e 1 polo Direcional. Apuração na segunda, 21/12.</p>
+        <table class="srt-t"><thead><tr><th>Corretor</th><th>Agendou hoje (mín. 2)</th><th>Promessa</th><th>Visitas sábado</th><th>Concorre?</th></tr></thead><tbody id="srt-body"></tbody></table>
+        <div class="srt-res" id="srt-res"></div>
+      </div>
+    </div>
   </section>
 
   <section aria-label="Placar por corretor">
@@ -579,6 +606,43 @@ function BD_ag(lista) {
       navigator.clipboard.writeText("atualizar").then(() => { document.getElementById("upd-ok").hidden = false; }).catch(() => {});
     } catch (e) {}
   });
+})();
+</script>
+<script src="analise.js?v=202612171230"></script>
+<script>
+// Sorteio do último corujão do ano (17/12/2026): só aparece no corujão de 17/12
+(function () {
+  const sec = document.getElementById("sorteio-sec");
+  if (!sec) return;
+  if (DADOS.dia !== "2026-12-17") { sec.hidden = true; return; }
+  const SAB = "2026-12-19";
+  const hj = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const an = (typeof ANALISES !== "undefined" ? ANALISES : []).find(a => a.chave === DADOS.dia) || {ag: []};
+  const nomeDe = {}; (DADOS.equipe || []).forEach(e => { if (e.lista) nomeDe[e.lista] = e.nome; });
+  const linhas = (DADOS.corretores || []).map(c => {
+    const nome = nomeDe[c.nome] || c.nome;
+    const sab = an.ag.filter(a => a.nome === nome && a.data === SAB);
+    const vis = sab.filter(a => a.vis).length;
+    const r1 = c.feito >= 2, r2 = c.feito >= c.prometido;
+    let r3; // true, false ou null (ainda não dá para saber)
+    if (vis * 2 > sab.length && sab.length) r3 = true;
+    else if (hj > SAB) r3 = false;
+    else r3 = sab.length ? null : (hj === SAB || hj < SAB ? null : false);
+    const ok = r1 && r2 && r3 === true;
+    const fora = !r1 && hj > DADOS.dia || !r2 && hj > DADOS.dia || r3 === false;
+    return {c, sab, vis, r1, r2, r3, ok, fora};
+  }).sort((a, b) => (b.ok - a.ok) || (a.fora - b.fora) || (b.c.feito - a.c.feito));
+  const m = v => v === true ? '<span class="y">✓</span>' : v === false ? '<span class="n">✗</span>' : '<span class="w">⏳</span>';
+  document.getElementById("srt-body").innerHTML = linhas.map(l =>
+    `<tr class="${l.ok ? "ok" : ""}"><td>${l.c.nome}</td>` +
+    `<td>${l.c.feito} ${l.r1 ? m(true) : (hj > DADOS.dia ? m(false) : m(null))}</td>` +
+    `<td>${l.c.feito}/${l.c.prometido} ${l.r2 ? m(true) : (hj > DADOS.dia ? m(false) : m(null))}</td>` +
+    `<td>${l.sab.length ? l.vis + "/" + l.sab.length + " (" + Math.round(100 * l.vis / l.sab.length) + "%)" : "—"} ${m(l.r3)}</td>` +
+    `<td>${l.ok ? m(true) : l.fora ? m(false) : m(null)}</td></tr>`).join("");
+  const n = linhas.filter(l => l.ok).length;
+  document.getElementById("srt-res").innerHTML = n
+    ? `<b>${n}</b> corretor${n > 1 ? "es" : ""} já garant${n > 1 ? "iram" : "iu"} vaga no sorteio.`
+    : (hj > SAB ? "Ninguém cumpriu as 3 regras." : "A conversão de sábado só fecha depois das visitas de 19/12. ⏳ = ainda pode cumprir.");
 })();
 </script>
 <script src="../auto-refresh.js" data-minutos="60" defer></script>
