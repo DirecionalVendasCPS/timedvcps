@@ -71,7 +71,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:75ch}
 </style>
 </head>
 <body>
-<div class="lock" id="lock">
+<div class="lock" id="lock" hidden>
   <form class="lock-box" id="lock-form" autocomplete="off">
     <a class="voltar" href="./">← Placar do Corujão</a>
     <h1>Competição dos <span style="color:var(--accent)">GVs</span></h1>
@@ -81,7 +81,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:75ch}
     <div class="erro" id="erro" role="alert"></div>
   </form>
 </div>
-<div class="wrap" id="conteudo" hidden>
+<div class="wrap" id="conteudo">
   <header>
     <a class="voltar" href="./">← Placar do Corujão</a>
     <div class="eyebrow">Direcional Vendas · Campinas · Corujão de <span id="dia">—</span></div>
@@ -109,7 +109,8 @@ document.getElementById("lock-form").addEventListener("submit", async e => {
   else { document.getElementById("erro").textContent = "Senha incorreta."; i.value = ""; i.focus(); }
 });
 try { if (sessionStorage.getItem("analise_ok") === SENHA_HASH) liberar(); } catch (x) {}
-if (document.getElementById("conteudo").hidden) document.getElementById("senha").focus();
+// sem senha desde 17/12/2026 13:25 (pedido do usuário)
+liberar();
 const PREMIO = "R$ 100,00";
 const fmtD = iso => iso.slice(8,10) + "/" + iso.slice(5,7);
 const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];

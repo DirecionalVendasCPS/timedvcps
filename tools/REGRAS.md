@@ -444,3 +444,5 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Só no corujão de 17/12 (COMP.dia = 2026-12-17) corujao/competicao.html troca a regra de pontos pelo "Desafio dos GVs" (arte em corujao/desafio-gvs-2026-12-17.png, toque amplia). Os outros corujões continuam com a regra de pontos.
 - Regras por GV: (1) mínimo 6 agendamentos da equipe (corretores ativos, criados em 17/12 com visita até 20/12); (2) agendamentos da equipe ≥ soma das promessas dos corretores da equipe (equipe sem promessa não cumpre); (3) conversão ≥ 50% nas visitas marcadas para sábado 19/12 (coluna H, via analise.js).
 - Prêmios: R$ 100,00 para a melhor conversão de sábado entre os que cumprem as 3 regras (desempate: mais visitas, mais agendamentos); R$ 50,00 sorteado entre os que cumprem. Apuração 21/12.
+
+- 17/12/2026 13:25: corujao/competicao.html ficou SEM senha (pedido do usuário). A análise do corujão e a análise de presença continuam com senha.
