@@ -2,7 +2,7 @@
 const COMP = {
  "dia": "2026-12-17",
  "ate": "2026-12-20",
- "refresh": "17/12/2026 16:24",
+ "refresh": "17/12/2026 16:26",
  "base": [
   {
    "nome": "Ana Luiza Martins",
@@ -252,7 +252,7 @@ const COMP = {
   "Teresinha Aparecida Crivelaro Lopes": 1,
   "Vanderlucia de Oliveira Batista Pereira": 0,
   "Guilherme Garcia": 5,
-  "Jonathan Pereira da Silva": 0,
+  "Jonathan Pereira da Silva": 3,
   "José Paulo Salvador Júnior": 3,
   "João Gabriel Campos Carvalho da Silva": 2,
   "Márcio Antônio Custódio": 4,
