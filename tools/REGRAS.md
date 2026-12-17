@@ -439,3 +439,8 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - "quando criar a página de análise, sempre deixar a possibilidade de selecionar os dias que queira fazer a análise também" — manter o layout atual e acrescentar o seletor.
 - corujao/analise.html: barra "Dias da visita" (Todos + um botão por dia; dá para marcar vários) acima dos números; os cards "Por dia da visita" também são clicáveis. KPIs, conversão e tabelas por GR/GV/corretor usam só os dias escolhidos. A escolha fica no endereço (&d=AAAA-MM-DD,AAAA-MM-DD), dá para mandar o link já filtrado.
 - Toda página de análise nova deve nascer com esse seletor de dias.
+
+### Desafio dos GVs — último corujão do ano (17/12/2026, pedido de 13:16)
+- Só no corujão de 17/12 (COMP.dia = 2026-12-17) corujao/competicao.html troca a regra de pontos pelo "Desafio dos GVs" (arte em corujao/desafio-gvs-2026-12-17.png, toque amplia). Os outros corujões continuam com a regra de pontos.
+- Regras por GV: (1) mínimo 6 agendamentos da equipe (corretores ativos, criados em 17/12 com visita até 20/12); (2) agendamentos da equipe ≥ soma das promessas dos corretores da equipe (equipe sem promessa não cumpre); (3) conversão ≥ 50% nas visitas marcadas para sábado 19/12 (coluna H, via analise.js).
+- Prêmios: R$ 100,00 para a melhor conversão de sábado entre os que cumprem as 3 regras (desempate: mais visitas, mais agendamentos); R$ 50,00 sorteado entre os que cumprem. Apuração 21/12.

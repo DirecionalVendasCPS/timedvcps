@@ -50,6 +50,24 @@ h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.03e
 .erro{color:#ff5c7a;font-size:14px;min-height:18px}
 [hidden]{display:none!important}
 footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:75ch}
+
+/* desafio dos GVs do último corujão do ano (17/12/2026) */
+.dsf{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+.dsf .arte{width:100%;border-radius:16px;border:1px solid var(--line);cursor:zoom-in}
+.zoom-dica{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.regras3{display:grid;gap:6px;margin-top:10px}
+.rg{display:flex;gap:8px;align-items:center;font-size:14px}
+.rgl{font-size:14px;line-height:1.5}
+.rg .ic{width:22px;text-align:center;font-weight:800}
+.y{color:var(--done)}.n{color:#ff6b6b}.w{color:var(--accent)}
+.card.fora{opacity:.6}
+.selo{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:#0b1630;border:1px solid var(--line);margin-top:4px}
+.selo.ok{border-color:var(--done);color:var(--done)}
+.lb[hidden],.lb-x[hidden]{display:none}
+.lb{position:fixed;inset:0;background:rgba(5,10,24,.95);z-index:50;overflow:auto;display:flex;align-items:center;justify-content:center;padding:60px 8px 12px}
+.lb img{display:block;max-width:100%;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);width:auto;height:auto;border-radius:12px;margin:auto}
+.lb-x{position:fixed;top:12px;right:14px;z-index:60;box-shadow:0 4px 16px rgba(0,0,0,.5);background:var(--accent);color:#1b1300;border:none;border-radius:99px;width:40px;height:40px;font:800 20px var(--body);cursor:pointer}
+@media (max-width:820px){.dsf{grid-template-columns:1fr}.dsf .arte{max-width:340px;margin:auto;display:block}}
 </style>
 </head>
 <body>
@@ -72,12 +90,13 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:75ch}
   </header>
 
   <div class="regra" id="regra"></div>
+  <button class="lb-x" id="lb-x" type="button" aria-label="Fechar" hidden>✕</button><div class="lb" id="lb" hidden><img src="desafio-gvs-2026-12-17.png" alt="Desafio de GVs ampliado"></div>
 
   <section><h2>GVs</h2><div class="grid" id="gvs"></div></section>
 
   <footer id="nota"></footer>
 </div>
-<script>document.write('<script src="competicao.js?t=' + Date.now() + '"><\/script>')</script>
+<script>document.write('<script src="competicao.js?t=' + Date.now() + '"><\/script><script src="analise.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
 // senha: a mesma da Análise de Presença da roleta (só o hash SHA-256 fica no código; vale enquanto a aba estiver aberta)
 const SENHA_HASH = "36bf03445a2cfa9ebc19b82aaa562958baa40415176ab0b52df51fd59873e7f6";
@@ -102,7 +121,8 @@ const curto = n => { const p = n.split(" "); if (p.length < 2) return n; const u
 document.getElementById("dia").textContent = fmtD(COMP.dia);
 document.getElementById("refresh").textContent = COMP.refresh;
 const PROM = COMP.prom || {};
-document.getElementById("regra").innerHTML =
+const DESAFIO = COMP.dia === "2026-12-17";
+if (!DESAFIO) document.getElementById("regra").innerHTML =
   `<b>Cada corretor soma pontos para a equipe:</b><br>` +
   `✅ Agendou (pelo menos 1 agendamento criado no corujão de ${fmtD(COMP.dia)}) = <b>1 ponto</b><br>` +
   `🎯 Bateu o compromisso do grupo = <b>+ o número que prometeu</b> (prometeu 3 e fez 3 = +3)<br>` +
@@ -142,7 +162,63 @@ function desenha(id, lista, rot) {
   }).join("");
 }
 
-desenha("gvs", grupo("gv"), n => n);
+if (!DESAFIO) desenha("gvs", grupo("gv"), n => n);
+else desafio();
+
+// ===== Desafio de GVs do último corujão do ano (17/12/2026; pedido de 17/12 13:16) =====
+function desafio() {
+  const SAB = "2026-12-19", HJ = new Intl.DateTimeFormat("en-CA", {timeZone: "America/Sao_Paulo"}).format(new Date());
+  document.querySelector("#conteudo h1").innerHTML = "Desafio dos <span>GVs</span>";
+  document.getElementById("regra").innerHTML = `<div class="dsf"><div><img class="arte" id="arte" src="desafio-gvs-2026-12-17.png" alt="Desafio de GVs: regras e prêmios" tabindex="0" role="button"><div class="zoom-dica">🔍 Toque na imagem para ampliar</div></div><div>
+    <b>Só para os GVs · regras de hoje (17/12):</b>
+    <div class="regras3"><div class="rgl">1️⃣ Mínimo de <b>6 agendamentos</b> da equipe (corretores ativos), criados hoje com visita até ${dow(COMP.ate)} ${fmtD(COMP.ate)}</div>
+    <div class="rgl">2️⃣ Bater a <b>meta de promessas da equipe</b> de hoje (agendamentos da equipe ≥ soma das promessas dos corretores dela)</div>
+    <div class="rgl">3️⃣ Conversão mínima de <b>50%</b> nas visitas de sábado (19/12)</div></div>
+    <div style="margin-top:10px">🏆 <b>Melhor conversão: R$ 100,00</b> (GV com a maior conversão de sábado, entre os que cumprirem as 3 regras) · 🎲 <b>Sorteio entre os GVs que cumprirem as regras: R$ 50,00</b>. Apuração na segunda, 21/12.</div></div></div>`;
+  const an = (typeof ANALISES !== "undefined" ? ANALISES : []).find(a => a.chave === COMP.dia) || {ag: []};
+  const m = {};
+  for (const c of COMP.base) {
+    const g = m[c.gv] ||= {nome: c.gv, gr: c.gr, base: 0, ag: 0, meta: 0, quem: []};
+    g.base++; const n = COMP.ag[c.nome] || 0, p = PROM[c.nome] || 0;
+    g.ag += n; g.meta += p; if (n || p) g.quem.push([c.nome, n, p]);
+  }
+  const passouDia = HJ > COMP.dia, passouSab = HJ > SAB;
+  const L = Object.values(m).map(g => {
+    const sab = an.ag.filter(a => a.gv === g.nome && a.data === SAB), vis = sab.filter(a => a.vis).length;
+    const conv = sab.length ? vis / sab.length : 0;
+    const r1 = g.ag >= 6 ? true : passouDia ? false : null;
+    const r2 = g.meta > 0 && g.ag >= g.meta ? true : passouDia ? false : null;
+    const r3 = sab.length && conv >= 0.5 ? true : (passouSab || (passouDia && !sab.length)) ? false : null;
+    const ok = r1 === true && r2 === true && r3 === true, fora = r1 === false || r2 === false || r3 === false;
+    return {...g, sab, vis, conv, r1, r2, r3, ok, fora};
+  });
+  L.sort((a, b) => (b.ok - a.ok) || (a.fora - b.fora) || (b.conv - a.conv) || (b.vis - a.vis) || (b.ag - a.ag) || a.nome.localeCompare(b.nome));
+  const elegiveis = L.filter(g => g.ok), melhor = elegiveis.length ? elegiveis[0] : null;
+  const ic = v => v === true ? '<span class="ic y">✓</span>' : v === false ? '<span class="ic n">✗</span>' : '<span class="ic w">⏳</span>';
+  const pc = v => Math.round(v * 100) + "%";
+  document.getElementById("gvs").innerHTML = L.map((g, i) => {
+    const lider = melhor && g === melhor && passouSab;
+    const quem = g.quem.sort((a, b) => b[1] - a[1]).map(([n, v, p]) => `<span>${esc(curto(n))} · ${v}${p ? (v >= p ? ` 🎯 ${v}/${p}` : `/${p}`) : ""}</span>`).join("");
+    return `<div class="card${lider ? " lider" : ""}${g.fora ? " fora" : ""}">
+      ${lider ? `<div class="premio">🏆 Melhor conversão · R$ 100,00</div>` : ""}
+      <div class="top"><div class="pos">${i + 1}º</div><div class="nome">${esc(g.nome)}<div class="sub">GR ${esc(GR_NOME[g.gr] || g.gr)}</div></div><div class="pct">${g.sab.length ? pc(g.conv) : "—"}</div></div>
+      <div class="bar"><i style="width:${Math.min(100, g.conv * 100)}%"></i></div>
+      <div class="regras3">
+        <div class="rg">${ic(g.r1)} <span><b>${g.ag}</b> agendamento${g.ag === 1 ? "" : "s"} (mín. 6)</span></div>
+        <div class="rg">${ic(g.r2)} <span>${g.meta ? `<b>${g.ag}/${g.meta}</b> da meta de promessas da equipe` : "nenhuma promessa da equipe ainda"}</span></div>
+        <div class="rg">${ic(g.r3)} <span>${g.sab.length ? `<b>${g.vis}/${g.sab.length}</b> visitas de sábado (${pc(g.conv)}, mín. 50%)` : "nenhum agendamento para sábado ainda"}</span></div>
+      </div>
+      <div><span class="selo${g.ok ? " ok" : ""}">${g.ok ? "✓ Concorre ao sorteio de R$ 50,00" : g.fora ? "Fora do desafio" : "⏳ Ainda pode entrar"}</span></div>
+      ${quem ? `<div class="quem">${quem}</div>` : `<div class="quem">Nenhum agendamento ainda.</div>`}
+    </div>`;
+  }).join("");
+  document.querySelector("#gvs").insertAdjacentHTML("beforebegin", "");
+  const a = document.getElementById("arte"), lb = document.getElementById("lb"), x = document.getElementById("lb-x");
+  const abre = () => { lb.hidden = false; x.hidden = false; document.body.style.overflow = "hidden"; };
+  const fecha = () => { lb.hidden = true; x.hidden = true; document.body.style.overflow = ""; };
+  a.onclick = abre; x.onclick = fecha; lb.onclick = fecha;
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) fecha(); });
+}
 const tot = Object.values(COMP.ag).reduce((a, b) => a + b, 0);
 document.getElementById("nota").textContent =
   `Corretores ativos: ${COMP.base.length} (BaseAtivos, sem gerentes de vendas). Agendamentos válidos até agora: ${tot}. ` +
