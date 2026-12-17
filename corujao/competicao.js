@@ -130,7 +130,7 @@ const COMP = {
    "gr": "Bruna"
   },
   {
-   "nome": "Valda Terezinha Delanhese Francisco",
+   "nome": "Ex-corretor 74",
    "gv": "Ícaro",
    "gr": "Bruna"
   },
@@ -255,7 +255,7 @@ const COMP = {
   "Sara Sabino Ligeiro": 1,
   "Sonia Maria de Oliveira Maruki": 3,
   "Teresinha Aparecida Crivelaro Lopes": 1,
-  "Valda Terezinha Delanhese Francisco": 1,
+  "Ex-corretor 74": 1,
   "Vanessa Ribeiro de Lima": 2
  },
  "prom": {
@@ -276,7 +276,7 @@ const COMP = {
   "José Raimundo da Silva": 1,
   "Luciana Lemes": 2,
   "Teresinha Aparecida Crivelaro Lopes": 2,
-  "Valda Terezinha Delanhese Francisco": 2,
+  "Ex-corretor 74": 2,
   "Vanderlucia de Oliveira Batista Pereira": 2,
   "Guilherme Garcia": 3,
   "Jonathan Pereira da Silva": 2,

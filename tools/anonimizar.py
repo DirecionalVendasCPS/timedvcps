@@ -50,6 +50,7 @@ APELIDOS = {
     "Daniel": "Daniel Alves Silva", "João Eduardo": "João Eduardo de Moraes",
     "Lucas": "Lucas Vinícius Ferreira Chaves", "Fran": "Fran (corujão)",
     "Franciely": "Franciely (corujão)", "Kelly": "Kelly (corujão)", "Letícia": "Letícia (corujão)",
+    "Valda": "Valda Terezinha Delanhese Francisco",
 }
 
 ARQUIVOS = sorted(
