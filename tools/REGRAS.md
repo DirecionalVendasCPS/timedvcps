@@ -431,5 +431,5 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Apelidos de inativos nas promessas do corujão: dicionário APELIDOS no script.
 
 ### Corujão de 17/12/2026 (quinta, p/ 19/12)
-- 10/12 arquivado em corujao/2026-12-10.html; corujao/ = 17/12, `ate` 20/12 (domingo). Promessas às 11:28: Fábio 4, Clarice 5, Guilherme 5, Cláudio 5, Aloísio 5, Paulo 3 (= 27). Luiz Claudio Pissini entrou na equipe do corujão (Pina).
+- 10/12 arquivado em corujao/2026-12-10.html; corujao/ = 17/12, `ate` 20/12 (domingo). Promessas às 11:28: Fábio 4, Clarice 5, Guilherme 5, Cláudio 5, Aloísio 5, Paulo 3 (= 27); 12:14: + Sara 3, Sônia 5, João Gabriel 2, Custódio 2 (= 39). Luiz Claudio Pissini entrou na equipe do corujão (Pina).
 - Rodada: montar /tmp/cj17.txt ("17/12/2026 DD/MM/AAAA NOME" dos criados em 17/12) e /tmp/cja/linhas17.txt ("E|T/F|J"), depois `bash tools/run_cj.sh "DD/MM/AAAA HH:MM"` (corujao_atualizar + análise 17/12 + agend_hoje + carimbo + prints em /tmp/pc + commit). Mandar os prints do corujão a cada atualização do dia.
