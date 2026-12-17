@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-17"
   ],
   "ate": "2026-12-20",
-  "refresh": "17/12/2026 15:43",
+  "refresh": "17/12/2026 16:24",
   "ag": [
    {
     "nome": "Amekion Ferreira Cruz",
@@ -81,8 +81,15 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Guilherme Garcia",
-    "gv": "Bruno",
+    "nome": "Fabio Carlo da Silva",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Fabio Carlo da Silva",
+    "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-19",
     "vis": false
@@ -97,6 +104,20 @@ const ANALISES = [
    {
     "nome": "Guilherme Garcia",
     "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Guilherme Garcia",
+    "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Jorge Luiz de Lima",
+    "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-19",
     "vis": false
