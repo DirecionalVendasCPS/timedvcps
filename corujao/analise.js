@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-17"
   ],
   "ate": "2026-12-20",
-  "refresh": "17/12/2026 18:17",
+  "refresh": "17/12/2026 19:13",
   "ag": [
    {
     "nome": "Teresinha Aparecida Crivelaro Lopes",
@@ -34,6 +34,20 @@ const ANALISES = [
    {
     "nome": "Jorge Luiz de Lima",
     "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-17",
+    "vis": true
+   },
+   {
+    "nome": "Jorge Luiz de Lima",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-17",
+    "vis": true
+   },
+   {
+    "nome": "Márcio Antônio Custódio",
+    "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-17",
     "vis": true
@@ -109,6 +123,27 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Clarice Pereira",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
     "nome": "Claudio Sena Borges",
     "gv": "Mada",
     "gr": "Patricia",
@@ -172,7 +207,28 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Guilherme Garcia",
+    "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
     "nome": "Jorge Luiz de Lima",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "João Gabriel Campos Carvalho da Silva",
+    "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Layane Silva Santos Bispo",
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-19",
@@ -204,6 +260,13 @@ const ANALISES = [
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Roseli Sampaio Bastos Ferreira",
+    "gv": "Débora",
+    "gr": "Bruna",
+    "data": "2026-12-20",
     "vis": false
    },
    {
