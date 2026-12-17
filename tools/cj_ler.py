@@ -1,0 +1,23 @@
+import json,sys,collections
+d=json.load(open(sys.argv[1]))['content']['sheets'][0]['data']
+A=[(r.get('values') or [{}])[0].get('formattedValue','') for r in d[0]['rowData']]
+B=[[v.get('formattedValue','') for v in (r.get('values') or [])] for r in d[1]['rowData']]
+rows=[(a,b) for a,b in zip(A,B) if a=='17/12/2026' and len(b)>5]
+old=[l.rstrip('\n').split(' ',2) for l in open('/tmp/cj17.txt') if l.strip()]
+oc=collections.Counter((x[1],x[2]) for x in old); nc=collections.Counter((b[0],b[5]) for a,b in rows)
+print(len(rows),'novos:',dict(nc-oc),'sumiram:',dict(oc-nc))
+with open('/tmp/cj17.txt','w') as f, open('/tmp/cja/linhas17.txt','w') as g:
+    for a,b in rows: f.write(f'{a} {b[0]} {b[5]}\n'); g.write(f'{b[0]}|{"T" if b[3]=="TRUE" else "F"}|{b[5]}\n')
+def add(block,n,k=1):
+    ss=open('/tmp/a/semanas.txt',encoding='utf-8').read().split('\n')
+    i=ss.index(block); j=i+1
+    while j<len(ss) and not ss[j].startswith('##'):
+        x,y=ss[j].rsplit(' ',1)
+        if x.upper()==n.upper(): ss[j]=f'{x} {int(y)+k}'; break
+        j+=1
+    else: ss.insert(i+1,f'{n} {k}')
+    open('/tmp/a/semanas.txt','w',encoding='utf-8').write('\n'.join(ss))
+with open('/tmp/agh17.txt','a') as a, open('/tmp/a/ag_final.txt','a') as g:
+    for (dt,n),k in (nc-oc).items():
+        for _ in range(k):
+            dd,mm,yy=dt.split('/'); a.write(f'17/12/2026 Agendamento - Corretor(a) {n}\n'); g.write(f'{yy}-{mm}-{dd} {n} 1\n'); add('## AG 2026-12-13',n)

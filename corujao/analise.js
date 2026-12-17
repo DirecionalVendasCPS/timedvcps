@@ -8,8 +8,15 @@ const ANALISES = [
    "2026-12-17"
   ],
   "ate": "2026-12-20",
-  "refresh": "17/12/2026 18:08",
+  "refresh": "17/12/2026 18:12",
   "ag": [
+   {
+    "nome": "Teresinha Aparecida Crivelaro Lopes",
+    "gv": "Ícaro",
+    "gr": "Bruna",
+    "data": "2026-12-16",
+    "vis": true
+   },
    {
     "nome": "Amekion Ferreira Cruz",
     "gv": "Mada",
@@ -32,6 +39,13 @@ const ANALISES = [
     "vis": true
    },
    {
+    "nome": "Paola Cassanelli da Rocha",
+    "gv": "Pina",
+    "gr": "Bruna",
+    "data": "2026-12-17",
+    "vis": false
+   },
+   {
     "nome": "Aloisio Antonio Mache Tavares",
     "gv": "Mada",
     "gr": "Patricia",
@@ -46,9 +60,23 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Aloisio Antonio Mache Tavares",
-    "gv": "Mada",
-    "gr": "Patricia",
+    "nome": "Teresinha Aparecida Crivelaro Lopes",
+    "gv": "Ícaro",
+    "gr": "Bruna",
+    "data": "2026-12-18",
+    "vis": false
+   },
+   {
+    "nome": "Aldinei Rezende Fagundes",
+    "gv": "—",
+    "gr": "—",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Aldinei Rezende Fagundes",
+    "gv": "—",
+    "gr": "—",
     "data": "2026-12-19",
     "vis": false
    },
@@ -63,6 +91,20 @@ const ANALISES = [
     "nome": "Aloisio Antonio Mache Tavares",
     "gv": "Mada",
     "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Aloisio Antonio Mache Tavares",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Antonio Duarte Lobo Neto",
+    "gv": "Débora",
+    "gr": "Bruna",
     "data": "2026-12-19",
     "vis": false
    },
@@ -133,6 +175,13 @@ const ANALISES = [
     "nome": "Jorge Luiz de Lima",
     "gv": "Mada",
     "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Ex-corretor 75",
+    "gv": "—",
+    "gr": "—",
     "data": "2026-12-19",
     "vis": false
    },
