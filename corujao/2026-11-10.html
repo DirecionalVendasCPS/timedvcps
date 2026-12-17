@@ -332,7 +332,7 @@ const $ = (id) => document.getElementById(id);
 const plural = (n, s, p) => n === 1 ? s : p;
 const C = DADOS.corretores;
 const prometido = C.reduce((a, c) => a + c.prometido, 0);
-const E = DADOS.extras || [];
+const E = (DADOS.extras || []).filter(x => !/^Ex-corretor \d+$/.test(x.nome)); // ex-corretor não aparece (17/12)
 const feito = C.reduce((a, c) => a + c.feito, 0) + E.reduce((a, c) => a + c.feito, 0);
 // meta batida: corujinha com a chave na mão (pedido do usuário 27/11)
 // corujinha do topo: meta batida → chave na mão; prazo acabou sem bater → cara de não bateu; em andamento → fica o GIF da página (celular ou headset)
@@ -517,6 +517,7 @@ function BD_ag(lista) {
       const p = (DADOS.equipe || []).find((x) => x.nome === c.nome) || {};
       return {nome: c.nome, gv: p.gv, v: c.feito, bateu: false, fora: true};
     }))
+    .filter((r) => !/^Ex-corretor \d+$/.test(r.nome))
     .sort((a, b) => b.v - a.v || a.nome.localeCompare(b.nome));
   if (!rows.length) { const d = document.createElement("div"); d.className = "vazio"; d.textContent = "Ninguém agendou ainda hoje."; box.appendChild(d); return; }
   const max = Math.max(...rows.map((r) => r.v));
@@ -601,5 +602,6 @@ function BD_ag(lista) {
 </script>
 <script src="../auto-refresh.js" data-minutos="60" defer></script>
 <script data-goatcounter="https://direcionalvendascps.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../esconde-ex.js?v=2"></script>
 </body>
 </html>

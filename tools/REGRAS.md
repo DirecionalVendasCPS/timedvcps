@@ -446,3 +446,9 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - Prêmios: R$ 100,00 para a melhor conversão de sábado entre os que cumprem as 3 regras (desempate: mais visitas, mais agendamentos); R$ 50,00 sorteado entre os que cumprem. Apuração 21/12.
 
 - 17/12/2026 13:25: corujao/competicao.html ficou SEM senha (pedido do usuário). A análise do corujão e a análise de presença continuam com senha.
+
+## Ex-corretor NÃO aparece no site (pedido de 17/12/2026 18:13)
+- Os números dos inativos continuam somando nos totais (decisão de 15/12), mas nenhum "Ex-corretor N" aparece na tela.
+- `esconde-ex.js` (raiz) está em TODAS as páginas (`<script src="../esconde-ex.js?v=2">` antes do </body>): esconde a linha/cartão/etiqueta/opção com "Ex-corretor N" e, nos gráficos .hbar, o rótulo e a barra. Página nova: incluir esse script.
+- Corujão (index e arquivados): extras e gráfico já filtram "Ex-corretor" no JS.
+- Corretor que agenda e não está na base ativa (ex.: Maria Cecilia Pina Goda em 17/12) vira "Ex-corretor N" pelo anonimizar e some da tela; o agendamento conta no total.
