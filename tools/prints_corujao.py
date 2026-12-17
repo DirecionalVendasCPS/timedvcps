@@ -26,7 +26,6 @@ async def main():
         await pg.screenshot(path=f"{OUT}/corujao-1-placar.png", clip={"x": 0, "y": max(0, top - 16), "width": 1100, "height": hb - top + 32}, full_page=True)
         await pg.locator('section[aria-label="Placar por corretor"]').screenshot(path=f"{OUT}/corujao-2-corretores.png")
         await pg.locator('#grafico-sec').screenshot(path=f"{OUT}/corujao-3-grafico.png")
-        if await pg.locator('#sorteio-sec:not([hidden])').count(): await pg.locator('#sorteio-sec').screenshot(path=f"{OUT}/corujao-7-sorteio.png")
         if await pg.locator('#extras .card, #extras > *').count(): await pg.locator('#extras-sec').screenshot(path=f"{OUT}/corujao-4-extras.png")
         blocos = pg.locator('#grs > div')
         for k in range(await blocos.count()):
@@ -41,5 +40,12 @@ async def main():
         await pg.evaluate("document.fonts.ready")
         await pg.wait_for_timeout(500)
         await pg.screenshot(path=f"{OUT}/corujao-6-competicao-gvs.png", full_page=True)
+        srt = os.path.join(os.path.dirname(comp), "sorteio.html")
+        if os.path.exists(srt) and '"2026-12-17"' in open(os.path.join(os.path.dirname(comp), "index.html"), encoding="utf-8").read():
+            await pg.goto("file://" + srt, wait_until="load")
+            await pg.add_style_tag(content=CSS)
+            await pg.evaluate("document.fonts.ready")
+            await pg.wait_for_timeout(500)
+            await pg.screenshot(path=f"{OUT}/corujao-7-sorteio.png", full_page=True)
         await b.close()
 asyncio.run(main())

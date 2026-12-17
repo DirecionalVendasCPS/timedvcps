@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>Corujão · Sorteio do último corujão do ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Sorteio do último corujão do ano (17/12/2026): mesmo azul-noite do placar */
+:root{--bg:#0b1630;--panel:#12224a;--line:#22376b;--ink:#eef2fb;--muted:#93a3c8;--accent:#ffb627;--done:#3ddc97;--no:#ff6b6b;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
+body{background:radial-gradient(1100px 480px at 50% -10%, rgba(255,182,39,.12), transparent 60%),var(--bg);min-height:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:24px}
+a.voltar{color:var(--muted);font-size:13px;text-decoration:none}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:6px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,56px);line-height:.95;margin:6px 0 0}
+h1 span{color:var(--accent)}
+.upd{font-size:13px;color:var(--muted);margin-top:8px}
+.topo{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.topo img{width:100%;border-radius:16px;border:1px solid var(--line)}
+.regra{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;line-height:1.6;font-size:15px}
+.regra ol{margin:6px 0 10px;padding-left:22px}
+.regra b{color:var(--accent)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat .n{font-family:var(--display);font-weight:900;font-size:40px;line-height:1}
+.stat .t{font-size:13px;color:var(--muted);margin-top:4px}
+.stat.g .n{color:var(--done)}.stat.w .n{color:var(--accent)}.stat.r .n{color:var(--no)}
+h2{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 12px}
+.tab{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tab th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+.tab th:first-child,.tab td:first-child{text-align:left;padding-left:16px}
+.tab td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+.tab tr:last-child td{border-bottom:none}
+.tab tr.ok td{background:rgba(61,220,151,.10)}
+.tab tr.out td{opacity:.55}
+.tab .gv{font-size:12px;color:var(--muted)}
+.y{color:var(--done);font-weight:700}.n{color:var(--no);font-weight:700}.w{color:var(--accent)}
+.legenda{font-size:13px;color:var(--muted);margin-top:8px}
+footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:80ch}
+@media (max-width:820px){.topo{grid-template-columns:1fr}.topo img{max-width:340px;margin:auto}.res{grid-template-columns:1fr}.tab{font-size:13px}.tab .gvcol{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="voltar" href="./">← Placar do Corujão</a>
+    <div class="eyebrow">Direcional Vendas · Campinas · Corujão de 17/12</div>
+    <h1>Sorteio do <span>último corujão do ano</span></h1>
+    <div class="upd">Dados da planilha até <b id="refresh">—</b> · apuração na segunda, 21/12</div>
+  </header>
+
+  <div class="topo">
+    <img src="sorteio-2026-12-17.png" alt="Último corujão do ano: regras e prêmios do sorteio">
+    <div>
+      <div class="regra">
+        Concorre quem cumprir <b>as 3 regras</b>:
+        <ol>
+          <li>Agendar <b>no mínimo 2 visitas</b> hoje (17/12)</li>
+          <li><b>Bater a promessa</b> do corujão</li>
+          <li><b>Conversão em visitas acima de 50%</b> (vale para as visitas de sábado, 19/12)</li>
+        </ol>
+        Prêmios (3 sorteios): <b>2 PIX</b> (R$ 100,00 e R$ 50,00), <b>1 panetone</b> e <b>1 polo Direcional</b>.
+      </div>
+      <div class="res">
+        <div class="stat g"><div class="n" id="n-ok">—</div><div class="t">já estão no sorteio</div></div>
+        <div class="stat w"><div class="n" id="n-and">—</div><div class="t">ainda podem entrar</div></div>
+        <div class="stat r"><div class="n" id="n-fora">—</div><div class="t">ficaram de fora</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Quem concorre</h2>
+    <table class="tab">
+      <thead><tr><th>Corretor</th><th class="gvcol">GV</th><th>Agendou hoje<br>(mín. 2)</th><th>Promessa</th><th>Visitas de sábado<br>(&gt; 50%)</th><th>Concorre?</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table>
+    <div class="legenda"><span class="y">✓</span> cumpriu · <span class="w">⏳</span> ainda pode cumprir · <span class="n">✗</span> não cumpriu</div>
+  </section>
+
+  <footer id="nota">Agendamentos contados como no placar do corujão: criados em 17/12 com visita até 20/12 (domingo). Conversão de sábado = agendamentos de 17/12 com visita marcada para 19/12 que viraram visita realizada (coluna "Visita Realizada" da planilha). A tabela segue atualizando até a apuração.</footer>
+</div>
+<script>document.write('<script src="sorteio.js?t=' + Date.now() + '"><\/script><script src="analise.js?t=' + Date.now() + '"><\/script>')</script>
+<script>
+(function () {
+  const S = SORTEIO, hj = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  document.getElementById("refresh").textContent = S.refresh;
+  const an = (typeof ANALISES !== "undefined" ? ANALISES : []).find(a => a.chave === S.dia) || {ag: []};
+  const L = S.linhas.map(c => {
+    const sab = an.ag.filter(a => a.nome === c.nome && a.data === S.sabado), vis = sab.filter(a => a.vis).length;
+    const passouDia = hj > S.dia, passouSab = hj > S.sabado;
+    const r1 = c.feito >= 2 ? true : passouDia ? false : null;
+    const r2 = c.feito >= c.prometido ? true : passouDia ? false : null;
+    let r3 = sab.length && vis * 2 > sab.length ? true : (passouSab || (passouDia && !sab.length)) ? false : null;
+    const ok = r1 === true && r2 === true && r3 === true, fora = r1 === false || r2 === false || r3 === false;
+    return {c, sab, vis, r1, r2, r3, ok, fora};
+  }).sort((a, b) => (b.ok - a.ok) || (a.fora - b.fora) || (b.c.feito - a.c.feito) || a.c.lista.localeCompare(b.c.lista));
+  const m = v => v === true ? '<span class="y">✓</span>' : v === false ? '<span class="n">✗</span>' : '<span class="w">⏳</span>';
+  document.getElementById("linhas").innerHTML = L.map(l => `<tr class="${l.ok ? "ok" : l.fora ? "out" : ""}">` +
+    `<td><b>${l.c.lista}</b></td><td class="gvcol gv">${l.c.gv}</td>` +
+    `<td>${l.c.feito} ${m(l.r1)}</td><td>${l.c.feito}/${l.c.prometido} ${m(l.r2)}</td>` +
+    `<td>${l.sab.length ? l.vis + "/" + l.sab.length + " (" + Math.round(100 * l.vis / l.sab.length) + "%)" : "—"} ${m(l.r3)}</td>` +
+    `<td>${l.ok ? m(true) : l.fora ? m(false) : m(null)}</td></tr>`).join("");
+  document.getElementById("n-ok").textContent = L.filter(l => l.ok).length;
+  document.getElementById("n-and").textContent = L.filter(l => !l.ok && !l.fora).length;
+  document.getElementById("n-fora").textContent = L.filter(l => l.fora).length;
+})();
+</script>
+<script data-goatcounter="https://direcionalvendascps.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
