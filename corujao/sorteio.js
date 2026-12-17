@@ -3,7 +3,7 @@ const SORTEIO = {
  "dia": "2026-12-17",
  "sabado": "2026-12-19",
  "apuracao": "2026-12-21",
- "refresh": "17/12/2026 12:16",
+ "refresh": "17/12/2026 13:40",
  "linhas": [
   {
    "lista": "Fábio",
@@ -11,7 +11,7 @@ const SORTEIO = {
    "gv": "Mada",
    "gr": "Patricia",
    "prometido": 4,
-   "feito": 0
+   "feito": 3
   },
   {
    "lista": "Clarice",
@@ -27,7 +27,7 @@ const SORTEIO = {
    "gv": "Bruno",
    "gr": "Patricia",
    "prometido": 5,
-   "feito": 0
+   "feito": 1
   },
   {
    "lista": "Cláudio",
@@ -35,7 +35,7 @@ const SORTEIO = {
    "gv": "Mada",
    "gr": "Patricia",
    "prometido": 5,
-   "feito": 0
+   "feito": 1
   },
   {
    "lista": "Aloísio",
@@ -43,7 +43,7 @@ const SORTEIO = {
    "gv": "Mada",
    "gr": "Patricia",
    "prometido": 5,
-   "feito": 0
+   "feito": 3
   },
   {
    "lista": "Paulo",
@@ -82,6 +82,62 @@ const SORTEIO = {
    "nome": "Márcio Antônio Custódio",
    "gv": "Bruno",
    "gr": "Patricia",
+   "prometido": 4,
+   "feito": 1
+  },
+  {
+   "lista": "Isabella",
+   "nome": "Isabella Garcia Silva",
+   "gv": "Aldinei",
+   "gr": "Bruna",
+   "prometido": 2,
+   "feito": 0
+  },
+  {
+   "lista": "Rose",
+   "nome": "Roseli Martim Tibiriça",
+   "gv": "Ícaro",
+   "gr": "Bruna",
+   "prometido": 2,
+   "feito": 0
+  },
+  {
+   "lista": "Paola",
+   "nome": "Paola Cassanelli da Rocha",
+   "gv": "Pina",
+   "gr": "Bruna",
+   "prometido": 1,
+   "feito": 0
+  },
+  {
+   "lista": "Roberto",
+   "nome": "Roberto Oliveira da Silva Souza",
+   "gv": "Aldinei",
+   "gr": "Bruna",
+   "prometido": 1,
+   "feito": 0
+  },
+  {
+   "lista": "Luís Fernando",
+   "nome": "Luis Fernando Maestro",
+   "gv": "Aldinei",
+   "gr": "Bruna",
+   "prometido": 2,
+   "feito": 0
+  },
+  {
+   "lista": "Teca",
+   "nome": "Teresinha Aparecida Crivelaro Lopes",
+   "gv": "Ícaro",
+   "gr": "Bruna",
+   "prometido": 1,
+   "feito": 0
+  },
+  {
+   "lista": "Roseli",
+   "nome": "Roseli Sampaio Bastos Ferreira",
+   "gv": "Débora",
+   "gr": "Bruna",
    "prometido": 2,
    "feito": 0
   }
