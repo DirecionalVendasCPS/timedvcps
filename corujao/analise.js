@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-17"
   ],
   "ate": "2026-12-20",
-  "refresh": "18/12/2026 02:10",
+  "refresh": "18/12/2026 06:08",
   "ag": [
    {
     "nome": "Teresinha Aparecida Crivelaro Lopes",
@@ -327,8 +327,8 @@ const ANALISES = [
    },
    {
     "nome": "Ex-corretor 75",
-    "gv": "Pina",
-    "gr": "Bruna",
+    "gv": "—",
+    "gr": "—",
     "data": "2026-12-19",
     "vis": false
    },
