@@ -452,3 +452,8 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - `esconde-ex.js` (raiz) está em TODAS as páginas (`<script src="../esconde-ex.js?v=2">` antes do </body>): esconde a linha/cartão/etiqueta/opção com "Ex-corretor N" e, nos gráficos .hbar, o rótulo e a barra. Página nova: incluir esse script.
 - Corujão (index e arquivados): extras e gráfico já filtram "Ex-corretor" no JS.
 - Corretor que agenda e não está na base ativa (ex.: Maria Cecilia Pina Goda em 17/12) vira "Ex-corretor N" pelo anonimizar e some da tela; o agendamento conta no total.
+
+## 18/12 02:10 — ativos e Ex-corretor(a) em vendas
+- Checagem diária: saiu Mariana Lazaretti Salomão (inativa); entrou Maria Cecilia Pina Goda (GV Pina / GR Bruna, aniversário 16/06) — tirada/incluída em roleta EQUIPE, gv.json, corujao/index.html, agendamentos/visitas/conversao/corretores e calendário.
+- vendas/index.html: o próprio JS rotula inativos como "Ex-corretor(a)"; agora essas linhas saem dos rankings "Quem já vendeu" e "Migradas" (filter), os totais continuam iguais.
+- tools/cj_ler.py aceita o dia como 2º argumento (`python3 tools/cj_ler.py ARQ 18/12/2026` → /tmp/cj18.txt, /tmp/agh18.txt). Rodar com o dia de hoje para os agendamentos criados hoje e sem argumento para o corujão de 17/12.

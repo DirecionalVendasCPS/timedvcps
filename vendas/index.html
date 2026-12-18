@@ -610,7 +610,7 @@ function vendedores(vendas) {
   });
   const porNome = {};
   vendas.forEach((v) => { const n = nomeVisivel(v.nome); (porNome[n + "|" + v.gv] = porNome[n + "|" + v.gv] || {nome: n, gv: v.gv, vendas: []}).vendas.push(v); });
-  const lista = Object.values(porNome).sort((a, b) => b.vendas.length - a.vendas.length || a.nome.localeCompare(b.nome));
+  const lista = Object.values(porNome).filter((c) => !/^Ex-corretor/.test(c.nome)).sort((a, b) => b.vendas.length - a.vendas.length || a.nome.localeCompare(b.nome));
   if (!lista.length) { box.appendChild(mk("div", "empty", "Nenhuma venda no mês ainda. A primeira pode ser a sua!")); return; }
   lista.forEach((c, i) => {
     const row = mk("div", "seller");
@@ -636,7 +636,7 @@ function listaMigradas(migs) {
   $("mig-n").textContent = migs.length;
   const porNome = {};
   migs.forEach((v) => { const n = nomeVisivel(v.nome); (porNome[n + "|" + v.gv] = porNome[n + "|" + v.gv] || {nome: n, gv: v.gv, vendas: []}).vendas.push(v); });
-  Object.values(porNome).sort((a, b) => b.vendas.length - a.vendas.length || a.nome.localeCompare(b.nome)).forEach((c, i) => {
+  Object.values(porNome).filter((c) => !/^Ex-corretor/.test(c.nome)).sort((a, b) => b.vendas.length - a.vendas.length || a.nome.localeCompare(b.nome)).forEach((c, i) => {
     const row = mk("div", "seller");
     const who = mk("div");
     who.append(mk("div", "s-name", c.nome), mk("div", "s-team", "Equipe " + c.gv));
