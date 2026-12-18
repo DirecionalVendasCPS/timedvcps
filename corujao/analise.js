@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-17"
   ],
   "ate": "2026-12-20",
-  "refresh": "17/12/2026 19:13",
+  "refresh": "17/12/2026 22:08",
   "ag": [
    {
     "nome": "Teresinha Aparecida Crivelaro Lopes",
@@ -57,7 +57,7 @@ const ANALISES = [
     "gv": "Pina",
     "gr": "Bruna",
     "data": "2026-12-17",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Aloisio Antonio Mache Tavares",
@@ -95,6 +95,27 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Aldinei Rezende Fagundes",
+    "gv": "—",
+    "gr": "—",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Aldinei Rezende Fagundes",
+    "gv": "—",
+    "gr": "—",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Aloisio Antonio Mache Tavares",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
     "nome": "Aloisio Antonio Mache Tavares",
     "gv": "Mada",
     "gr": "Patricia",
@@ -112,6 +133,20 @@ const ANALISES = [
     "nome": "Aloisio Antonio Mache Tavares",
     "gv": "Mada",
     "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Ana Luiza Martins",
+    "gv": "Aldinei",
+    "gr": "Bruna",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Antonio Duarte Lobo Neto",
+    "gv": "Débora",
+    "gr": "Bruna",
     "data": "2026-12-19",
     "vis": false
    },
@@ -151,6 +186,34 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Claudio Sena Borges",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Fabio Carlo da Silva",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Fabio Carlo da Silva",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Fabio Carlo da Silva",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
     "nome": "Fabio Carlo da Silva",
     "gv": "Mada",
     "gr": "Patricia",
@@ -208,6 +271,27 @@ const ANALISES = [
    },
    {
     "nome": "Guilherme Garcia",
+    "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Isabella Garcia Silva",
+    "gv": "Aldinei",
+    "gr": "Bruna",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Jonathan Pereira da Silva",
+    "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Jonathan Pereira da Silva",
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-19",
@@ -235,9 +319,23 @@ const ANALISES = [
     "vis": false
    },
    {
+    "nome": "Marcelo Vicentini Coelho",
+    "gv": "Débora",
+    "gr": "Bruna",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
     "nome": "Ex-corretor 75",
     "gv": "—",
     "gr": "—",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Maria Guilhermina dos Santos",
+    "gv": "Débora",
+    "gr": "Bruna",
     "data": "2026-12-19",
     "vis": false
    },
@@ -251,6 +349,34 @@ const ANALISES = [
    {
     "nome": "Márcio Antônio Custódio",
     "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Márcio Antônio Custódio",
+    "gv": "Bruno",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Roseli Martim Tibiriça",
+    "gv": "Ícaro",
+    "gr": "Bruna",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Roseli Sampaio Bastos Ferreira",
+    "gv": "Débora",
+    "gr": "Bruna",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Sonia Maria de Oliveira Maruki",
+    "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-19",
     "vis": false
@@ -260,6 +386,34 @@ const ANALISES = [
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Sonia Maria de Oliveira Maruki",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Sonia Maria de Oliveira Maruki",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Sonia Maria de Oliveira Maruki",
+    "gv": "Mada",
+    "gr": "Patricia",
+    "data": "2026-12-19",
+    "vis": false
+   },
+   {
+    "nome": "Ana Luiza Martins",
+    "gv": "Aldinei",
+    "gr": "Bruna",
+    "data": "2026-12-20",
     "vis": false
    },
    {

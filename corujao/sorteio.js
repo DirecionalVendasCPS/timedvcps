@@ -3,7 +3,7 @@ const SORTEIO = {
  "dia": "2026-12-17",
  "sabado": "2026-12-19",
  "apuracao": "2026-12-21",
- "refresh": "17/12/2026 19:13",
+ "refresh": "17/12/2026 22:08",
  "linhas": [
   {
    "lista": "Fábio",
@@ -11,7 +11,7 @@ const SORTEIO = {
    "gv": "Mada",
    "gr": "Patricia",
    "prometido": 4,
-   "feito": 5
+   "feito": 8
   },
   {
    "lista": "Clarice",
@@ -35,7 +35,7 @@ const SORTEIO = {
    "gv": "Mada",
    "gr": "Patricia",
    "prometido": 5,
-   "feito": 3
+   "feito": 4
   },
   {
    "lista": "Aloísio",
@@ -43,7 +43,7 @@ const SORTEIO = {
    "gv": "Mada",
    "gr": "Patricia",
    "prometido": 5,
-   "feito": 4
+   "feito": 5
   },
   {
    "lista": "Paulo",
@@ -67,7 +67,7 @@ const SORTEIO = {
    "gv": "Mada",
    "gr": "Patricia",
    "prometido": 5,
-   "feito": 1
+   "feito": 5
   },
   {
    "lista": "João Gabriel",
@@ -83,7 +83,7 @@ const SORTEIO = {
    "gv": "Bruno",
    "gr": "Patricia",
    "prometido": 4,
-   "feito": 3
+   "feito": 4
   },
   {
    "lista": "Isabella",
@@ -91,7 +91,7 @@ const SORTEIO = {
    "gv": "Aldinei",
    "gr": "Bruna",
    "prometido": 2,
-   "feito": 0
+   "feito": 1
   },
   {
    "lista": "Rose",
@@ -99,7 +99,7 @@ const SORTEIO = {
    "gv": "Ícaro",
    "gr": "Bruna",
    "prometido": 2,
-   "feito": 0
+   "feito": 1
   },
   {
    "lista": "Paola",
@@ -139,7 +139,7 @@ const SORTEIO = {
    "gv": "Débora",
    "gr": "Bruna",
    "prometido": 2,
-   "feito": 1
+   "feito": 2
   },
   {
    "lista": "Ana Luiza",
@@ -147,7 +147,7 @@ const SORTEIO = {
    "gv": "Aldinei",
    "gr": "Bruna",
    "prometido": 2,
-   "feito": 0
+   "feito": 2
   },
   {
    "lista": "Jorge",
@@ -163,7 +163,7 @@ const SORTEIO = {
    "gv": "Débora",
    "gr": "Bruna",
    "prometido": 1,
-   "feito": 0
+   "feito": 1
   },
   {
    "lista": "Ronaldo",
@@ -187,7 +187,7 @@ const SORTEIO = {
    "gv": "Débora",
    "gr": "Bruna",
    "prometido": 2,
-   "feito": 1
+   "feito": 2
   },
   {
    "lista": "Jonathan",
@@ -195,7 +195,7 @@ const SORTEIO = {
    "gv": "Bruno",
    "gr": "Patricia",
    "prometido": 3,
-   "feito": 0
+   "feito": 2
   },
   {
    "lista": "Maria Guilhermina",
@@ -203,7 +203,7 @@ const SORTEIO = {
    "gv": "Débora",
    "gr": "Bruna",
    "prometido": 1,
-   "feito": 0
+   "feito": 1
   },
   {
    "lista": "Layane",
