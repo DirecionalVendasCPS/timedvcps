@@ -58,6 +58,21 @@ ARQUIVOS = sorted(
     if f not in ("gestao/index.html", "calendario/index.html", "index.html")
 )
 
+# quem voltou para a BaseAtivos (reativado ou nome novo que já tinha virado "Ex-corretor N")
+# volta a ter o nome no site e sai do mapa (18/12: Maria Cecilia Pina Goda).
+_volta = {n: r for n, r in MAPA.items() if norm(n) in ATIVOS}
+if _volta:
+    for f in ARQUIVOS:
+        t = open(f, encoding="utf-8").read(); t0 = t
+        for n, r in _volta.items():
+            t = re.sub(re.escape(r) + r"(?!\d)", n, t)
+        if t != t0:
+            open(f, "w", encoding="utf-8").write(t)
+    for n in _volta:
+        del MAPA[n]
+    json.dump(MAPA, open(ARQ_MAPA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("reativados:", ", ".join(_volta))
+
 def rotulo(nome):
     if nome not in MAPA:
         MAPA[nome] = f"Ex-corretor {len(set(MAPA.values())) + 1}"

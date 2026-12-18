@@ -2,7 +2,7 @@
 const COMP = {
  "dia": "2026-12-17",
  "ate": "2026-12-20",
- "refresh": "18/12/2026 10:08",
+ "refresh": "18/12/2026 10:40",
  "base": [
   {
    "nome": "Ana Luiza Martins",
@@ -75,7 +75,7 @@ const COMP = {
    "gr": "Bruna"
   },
   {
-   "nome": "Ex-corretor 75",
+   "nome": "Maria Cecilia Pina Goda",
    "gv": "Pina",
    "gr": "Bruna"
   },
@@ -236,7 +236,7 @@ const COMP = {
   "João Gabriel Campos Carvalho da Silva": 1,
   "Layane Silva Santos Bispo": 1,
   "Marcelo Vicentini Coelho": 1,
-  "Ex-corretor 75": 1,
+  "Maria Cecilia Pina Goda": 1,
   "Maria Guilhermina dos Santos": 1,
   "Márcio Antônio Custódio": 4,
   "Paola Cassanelli da Rocha": 1,
