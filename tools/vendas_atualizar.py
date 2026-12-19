@@ -56,9 +56,12 @@ for op, resto in partes['SW'].items():
     # Facilitada = coluna G "Venda facilitada" verdadeira e não comercial -> mês da confirmação (W) ou da venda (U).
     # O resto (distratadas, rascunho/proposta não facilitada) não conta.
     if 'ST' in partes:
-        stt = (partes['ST'].get(op, '') + ';;;').split(';')
+        stt = (partes['ST'].get(op, '') + ';;;;').split(';')
         if stt[0] == 'Ativado' and stt[1].lower().startswith('fechado e ganh') and mes(stt[2]):
             tipo, ym = 'Comercial', mes(stt[2])
+        elif stt[4] == 'H' and fid and stt[0] != 'Distratado':
+            # 19/12 (usuário): coluna H "Venda Comercial?" verdadeira + FID = COMERCIAL (mês da Confirmação 2.0 / venda)
+            tipo, ym = 'Comercial', mes(t) or mes(u)
         elif stt[3] == 'G' and not fid:
             tipo = 'Facilitada'
         else:

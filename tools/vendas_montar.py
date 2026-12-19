@@ -29,9 +29,12 @@ for r in rows:
     w = f"01/{conf[3:5]}/{conf[6:]}" if conf else "01/12/3799"
     SW.append(' '.join(x for x in [op, fid, conf, r[AK], w] if x))
     DD.append(f"{op} {re.sub(r'^.*EQUIPE\s+', '', r[S]).strip().upper()}"); PP.append(f"{op} {r[T]}"); MM.append(f"{op} {r[D]}")
-    ST.append(f"{op} {r[N] or '-'};{r[O] or '-'};{(r[P] or '-').split()[0]};{'G' if r[G] == 'verdadeiro' else '-'}")
+    ST.append(f"{op} {r[N] or '-'};{r[O] or '-'};{(r[P] or '-').split()[0]};{'G' if r[G] == 'verdadeiro' else '-'};{'H' if r[H] == 'verdadeiro' else '-'}")
     if r[N] == 'Ativado' and r[O].lower().startswith('fechado e ganh') and ym(r[P]) and fid:
         fid_l.append(f"{fid.replace('.', '')}|{ym(r[P])}|C")
+    elif r[H] == 'verdadeiro' and fid and r[N] != 'Distratado' and (ym(r[F]) or ym(r[AK])):
+        # 19/12 (usuário): H "Venda Comercial?" verdadeiro + FID já é COMERCIAL (mês da Confirmação 2.0, senão da venda)
+        fid_l.append(f"{fid.replace('.', '')}|{ym(r[F]) or ym(r[AK])}|C")
     if r[G] == 'verdadeiro' and not fid:
         dt = d8(r[F]) or d8(r[E])
         if dt: fac.append([f"{dt[6:]}-{dt[3:5]}", r[S], r[T], r[D], f"{dt[6:]}-{dt[3:5]}-{dt[:2]}"])
