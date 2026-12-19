@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-17"
   ],
   "ate": "2026-12-20",
-  "refresh": "19/12/2026 14:08",
+  "refresh": "19/12/2026 17:10",
   "ag": [
    {
     "nome": "Teresinha Aparecida Crivelaro Lopes",
@@ -78,7 +78,7 @@ const ANALISES = [
     "gv": "Ícaro",
     "gr": "Bruna",
     "data": "2026-12-18",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Aldinei Rezende Fagundes",
@@ -183,7 +183,7 @@ const ANALISES = [
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-19",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Claudio Sena Borges",
@@ -204,7 +204,7 @@ const ANALISES = [
     "gv": "Mada",
     "gr": "Patricia",
     "data": "2026-12-19",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Fabio Carlo da Silva",
@@ -253,7 +253,7 @@ const ANALISES = [
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-19",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Guilherme Garcia",
@@ -274,7 +274,7 @@ const ANALISES = [
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-19",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Isabella Garcia Silva",
@@ -295,7 +295,7 @@ const ANALISES = [
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-19",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Jorge Luiz de Lima",
@@ -337,7 +337,7 @@ const ANALISES = [
     "gv": "Débora",
     "gr": "Bruna",
     "data": "2026-12-19",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Márcio Antônio Custódio",
@@ -358,7 +358,7 @@ const ANALISES = [
     "gv": "Bruno",
     "gr": "Patricia",
     "data": "2026-12-19",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Roseli Martim Tibiriça",
