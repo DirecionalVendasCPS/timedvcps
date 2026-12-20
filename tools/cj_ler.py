@@ -1,6 +1,9 @@
 import json,sys,collections
 DIA=sys.argv[2] if len(sys.argv)>2 else '17/12/2026'
 DD=DIA[:2]
+import datetime as _dt
+_d=_dt.date(int(DIA[6:]),int(DIA[3:5]),int(DIA[:2])); _d0=_d-_dt.timedelta(days=(_d.weekday()+1)%7)
+BLOCO=f'## AG {_d0.isoformat()}'  # bloco da semana (domingo) do dia de criação
 d=json.load(open(sys.argv[1]))['content']['sheets'][0]['data']
 A=[(r.get('values') or [{}])[0].get('formattedValue','') for r in d[0]['rowData']]
 B=[[v.get('formattedValue','') for v in (r.get('values') or [])] for r in d[1]['rowData']]
@@ -24,4 +27,4 @@ def add(block,n,k=1):
 with open(f'/tmp/agh{DD}.txt','a') as a, open('/tmp/a/ag_final.txt','a') as g:
     for (dt,n),k in (nc-oc).items():
         for _ in range(k):
-            dd,mm,yy=dt.split('/'); a.write(f'{DIA} Agendamento - Corretor(a) {n}\n'); g.write(f'{yy}-{mm}-{dd} {n} 1\n'); add('## AG 2026-12-13',n)
+            dd,mm,yy=dt.split('/'); a.write(f'{DIA} Agendamento - Corretor(a) {n}\n'); g.write(f'{yy}-{mm}-{dd} {n} 1\n'); add(BLOCO,n)

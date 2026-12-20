@@ -3,7 +3,7 @@ R="$1"
 python3 tools/corujao_atualizar.py "$R" < /tmp/cj17.txt | sed -n 2,3p
 python3 tools/sorteio_atualizar.py
 python3 tools/corujao_analise.py "$R" --dias 2026-12-17 --ate 2026-12-20 --rotulo "Corujão 17/12 p/ 19-20/12" < /tmp/cja/linhas17.txt
-REFRESH_PLANILHA="$R" python3 tools/agend_hoje.py < /tmp/agh19.txt | tail -1
+REFRESH_PLANILHA="$R" python3 tools/agend_hoje.py < /tmp/agh20.txt | tail -1
 python3 tools/visitas_atualizar.py "$R" /tmp/a/ag_final.txt < /tmp/a/real_final.txt >/dev/null
 python3 tools/corretores_atualizar.py "$R" < /tmp/a/semanas.txt >/dev/null
 python3 tools/conv_atualizar.py >/dev/null
