@@ -8,7 +8,7 @@ const ANALISES = [
    "2026-12-17"
   ],
   "ate": "2026-12-20",
-  "refresh": "19/12/2026 18:48",
+  "refresh": "19/12/2026 22:08",
   "ag": [
    {
     "nome": "Teresinha Aparecida Crivelaro Lopes",
@@ -85,7 +85,7 @@ const ANALISES = [
     "gv": "—",
     "gr": "—",
     "data": "2026-12-19",
-    "vis": false
+    "vis": true
    },
    {
     "nome": "Aldinei Rezende Fagundes",
