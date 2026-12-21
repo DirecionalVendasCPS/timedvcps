@@ -470,3 +470,4 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - (21/12 12:10) corujao/resultado-corretores.html = arte do resultado da Competição (Guilherme e Jonathan classificados; quase lá). corujao/roleta-premios.html = roleta ao vivo: onde parar leva PIX R$100, o outro R$50 (crypto.getRandomValues, nada pré-definido). NÃO girar pelo usuário; ele gira ao vivo. Links em sorteio.html.
 - (21/12 12:10) corujao/roleta-teste.html = cópia de teste da roleta dos PIX (faixa vermelha, não vale).
 - (21/12 12:20) roleta-teste.html excluída. roleta-premios.html agora tem senha (mesmo hash/sessionStorage 'analise_ok' da Análise do Corujão).
+- (21/12 14:05) Roleta dos PIX girada pelo usuário em 21/12 13:55: Jonathan R$100, Guilherme R$50. Arte: corujao/resultado-roleta.html (link em sorteio.html).

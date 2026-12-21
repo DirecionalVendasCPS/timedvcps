@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<title>Roleta dos PIX · Resultado · Corujão 17/12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Arte de divulgação do resultado do Desafio dos GVs (corujão de 17/12) — formato 1080x1350 para WhatsApp/Instagram */
+:root{--bg:#0b1630;--panel:#12224a;--line:#22376b;--ink:#eef2fb;--muted:#93a3c8;--accent:#ffb627;--ok:#3ddc97;--no:#ff6b6b;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:#060d1f;color:var(--ink);font-family:var(--body)}
+body{display:flex;justify-content:center;padding:20px 0}
+.arte{width:1080px;height:1350px;position:relative;overflow:hidden;border-radius:0;
+  background:radial-gradient(900px 520px at 50% -8%, rgba(255,182,39,.20), transparent 62%),radial-gradient(700px 400px at 100% 100%, rgba(61,220,151,.07), transparent 60%),var(--bg);
+  padding:56px 68px 48px;display:flex;flex-direction:column}
+.topo{display:flex;align-items:center;justify-content:space-between}
+.eyebrow{font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.selo{font:800 20px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--bg);background:var(--accent);border-radius:999px;padding:8px 20px}
+h1{font-family:var(--display);font-weight:900;font-size:118px;line-height:.88;margin:26px 0 0;letter-spacing:.005em;text-transform:uppercase}
+h1 span{color:var(--accent)}
+.sub{font-size:26px;color:var(--muted);margin-top:14px;font-weight:600}
+.veredito{margin-top:28px;background:linear-gradient(135deg,rgba(255,107,107,.16),rgba(255,107,107,.05));border:2px solid rgba(255,107,107,.55);border-radius:26px;padding:22px 32px;display:flex;align-items:center;gap:24px}
+.veredito .ic{font-size:64px;line-height:1}
+.veredito b{display:block;font:900 52px/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.veredito p{margin:8px 0 0;font-size:24px;color:#ffd2d2;line-height:1.3}
+.lista{margin-top:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.gv{display:grid;grid-template-columns:62px 1fr 150px 150px 190px;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px 22px}
+.gv.perto{border-color:rgba(255,182,39,.6)}
+.pos{font:900 44px/1 var(--display);color:var(--muted)}
+.gv.perto .pos{color:var(--accent)}
+.nome{font:800 40px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.nome small{display:block;font:600 18px var(--body);color:var(--muted);text-transform:none;letter-spacing:0;margin-top:4px}
+.m{text-align:center;font-size:17px;color:var(--muted);font-weight:600;line-height:1.2}
+.m b{display:block;font:800 32px/1.05 var(--display);color:var(--ink)}
+.m b i{font-style:normal;font-size:22px}
+.ok{color:var(--ok)!important}.no{color:var(--no)!important}
+.conv b{font-size:40px}
+.cab{display:grid;grid-template-columns:62px 1fr 150px 150px 190px;gap:14px;padding:0 22px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:center}
+.cab span:nth-child(2){text-align:left}
+.rodape{margin-top:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.regras{font-size:18px;color:var(--muted);line-height:1.5}
+.regras b{color:var(--ink)}
+.prox{font:900 40px/0.95 var(--display);text-transform:uppercase;text-align:right;color:var(--accent);white-space:nowrap}
+.prox small{display:block;font:600 18px var(--body);color:var(--muted);text-transform:none;margin-top:6px}
+
+h1{font-size:112px}
+.roda{position:relative;width:370px;height:370px;margin:6px auto 0;flex:none}
+.roda .disco{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -90deg,#3ddc97 0 180deg,#ffb627 180deg 360deg);border:10px solid var(--accent);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.roda .ptr{position:absolute;top:-14px;left:50%;transform:translateX(-50%);border-left:22px solid transparent;border-right:22px solid transparent;border-top:42px solid #fff;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.roda .mio{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--bg);border:5px solid var(--accent);display:grid;place-items:center;font-size:42px}
+.roda span{position:absolute;font:900 34px var(--display);color:var(--bg);text-transform:uppercase}
+.topo2{display:flex;align-items:center;gap:40px;margin-top:22px}
+.intro{font-size:30px;line-height:1.3;font-weight:600}
+.intro b{color:var(--accent)}
+.premios{margin-top:26px;display:flex;flex-direction:column;gap:16px}
+.pr{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:20px;border-radius:26px;padding:22px 32px}
+.pr.um{background:linear-gradient(135deg,rgba(255,182,39,.24),rgba(255,182,39,.05));border:2px solid var(--accent)}
+.pr.dois{background:var(--panel);border:2px solid var(--line)}
+.pr .md{font-size:64px;line-height:1}
+.pr b{font:900 76px/1 var(--display);text-transform:uppercase}
+.pr small{display:block;font:600 20px var(--body);color:var(--muted);margin-top:6px}
+.pr i{font:900 76px/1 var(--display);font-style:normal}
+.pr.um i{color:var(--accent)}
+.regras3{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.regras3 div{background:rgba(61,220,151,.10);border:1px solid rgba(61,220,151,.45);border-radius:18px;padding:14px 12px;text-align:center;font-size:20px;font-weight:700;line-height:1.25}
+.regras3 div:before{content:"✓";display:block;color:var(--ok);font:900 30px/1 var(--display);margin-bottom:4px}
+.selo-vivo{margin-top:26px;font-size:22px;color:var(--muted);text-align:center}
+.selo-vivo b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="arte" id="arte">
+  <div class="topo">
+    <div class="eyebrow">Competição dos Corretores · Corujão 17/12</div>
+    <div class="selo">Resultado · 21/12</div>
+  </div>
+  <h1 style="margin-top:22px">Roleta dos <span>PIX</span></h1>
+  <div class="topo2">
+    <div class="roda"><div class="disco"></div><div class="ptr"></div><div class="mio">🦉</div>
+      <span style="top:70px;left:0;right:0;text-align:center;font-size:40px">Jonathan</span>
+      <span style="bottom:70px;left:0;right:0;text-align:center;font-size:40px">Guilherme</span></div>
+    <div class="intro">A roleta girou<br>e o resultado saiu! 🔥<br><span style="color:var(--muted);font-size:24px">Os dois classificados levam PIX: a roleta decidiu quem fica com o <b>R$&nbsp;100</b>.</span></div>
+  </div>
+  <div class="premios">
+    <div class="pr um"><div class="md">🏆</div><div><b>Jonathan</b><small>Equipe Bruno · GR Paty</small></div><i>R$&nbsp;100</i></div>
+    <div class="pr dois"><div class="md">🥈</div><div><b>Guilherme</b><small>Equipe Bruno · GR Paty</small></div><i>R$&nbsp;50</i></div>
+  </div>
+  <div class="regras3"><div>2+ agendamentos</div><div>Promessa cumprida</div><div>Conversão de 50%+ no sábado</div></div>
+  <div class="selo-vivo">🎡 Sorteado ao vivo em <b>21/12/2026 às 13:55</b>. Nada foi definido antes do giro.</div>
+  <div class="rodape" style="margin-top:auto">
+    <div class="regras" style="font-size:24px;color:var(--ink);font-weight:600">Parabéns, campeões! 👏👏<br><span style="color:var(--muted);font-size:20px">Time, quem vai estar na próxima roleta?</span></div>
+    <div class="prox">Próximo corujão<br>é nosso! 💪🚀</div>
+  </div>
+</div>
+</body>
+</html>
