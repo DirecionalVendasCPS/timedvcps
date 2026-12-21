@@ -109,7 +109,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:80ch}
     let r3 = sab.length && vis * 2 >= sab.length ?  /* 21/12: 50% ou mais */ true : (passouSab || (passouDia && !sab.length)) ? false : null;
     const ok = r1 === true && r2 === true && r3 === true, fora = r1 === false || r2 === false || r3 === false;
     return {c, sab, vis, r1, r2, r3, ok, fora};
-  }).sort((a, b) => (b.ok - a.ok) || (a.fora - b.fora) || (b.c.feito - a.c.feito) || a.c.lista.localeCompare(b.c.lista));
+  }).sort((a, b) => { const p = (l) => l.sab.length ? l.vis / l.sab.length : -1; /* 21/12: ordem da maior % de conversão para a menor */ return (p(b) - p(a)) || (b.ok - a.ok) || (b.vis - a.vis) || (b.c.feito - a.c.feito) || a.c.lista.localeCompare(b.c.lista); });
   const m = v => v === true ? '<span class="y">✓</span>' : v === false ? '<span class="n">✗</span>' : '<span class="w">⏳</span>';
   document.getElementById("linhas").innerHTML = L.map(l => `<tr class="${l.ok ? "ok" : l.fora ? "out" : ""}">` +
     `<td><b>${l.c.lista}</b></td><td class="gvcol gv">${l.c.gv}</td>` +
