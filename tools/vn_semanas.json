@@ -14,10 +14,10 @@
 "tipo": "Facilitada"
 },
 {
-"op": "OP-007290263",
-"gv": "Bruno",
+"op": "OP-007327927",
+"gv": "Icaro",
 "mes": "2026-12",
-"dia": "17/12/2026",
+"dia": "21/12/2026",
 "tipo": "Comercial"
 },
 {
@@ -42,6 +42,13 @@
 "tipo": "Comercial"
 },
 {
+"op": "OP-007290263",
+"gv": "Bruno",
+"mes": "2026-12",
+"dia": "14/12/2026",
+"tipo": "Comercial"
+},
+{
 "op": "OP-007320586",
 "gv": "Mada",
 "mes": "2026-12",
@@ -52,7 +59,7 @@
 "op": "OP-007307395",
 "gv": "Bruno",
 "mes": "2026-12",
-"dia": "19/12/2026",
+"dia": "21/12/2026",
 "tipo": "Comercial"
 },
 {
@@ -130,7 +137,7 @@
 "gv": "Mada",
 "mes": "2026-09",
 "dia": "30/09/2026",
-"tipo": "Facilitada"
+"tipo": "Comercial"
 },
 {
 "op": "OP-006774240",
