@@ -468,3 +468,4 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - (21/12 11:12, usuário) Calendário do corujão: mostrar PROMESSA/REALIZADO; bateu = tudo verde, não bateu = realizado em vermelho (classes cal-ok/cal-nok em todas as páginas corujao/*.html).
 - (21/12 11:36) corujao/resultado-gvs.html = arte 1080x1350 do resultado do Desafio dos GVs (sem ganhador, escolha do usuário). Print: python3 /tmp/print_res.py ARQ SAIDA.png (screenshot do #arte com fontes locais).
 - (21/12 12:10) corujao/resultado-corretores.html = arte do resultado da Competição (Guilherme e Jonathan classificados; quase lá). corujao/roleta-premios.html = roleta ao vivo: onde parar leva PIX R$100, o outro R$50 (crypto.getRandomValues, nada pré-definido). NÃO girar pelo usuário; ele gira ao vivo. Links em sorteio.html.
+- (21/12 12:10) corujao/roleta-teste.html = cópia de teste da roleta dos PIX (faixa vermelha, não vale).
