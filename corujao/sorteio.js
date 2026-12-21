@@ -3,7 +3,7 @@ const SORTEIO = {
  "dia": "2026-12-17",
  "sabado": "2026-12-19",
  "apuracao": "2026-12-21",
- "refresh": "21/12/2026 10:08",
+ "refresh": "21/12/2026 14:05",
  "linhas": [
   {
    "lista": "Fábio",
