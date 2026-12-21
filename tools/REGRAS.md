@@ -465,3 +465,4 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - (21/12 06:08) Na aba Vendas a coluna N ("Status") ficou SEM título e vazia em todas as linhas → vendas_montar.py para no assert. Vendas NÃO atualizadas (site mantém o de 20/12: dez = 11 + 18 migradas) até o usuário dizer o que mudou. Não ler outras colunas (M e Z proibidas) para achar o Status.
 - (21/12 10:27, usuário) Competição dos Corretores: regra 3 passa a ser conversão de sábado de 50% OU MAIS (antes >50%) — corujao/sorteio.html.
 - (21/12 10:39, usuário) Tabela da Competição dos Corretores ordenada pela % de conversão de sábado (maior → menor; sem visita de sábado no fim).
+- (21/12 11:12, usuário) Calendário do corujão: mostrar PROMESSA/REALIZADO; bateu = tudo verde, não bateu = realizado em vermelho (classes cal-ok/cal-nok em todas as páginas corujao/*.html).

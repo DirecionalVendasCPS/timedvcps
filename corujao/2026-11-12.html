@@ -63,6 +63,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.4vw,42px);l
 .cal-d.hoje{border-color:var(--muted)}
 .cal-d.sel{background:var(--accent);color:var(--bg)}
 .cal-d.sel small{color:var(--bg)}
+.cal-d small.cal-ok,.cal-d small.cal-ok span{color:#34d399!important}.cal-d small.cal-nok{color:var(--muted)!important}.cal-d small.cal-nok .cal-p{color:var(--ink)}.cal-d small.cal-nok .cal-f{color:#f87171!important}.cal-d.sel small.cal-ok,.cal-d.sel small.cal-ok span{color:#065f46!important}.cal-d.sel small.cal-nok,.cal-d.sel small.cal-nok .cal-p{color:var(--bg)!important}.cal-d.sel small.cal-nok .cal-f{color:#b91c1c!important}
 .cal-btn{display:block;margin-top:10px;text-align:center;background:var(--accent);color:var(--bg);font:700 14px var(--body);text-decoration:none;border-radius:999px;padding:9px 14px}
 .cal-btn:hover{filter:brightness(1.08)}
 .cal-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -545,7 +546,14 @@ function BD_ag(lista) {
       el.className = "cal-d" + (c ? " cor" : "") + (passou ? " tem" : "") + (iso === HOJE ? " hoje" : "") + (iso === DADOS.dia ? " sel" : "");
       el.appendChild(document.createTextNode(outro ? dd + "/" + iso.slice(5, 7) : dd)); if (outro) el.classList.add("outro");
       if (c) {
-        const sm = document.createElement("small"); sm.textContent = c.placar || (c.feito != null ? c.feito : "🦉"); el.appendChild(sm);
+        const sm = document.createElement("small");
+        if (c.prometido != null && c.feito != null) { // 21/12: promessa / realizado; bateu = tudo verde, não bateu = realizado em vermelho
+          const bateu = c.feito >= c.prometido; sm.className = bateu ? "cal-ok" : "cal-nok";
+          const p = document.createElement("span"); p.className = "cal-p"; p.textContent = c.prometido;
+          const f = document.createElement("span"); f.className = "cal-f"; f.textContent = c.feito;
+          sm.append(p, "/", f);
+        } else sm.textContent = c.feito != null ? c.feito : "🦉";
+        el.appendChild(sm);
         el.title = c.rotulo + (c.placar ? " · " + c.placar + " agendamentos" : iso > HOJE ? " · programado" : c.pagina ? " · " + c.feito + " agendamentos" : " · ver na comparação");
         // clicar num dia de corujão abre o placar daquele dia: o atual fica em corujao/, os anteriores salvos em AAAA-MM-DD.html;
         // corujões sem placar salvo (sem lista de promessas) abrem a comparação
