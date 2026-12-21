@@ -466,3 +466,4 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - (21/12 10:27, usuário) Competição dos Corretores: regra 3 passa a ser conversão de sábado de 50% OU MAIS (antes >50%) — corujao/sorteio.html.
 - (21/12 10:39, usuário) Tabela da Competição dos Corretores ordenada pela % de conversão de sábado (maior → menor; sem visita de sábado no fim).
 - (21/12 11:12, usuário) Calendário do corujão: mostrar PROMESSA/REALIZADO; bateu = tudo verde, não bateu = realizado em vermelho (classes cal-ok/cal-nok em todas as páginas corujao/*.html).
+- (21/12 11:36) corujao/resultado-gvs.html = arte 1080x1350 do resultado do Desafio dos GVs (sem ganhador, escolha do usuário). Print: python3 /tmp/print_res.py ARQ SAIDA.png (screenshot do #arte com fontes locais).
