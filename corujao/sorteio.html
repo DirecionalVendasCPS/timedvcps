@@ -71,7 +71,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:80ch}
         <ol>
           <li>Agendar <b>no mínimo 2 visitas</b> hoje (17/12)</li>
           <li><b>Bater a promessa</b> do corujão <small>(quem tem 2 ou mais agendamentos já cumpre, mesmo sem bater a promessa)</small></li>
-          <li><b>Conversão em visitas acima de 50%</b> (vale para as visitas de sábado, 19/12)</li>
+          <li><b>Conversão em visitas de 50% ou mais</b> (vale para as visitas de sábado, 19/12)</li>
         </ol>
         Prêmios (3 sorteios): <b>2 PIX</b> (R$ 100,00 e R$ 50,00), <b>1 panetone</b> e <b>1 polo Direcional</b>.
       </div>
@@ -86,7 +86,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:80ch}
   <section>
     <h2>Quem concorre</h2>
     <table class="tab">
-      <thead><tr><th>Corretor</th><th class="gvcol">GV</th><th>Agendou hoje<br>(mín. 2)</th><th>Promessa</th><th>Visitas de sábado<br>(&gt; 50%)</th><th>Concorre?</th></tr></thead>
+      <thead><tr><th>Corretor</th><th class="gvcol">GV</th><th>Agendou hoje<br>(mín. 2)</th><th>Promessa</th><th>Visitas de sábado<br>(≥ 50%)</th><th>Concorre?</th></tr></thead>
       <tbody id="linhas"></tbody>
     </table>
     <div class="legenda"><span class="y">✓</span> cumpriu · <span class="w">⏳</span> ainda pode cumprir · <span class="n">✗</span> não cumpriu</div>
@@ -106,7 +106,7 @@ footer{font-size:13px;color:var(--muted);line-height:1.5;max-width:80ch}
     const passouDia = hj > S.dia, passouSab = hj > S.sabado;
     const r1 = c.feito >= 2 ? true : passouDia ? false : null;
     const r2 = (c.feito >= c.prometido || c.feito >= 2) ? true : passouDia ? false : null; // 18/12: quem tem 2+ agendamentos cumpre mesmo sem bater a promessa
-    let r3 = sab.length && vis * 2 > sab.length ? true : (passouSab || (passouDia && !sab.length)) ? false : null;
+    let r3 = sab.length && vis * 2 >= sab.length ?  /* 21/12: 50% ou mais */ true : (passouSab || (passouDia && !sab.length)) ? false : null;
     const ok = r1 === true && r2 === true && r3 === true, fora = r1 === false || r2 === false || r3 === false;
     return {c, sab, vis, r1, r2, r3, ok, fora};
   }).sort((a, b) => (b.ok - a.ok) || (a.fora - b.fora) || (b.c.feito - a.c.feito) || a.c.lista.localeCompare(b.c.lista));
