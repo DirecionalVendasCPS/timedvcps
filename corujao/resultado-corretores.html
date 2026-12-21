@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<title>Competição dos Corretores · Resultado · Corujão 17/12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Arte de divulgação do resultado do Desafio dos GVs (corujão de 17/12) — formato 1080x1350 para WhatsApp/Instagram */
+:root{--bg:#0b1630;--panel:#12224a;--line:#22376b;--ink:#eef2fb;--muted:#93a3c8;--accent:#ffb627;--ok:#3ddc97;--no:#ff6b6b;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:#060d1f;color:var(--ink);font-family:var(--body)}
+body{display:flex;justify-content:center;padding:20px 0}
+.arte{width:1080px;height:1350px;position:relative;overflow:hidden;border-radius:0;
+  background:radial-gradient(900px 520px at 50% -8%, rgba(255,182,39,.20), transparent 62%),radial-gradient(700px 400px at 100% 100%, rgba(61,220,151,.07), transparent 60%),var(--bg);
+  padding:56px 68px 48px;display:flex;flex-direction:column}
+.topo{display:flex;align-items:center;justify-content:space-between}
+.eyebrow{font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.selo{font:800 20px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--bg);background:var(--accent);border-radius:999px;padding:8px 20px}
+h1{font-family:var(--display);font-weight:900;font-size:80px;line-height:.95;white-space:nowrap;margin:26px 0 0;letter-spacing:.005em;text-transform:uppercase}
+h1 span{color:var(--accent)}
+.sub{font-size:26px;color:var(--muted);margin-top:14px;font-weight:600}
+.veredito{margin-top:28px;background:linear-gradient(135deg,rgba(255,107,107,.16),rgba(255,107,107,.05));border:2px solid rgba(255,107,107,.55);border-radius:26px;padding:22px 32px;display:flex;align-items:center;gap:24px}
+.veredito .ic{font-size:64px;line-height:1}
+.veredito b{display:block;font:900 52px/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.veredito p{margin:8px 0 0;font-size:24px;color:#ffd2d2;line-height:1.3}
+.lista{margin-top:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.gv{display:grid;grid-template-columns:62px 1fr 150px 150px 190px;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px 22px}
+.gv.perto{border-color:rgba(255,182,39,.6)}
+.pos{font:900 44px/1 var(--display);color:var(--muted)}
+.gv.perto .pos{color:var(--accent)}
+.nome{font:800 40px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.nome small{display:block;font:600 18px var(--body);color:var(--muted);text-transform:none;letter-spacing:0;margin-top:4px}
+.m{text-align:center;font-size:17px;color:var(--muted);font-weight:600;line-height:1.2}
+.m b{display:block;font:800 32px/1.05 var(--display);color:var(--ink)}
+.m b i{font-style:normal;font-size:22px}
+.ok{color:var(--ok)!important}.no{color:var(--no)!important}
+.conv b{font-size:40px}
+.cab{display:grid;grid-template-columns:62px 1fr 150px 150px 190px;gap:14px;padding:0 22px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:center}
+.cab span:nth-child(2){text-align:left}
+.rodape{margin-top:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.regras{font-size:18px;color:var(--muted);line-height:1.5}
+.regras b{color:var(--ink)}
+.prox{font:900 40px/0.95 var(--display);text-transform:uppercase;text-align:right;color:var(--accent);white-space:nowrap}
+.prox small{display:block;font:600 18px var(--body);color:var(--muted);text-transform:none;margin-top:6px}
+
+.cab,.gv{grid-template-columns:62px 1fr 140px 140px 200px}
+.duo{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.win{background:linear-gradient(160deg,rgba(61,220,151,.20),rgba(61,220,151,.04));border:2px solid rgba(61,220,151,.7);border-radius:26px;padding:26px 28px}
+.win .tag{font:800 18px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--ok)}
+.win b{display:block;font:900 72px/1 var(--display);text-transform:uppercase;margin-top:6px}
+.win .eq{font-size:20px;color:var(--muted);font-weight:600;margin-top:4px}
+.win .nums{display:flex;gap:22px;margin-top:18px}
+.win .nums div{font-size:15px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.win .nums i{display:block;font:800 38px/1 var(--display);color:var(--ink);font-style:normal;letter-spacing:0}
+.pix{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px 28px;display:flex;align-items:center;gap:22px;font-size:23px;line-height:1.35}
+.pix .ic{font-size:48px}
+.pix b{color:var(--accent)}
+h2{font:800 30px var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 10px}
+</style>
+</head>
+<body>
+<div class="arte" id="arte">
+  <div class="topo">
+    <div class="eyebrow">Direcional Vendas · Campinas</div>
+    <div class="selo">Resultado · 21/12</div>
+  </div>
+  <h1>Competição dos <span>Corretores</span></h1>
+  <div class="sub">Último corujão do ano · 17/12 · visitas de sábado 19/12</div>
+
+  <div class="duo">
+    <div class="win"><div class="tag">🏆 Classificado</div><b>Guilherme</b><div class="eq">Equipe Bruno · GR Paty</div>
+      <div class="nums"><div><i>6</i>agendou</div><div><i>6/5</i>promessa</div><div><i>50%</i>2 de 4 visitas</div></div></div>
+    <div class="win"><div class="tag">🏆 Classificado</div><b>Jonathan</b><div class="eq">Equipe Bruno · GR Paty</div>
+      <div class="nums"><div><i>2</i>agendou</div><div><i>2/3</i>promessa</div><div><i>50%</i>1 de 2 visitas</div></div></div>
+  </div>
+  <div class="pix"><div class="ic">🎡</div><div>Os dois cumpriram as 3 regras e levam <b>PIX</b>. A roleta decide quem fica com o <b>R$&nbsp;100</b> e quem fica com o <b>R$&nbsp;50</b>.</div></div>
+
+  <h2>Quase lá</h2>
+  <div class="lista" style="margin-top:0">
+    <div class="cab"><span></span><span>Corretor</span><span>Agendou<br>(mín. 2)</span><span>Promessa</span><span>Conversão<br>sábado (≥50%)</span></div>
+    <div class="gv"><div class="pos">3º</div><div class="nome">Maria Guilhermina<small>Equipe Débora</small></div>
+      <div class="m"><b class="no">1 ✗</b>faltou 1</div><div class="m"><b class="ok">1/1 ✓</b></div><div class="m conv"><b class="ok">100%</b>1 de 1 ✓</div></div>
+    <div class="gv"><div class="pos">4º</div><div class="nome">Custódio<small>Equipe Bruno</small></div>
+      <div class="m"><b class="ok">4 ✓</b></div><div class="m"><b class="ok">4/4 ✓</b></div><div class="m conv"><b class="no">33%</b>1 de 3 ✗</div></div>
+    <div class="gv"><div class="pos">5º</div><div class="nome">Aloísio<small>Equipe Mada</small></div>
+      <div class="m"><b class="ok">5 ✓</b></div><div class="m"><b class="ok">5/5 ✓</b></div><div class="m conv"><b class="no">25%</b>1 de 4 ✗</div></div>
+    <div class="gv"><div class="pos">6º</div><div class="nome">Cláudio<small>Equipe Mada</small></div>
+      <div class="m"><b class="ok">4 ✓</b></div><div class="m"><b class="ok">4/5 ✓</b>vale pelo mín. 2</div><div class="m conv"><b class="no">25%</b>1 de 4 ✗</div></div>
+  </div>
+
+  <div class="rodape">
+    <div class="regras"><b>Regras:</b> 2+ agendamentos no corujão · bater a promessa<br>(ou ter 2+ agendamentos) · conversão de 50% ou mais nas visitas de sábado.</div>
+    <div class="prox">Parabéns,<br>campeões! 🦉<small>Visita agendada é visita realizada.</small></div>
+  </div>
+</div>
+</body>
+</html>
