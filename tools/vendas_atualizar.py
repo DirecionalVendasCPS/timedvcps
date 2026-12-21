@@ -33,6 +33,9 @@ def mes(txt):
     return f'{m.group(3)}-{int(m.group(2)):02d}'
 D8 = r'\d{1,2}/\d{1,2}/\d{4}'
 vendas, ruins, migradas = [], [], []
+import os
+VN_DATAS = json.load(open('tools/vn_datas.json')) if os.path.exists('tools/vn_datas.json') else {}
+VN_DIA = []
 for op, resto in partes['SW'].items():
     m = re.fullmatch(rf'(?:([\d.]+)\s+)?(?:({D8})\s+)?({D8})\s+({D8})', resto)
     if not m: ruins.append(op); continue
@@ -75,9 +78,19 @@ for op, resto in partes['SW'].items():
     if gv.startswith('Shirley'): gv = 'Pina'  # 14/12: GV Shirley = Pina (mesma pessoa)
     if gv == 'Ivan' and ym >= '2026-12': gv = 'Débora'  # 02/12: equipe do Ivan foi para a Débora (segue a planilha)
     v = {'mes': ym, 'nome': nome_bonito(partes['P'].get(op, '?'), base), 'gv': gv, 'projeto': partes['M'].get(op, '?'), 'tipo': tipo}
+    # 21/12: dia da venda p/ o VN semanal da Gestão: ativação (Ativado) > Confirmação 2.0 (T) > 1ª vez vista (tools/vn_datas.json)
+    _d = None
+    if 'ST' in partes:
+        _d = stt[2] if (stt[0] == 'Ativado' and mes(stt[2])) else None
+    if not _d and t and mes(t) == ym: _d = t
+    if not _d and ym == agora().strftime('%Y-%m'):
+        _d = VN_DATAS.setdefault(op, agora().strftime('%d/%m/%Y'))
+    if _d: VN_DIA.append({'op': op, 'gv': gv, 'mes': ym, 'dia': _d, 'tipo': tipo})
     if gv in GR: v['gr'] = 'Bruna' if ym >= '2026-12' and GR[gv] in ('Takeashi', 'Gustavo') else GR[gv]
     vendas.append(v)
 if ruins: print('linhas que não consegui ler:', ruins)
+json.dump(VN_DATAS, open('tools/vn_datas.json', 'w'), ensure_ascii=False, indent=0, sort_keys=True)
+json.dump(VN_DIA, open('tools/vn_semanas.json', 'w'), ensure_ascii=False, indent=0)
 vendas.sort(key=lambda v: (v['mes'], v['gv'], v['nome']))
 # 14/12/2026 (pedido do usuário 12:02): meses já fechados (antes do mês vigente) ficam como estavam publicados
 # (vendas e Facilitadas Migradas), para não perder o histórico; o mês vigente vem inteiro da planilha, inclusive as

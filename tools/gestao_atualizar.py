@@ -23,6 +23,15 @@ if MES_ATUAL != '2026-11': MIG = {}  # vendas migradas: só a regra de novembro
 m = re.search(r'const DADOS = (\{.*?\});\n', s)
 D = json.loads(m.group(1))
 
+import os, unicodedata, datetime as _dt
+def _sem_norm(x): return unicodedata.normalize('NFD', x).encode('ascii', 'ignore').decode().lower()
+VNS = None
+if os.path.exists('tools/vn_semanas.json'):
+    VNS = {}
+    for _v in json.load(open('tools/vn_semanas.json')):
+        if _v['mes'] != MES_ATUAL: continue
+        _d = _dt.datetime.strptime(_v['dia'], '%d/%m/%Y').date(); _dom = (_d - _dt.timedelta(days=(_d.weekday() + 1) % 7)).isoformat()
+        _k = (_sem_norm(_v['gv']), _dom); VNS[_k] = VNS.get(_k, 0) + 1
 bloco = mes.split("Realizado Semanal", 1)[1].split("Meta GRs", 1)[0]
 real, tot = [], {k: 0 for k in ("ops", "ag", "vis", "pas", "vn")}
 for l in bloco.splitlines():
@@ -36,6 +45,8 @@ for l in bloco.splitlines():
         g[k] = [int(x) for x in v[i:i + 6]]; i += 9
     g["vn"] = [int(x) for x in v[i:i + 6]]
     g["vn"][1] = max(0, g["vn"][1] - MIG.get(gv, 0))
+    if VNS is not None:  # 21/12: VN da semana vem das vendas do contador (a aba do mês não tem VN preenchido)
+        g["vn"] = [VNS.get((_sem_norm(gv), SEM[w]), 0) for w in range(len(SEM))] + [0] * max(0, 6 - len(SEM))
     for w in range(len(SEM)):
         real.append({"gv": gv, "gr": gr, "semana": SEM[w], **{k: g[k][w] for k in g}})
     for k in g: tot[k] += sum(g[k])
@@ -52,6 +63,15 @@ for mm in re.finditer(r'^(\d\d)/(\d\d) (\d+) (\d+) (\d+) (\d+) (\d+) ', calc, re
     if sem == "2026-11-08": vn = max(0, vn - sum({"Mada": 10, "Bruno": 2}.values()))
     if (sem in SEM or sem in T) and (ops or ag or vis or pas or vn or sem in T):
         T[sem] = {"semana": sem, "ops": ops, "ag": ag, "vis": vis, "pas": pas, "vn": vn}
+# 21/12: semanas do mês atual na tendência = mesmos números do "semana a semana" (aba do mês), menos a 1ª semana se ela
+# começa no mês anterior (essa fica com o valor do calc/mês anterior, que tem a semana inteira)
+for _w, _sem in enumerate(SEM):
+    if _sem[:7] != MES_ATUAL or _sem not in T and not any(r["semana"] == _sem for r in real): continue
+    _tot = {k: sum(r[k] for r in D["realizado"] if r["semana"] == _sem) for k in ("ops", "ag", "vis", "pas")}
+    if any(_tot.values()) or _sem in T: T[_sem] = {"semana": _sem, **_tot, "vn": T.get(_sem, {}).get("vn", 0)}
+if VNS is not None:
+    for _sem in SEM:
+        if _sem in T and _sem[:7] == MES_ATUAL: T[_sem]["vn"] = sum(n for (g_, w_), n in VNS.items() if w_ == _sem)
 hoje_sem = max(x for x in T if any(T[x][k] for k in ("ops", "vis", "pas")))
 D["tendencia"] = sorted((T[x] for x in T if x <= hoje_sem), key=lambda t: t["semana"])[-6:]
 
