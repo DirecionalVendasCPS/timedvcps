@@ -62,7 +62,7 @@ for op, resto in partes['SW'].items():
         elif stt[4] == 'H' and fid and stt[0] != 'Distratado':
             # 19/12 (usuário): coluna H "Venda Comercial?" verdadeira + FID = COMERCIAL (mês da Confirmação 2.0 / venda)
             tipo, ym = 'Comercial', mes(t) or mes(u)
-        elif stt[3] == 'G' and not fid:
+        elif stt[3] == 'G' and stt[0] != 'Distratado':  # facilitada = G e não comercial (mesmo já com FID, 21/12)
             tipo = 'Facilitada'
         else:
             continue
