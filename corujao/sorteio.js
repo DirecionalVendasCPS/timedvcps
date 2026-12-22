@@ -175,7 +175,7 @@ const SORTEIO = {
   },
   {
    "lista": "Robson",
-   "nome": "Robson de Oliveira",
+   "nome": "Ex-corretor 76",
    "gv": "Pina",
    "gr": "Bruna",
    "prometido": 1,

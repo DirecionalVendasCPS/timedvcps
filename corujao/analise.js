@@ -1,5 +1,5 @@
 // gerado por tools/corujao_analise.py — não editar à mão
-const BASE = [{"nome": "Ana Luiza Martins", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Isabella Garcia Silva", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Juliana Gomez", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Lucas Lacerda Pereira de Brito", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Luis Fernando Maestro", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Roberto Oliveira da Silva Souza", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Ademir Renaldini", "gv": "Débora", "gr": "Bruna"}, {"nome": "Antonio Duarte Lobo Neto", "gv": "Débora", "gr": "Bruna"}, {"nome": "Lincoln Farah", "gv": "Débora", "gr": "Bruna"}, {"nome": "Marcelo Vicentini Coelho", "gv": "Débora", "gr": "Bruna"}, {"nome": "Maria Guilhermina dos Santos", "gv": "Débora", "gr": "Bruna"}, {"nome": "Roseli Sampaio Bastos Ferreira", "gv": "Débora", "gr": "Bruna"}, {"nome": "Sirlene Aparecida da Silva", "gv": "Débora", "gr": "Bruna"}, {"nome": "José Eleno Martins Filho", "gv": "Pina", "gr": "Bruna"}, {"nome": "José Luis Gomes de Araujo", "gv": "Pina", "gr": "Bruna"}, {"nome": "Luiz Claudio Pissini Machado", "gv": "Pina", "gr": "Bruna"}, {"nome": "Maria Cecilia Pina Goda", "gv": "Pina", "gr": "Bruna"}, {"nome": "Mauro de Pinho Micaela", "gv": "Pina", "gr": "Bruna"}, {"nome": "Paola Cassanelli da Rocha", "gv": "Pina", "gr": "Bruna"}, {"nome": "Robson de Oliveira", "gv": "Pina", "gr": "Bruna"}, {"nome": "Ronaldo Luis de Souza Chaves", "gv": "Pina", "gr": "Bruna"}, {"nome": "Vanessa Ribeiro de Lima", "gv": "Pina", "gr": "Bruna"}, {"nome": "Ana Lucia Menezes de Paula", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "José Raimundo da Silva", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Luciana Lemes", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Roseli Martim Tibiriça", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Teresinha Aparecida Crivelaro Lopes", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Vanderlucia de Oliveira Batista Pereira", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Guilherme Garcia", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Jonathan Pereira da Silva", "gv": "Bruno", "gr": "Patricia"}, {"nome": "José Paulo Salvador Júnior", "gv": "Bruno", "gr": "Patricia"}, {"nome": "João Gabriel Campos Carvalho da Silva", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Márcio Antônio Custódio", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Sara Sabino Ligeiro", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Aloisio Antonio Mache Tavares", "gv": "Mada", "gr": "Patricia"}, {"nome": "Amekion Ferreira Cruz", "gv": "Mada", "gr": "Patricia"}, {"nome": "Clarice Pereira", "gv": "Mada", "gr": "Patricia"}, {"nome": "Claudio Sena Borges", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fabiana Sertori de Oliveira", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fabio Carlo da Silva", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fernanda Guilherme dos Santos", "gv": "Mada", "gr": "Patricia"}, {"nome": "Flavia Maria Ramos", "gv": "Mada", "gr": "Patricia"}, {"nome": "Jorge Luiz de Lima", "gv": "Mada", "gr": "Patricia"}, {"nome": "Layane Silva Santos Bispo", "gv": "Mada", "gr": "Patricia"}, {"nome": "Sonia Maria de Oliveira Maruki", "gv": "Mada", "gr": "Patricia"}];
+const BASE = [{"nome": "Ana Luiza Martins", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Isabella Garcia Silva", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Juliana Gomez", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Lucas Lacerda Pereira de Brito", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Luis Fernando Maestro", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Roberto Oliveira da Silva Souza", "gv": "Aldinei", "gr": "Bruna"}, {"nome": "Ademir Renaldini", "gv": "Débora", "gr": "Bruna"}, {"nome": "Antonio Duarte Lobo Neto", "gv": "Débora", "gr": "Bruna"}, {"nome": "Lincoln Farah", "gv": "Débora", "gr": "Bruna"}, {"nome": "Marcelo Vicentini Coelho", "gv": "Débora", "gr": "Bruna"}, {"nome": "Maria Guilhermina dos Santos", "gv": "Débora", "gr": "Bruna"}, {"nome": "Roseli Sampaio Bastos Ferreira", "gv": "Débora", "gr": "Bruna"}, {"nome": "Ex-corretor 76", "gv": "Débora", "gr": "Bruna"}, {"nome": "José Eleno Martins Filho", "gv": "Pina", "gr": "Bruna"}, {"nome": "José Luis Gomes de Araujo", "gv": "Pina", "gr": "Bruna"}, {"nome": "Luiz Claudio Pissini Machado", "gv": "Pina", "gr": "Bruna"}, {"nome": "Ex-corretor 76", "gv": "Pina", "gr": "Bruna"}, {"nome": "Mauro de Pinho Micaela", "gv": "Pina", "gr": "Bruna"}, {"nome": "Paola Cassanelli da Rocha", "gv": "Pina", "gr": "Bruna"}, {"nome": "Ex-corretor 76", "gv": "Pina", "gr": "Bruna"}, {"nome": "Ronaldo Luis de Souza Chaves", "gv": "Pina", "gr": "Bruna"}, {"nome": "Vanessa Ribeiro de Lima", "gv": "Pina", "gr": "Bruna"}, {"nome": "Ana Lucia Menezes de Paula", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "José Raimundo da Silva", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Luciana Lemes", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Roseli Martim Tibiriça", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Teresinha Aparecida Crivelaro Lopes", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Vanderlucia de Oliveira Batista Pereira", "gv": "Ícaro", "gr": "Bruna"}, {"nome": "Guilherme Garcia", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Jonathan Pereira da Silva", "gv": "Bruno", "gr": "Patricia"}, {"nome": "José Paulo Salvador Júnior", "gv": "Bruno", "gr": "Patricia"}, {"nome": "João Gabriel Campos Carvalho da Silva", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Márcio Antônio Custódio", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Sara Sabino Ligeiro", "gv": "Bruno", "gr": "Patricia"}, {"nome": "Aloisio Antonio Mache Tavares", "gv": "Mada", "gr": "Patricia"}, {"nome": "Amekion Ferreira Cruz", "gv": "Mada", "gr": "Patricia"}, {"nome": "Clarice Pereira", "gv": "Mada", "gr": "Patricia"}, {"nome": "Claudio Sena Borges", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fabiana Sertori de Oliveira", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fabio Carlo da Silva", "gv": "Mada", "gr": "Patricia"}, {"nome": "Fernanda Guilherme dos Santos", "gv": "Mada", "gr": "Patricia"}, {"nome": "Flavia Maria Ramos", "gv": "Mada", "gr": "Patricia"}, {"nome": "Jorge Luiz de Lima", "gv": "Mada", "gr": "Patricia"}, {"nome": "Layane Silva Santos Bispo", "gv": "Mada", "gr": "Patricia"}, {"nome": "Sonia Maria de Oliveira Maruki", "gv": "Mada", "gr": "Patricia"}];
 const ANALISES = [
  {
   "chave": "2026-12-17",
@@ -326,7 +326,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Maria Cecilia Pina Goda",
+    "nome": "Ex-corretor 76",
     "gv": "Pina",
     "gr": "Bruna",
     "data": "2026-12-19",
@@ -750,14 +750,14 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Robson de Oliveira",
+    "nome": "Ex-corretor 76",
     "gv": "Pina",
     "gr": "Bruna",
     "data": "2026-12-12",
     "vis": false
    },
    {
-    "nome": "Robson de Oliveira",
+    "nome": "Ex-corretor 76",
     "gv": "Pina",
     "gr": "Bruna",
     "data": "2026-12-12",
@@ -1412,14 +1412,14 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Robson de Oliveira",
+    "nome": "Ex-corretor 76",
     "gv": "Pina",
     "gr": "Takeashi",
     "data": "2026-12-05",
     "vis": false
    },
    {
-    "nome": "Robson de Oliveira",
+    "nome": "Ex-corretor 76",
     "gv": "Pina",
     "gr": "Takeashi",
     "data": "2026-12-05",
@@ -1447,14 +1447,14 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Sirlene Aparecida da Silva",
+    "nome": "Ex-corretor 76",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-12-05",
     "vis": false
    },
    {
-    "nome": "Sirlene Aparecida da Silva",
+    "nome": "Ex-corretor 76",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-12-05",
@@ -1601,21 +1601,21 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Sirlene Aparecida da Silva",
+    "nome": "Ex-corretor 76",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-12-06",
     "vis": false
    },
    {
-    "nome": "Sirlene Aparecida da Silva",
+    "nome": "Ex-corretor 76",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-12-06",
     "vis": false
    },
    {
-    "nome": "Sirlene Aparecida da Silva",
+    "nome": "Ex-corretor 76",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-12-06",
@@ -1704,7 +1704,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Sirlene Aparecida da Silva",
+    "nome": "Ex-corretor 76",
     "gv": "Débora",
     "gr": "Gustavo",
     "data": "2026-11-26",
@@ -2558,7 +2558,7 @@ const ANALISES = [
     "vis": false
    },
    {
-    "nome": "Robson de Oliveira",
+    "nome": "Ex-corretor 76",
     "gv": "Pina",
     "gr": "Takeashi",
     "data": "2026-11-29",

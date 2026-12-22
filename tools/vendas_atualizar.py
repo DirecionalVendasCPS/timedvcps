@@ -36,6 +36,7 @@ vendas, ruins, migradas = [], [], []
 import os
 VN_DATAS = json.load(open('tools/vn_datas.json')) if os.path.exists('tools/vn_datas.json') else {}
 VN_DIA = []
+GVJ = {norm(k): v for k, v in json.load(open('tools/gv.json')).items()}
 for op, resto in partes['SW'].items():
     m = re.fullmatch(rf'(?:([\d.]+)\s+)?(?:({D8})\s+)?({D8})\s+({D8})', resto)
     if not m: ruins.append(op); continue
@@ -48,6 +49,7 @@ for op, resto in partes['SW'].items():
         dono = partes['D'].get(op, '')
         gv = DONO.get(norm(dono), dono.split()[0].title() if dono else '?')
         if gv.startswith('Shirley'): gv = 'Pina'
+        if gv == 'Pina' and mu >= '2026-12': gv = GVJ.get(norm(nome_bonito(partes['P'].get(op, '?'), base)), 'Pina')
         mg = {'mes': mu, 'nome': nome_bonito(partes['P'].get(op, '?'), base), 'gv': gv, 'projeto': partes['M'].get(op, '?'), 'tipo': 'Facilitada Migrada'}
         if gv in GR: mg['gr'] = 'Bruna' if mu >= '2026-12' and GR[gv] in ('Takeashi', 'Gustavo') else GR[gv]
         # 14/12: se virou comercial (Ativado + Fechado e ganho), conta como Comercial e sai das migradas
@@ -77,6 +79,8 @@ for op, resto in partes['SW'].items():
     gv = DONO.get(norm(dono), dono.split()[0].title() if dono else '?')
     if gv.startswith('Shirley'): gv = 'Pina'  # 14/12: GV Shirley = Pina (mesma pessoa)
     if gv == 'Ivan' and ym >= '2026-12': gv = 'Débora'  # 02/12: equipe do Ivan foi para a Débora (segue a planilha)
+    if gv == 'Pina' and ym >= '2026-12':  # 22/12: usuário pediu excluir qualquer vínculo de Shirley Pina -> GV atual do corretor (BaseAtivos/gv.json)
+        _n = nome_bonito(partes['P'].get(op, '?'), base); gv = GVJ.get(norm(_n), 'Pina')
     v = {'mes': ym, 'nome': nome_bonito(partes['P'].get(op, '?'), base), 'gv': gv, 'projeto': partes['M'].get(op, '?'), 'tipo': tipo}
     # 21/12: dia da venda p/ o VN semanal da Gestão: ativação (Ativado) > Confirmação 2.0 (T) > 1ª vez vista (tools/vn_datas.json)
     _d = None

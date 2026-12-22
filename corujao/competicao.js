@@ -65,7 +65,7 @@ const COMP = {
    "gr": "Bruna"
   },
   {
-   "nome": "Sirlene Aparecida da Silva",
+   "nome": "Ex-corretor 76",
    "gv": "Débora",
    "gr": "Bruna"
   },
@@ -85,7 +85,7 @@ const COMP = {
    "gr": "Bruna"
   },
   {
-   "nome": "Maria Cecilia Pina Goda",
+   "nome": "Ex-corretor 76",
    "gv": "Pina",
    "gr": "Bruna"
   },
@@ -100,7 +100,7 @@ const COMP = {
    "gr": "Bruna"
   },
   {
-   "nome": "Robson de Oliveira",
+   "nome": "Ex-corretor 76",
    "gv": "Pina",
    "gr": "Bruna"
   },
@@ -246,7 +246,7 @@ const COMP = {
   "João Gabriel Campos Carvalho da Silva": 1,
   "Layane Silva Santos Bispo": 1,
   "Marcelo Vicentini Coelho": 1,
-  "Maria Cecilia Pina Goda": 1,
+  "Ex-corretor 76": 1,
   "Maria Guilhermina dos Santos": 1,
   "Márcio Antônio Custódio": 4,
   "Paola Cassanelli da Rocha": 1,
@@ -268,7 +268,7 @@ const COMP = {
   "José Eleno Martins Filho": 0,
   "Mauro de Pinho Micaela": 0,
   "Paola Cassanelli da Rocha": 1,
-  "Robson de Oliveira": 1,
+  "Ex-corretor 76": 1,
   "Ronaldo Luis de Souza Chaves": 1,
   "Vanessa Ribeiro de Lima": 0,
   "Ana Lucia Menezes de Paula": 0,

@@ -19,6 +19,10 @@ def fmt_imob(t):
 def fmt_cor(t):
     t = re.sub(r'^(.*?)((?: \S+)+)\2$', r'\1\2', ' '.join((t or '').split()))  # "Layane ... Bispo Silva Santos Bispo" duplicado
     return ' '.join(w.capitalize() if w.isupper() and len(w) > 2 else (w.lower() if w.isupper() else w) for w in t.split())
+import json as _js, unicodedata as _ud
+def norm_(x): return ' '.join(_ud.normalize('NFD', x).encode('ascii', 'ignore').decode().lower().split())
+GVJ = {norm_(k): v for k, v in _js.load(open('tools/gv.json')).items()}
+EQ_NOME = {'Aldinei': 'Equipe Aldinei Rezende', 'Ícaro': 'Equipe Icaro Miranda', 'Débora': 'Equipe Debora Feriani', 'Mada': 'Equipe Madeleine Borges', 'Bruno': 'Equipe Bruno Miccoli'}
 lin = []
 fgts = {}
 for l in sys.stdin.read().splitlines():
@@ -42,6 +46,8 @@ for l in sys.stdin.read().splitlines():
     imob = ' '.join(w.capitalize() if w.isupper() else w for w in imob.split())
     imob = re.sub(r'^Equipe Shirley( Pina)?$', 'Equipe Pina', imob)  # 14/12: GV Shirley = Pina
     cor = fmt_cor(x[2])
+    if imob == 'Equipe Pina':  # 22/12: excluir qualquer vínculo de Shirley Pina -> equipe atual do corretor (BaseAtivos/gv.json)
+        _gv = GVJ.get(norm_(cor)); imob = EQ_NOME.get(_gv, 'Sem equipe ativa')
     if len(p) > 11: fgts[p[1].strip()] = num(p[11])
     lin.append([f'{y}-{int(mo):02d}-{int(d):02d}', p[1].strip(), s, x[0].strip(), imob, cor, x[3].strip(), x[4].strip(), num(x[5]), num(x[6]), num(x[7])])
 # venda (pedido de 07/12/2026): FID da pasta encontrado na aba Vendas (coluna Q FID) -> mês da venda (AK) no 12º campo.

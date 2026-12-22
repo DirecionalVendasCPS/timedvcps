@@ -13,7 +13,7 @@ import re, sys, json, os, datetime as dt
 P = 'gestao/index.html'
 GRS = ("Takeashi", "Patricia", "Gustavo", "Rodney")
 NOME = {"Icaro": "Ícaro", "Debora": "Débora"}
-COMPLETO = {"Aldinei": "Aldinei Rezende Fagundes", "Ícaro": "Ícaro Zivko Miranda", "Pina": "Shirley do Nascimento Pina",
+COMPLETO = {"Aldinei": "Aldinei Rezende Fagundes", "Ícaro": "Ícaro Zivko Miranda", "Pina": "Ex-GV",
             "Mada": "Madeleine Borges", "Bruno": "Bruno Miccoli de Oliveira", "Sandro": "Sandro Antonio da Silva",
             "Ivan": "Ivan de Aguiar Nascimento", "Luciano": "Luciano Calvitti Braga",
             "Francisco": "Francisco Luiz Ferreira de Figueiredo", "Mayara": "Mayara Soares Diogo",

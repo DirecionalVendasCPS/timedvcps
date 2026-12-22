@@ -14,7 +14,7 @@ ATIVOS = {'ATIVO', 'REATIVADO'}
 GRS = {'TAKEASHI': 'Bruna', 'PATRICIA': 'Patricia', 'GUSTAVO': 'Bruna', 'BRUNA': 'Bruna'}  # 11/12: desde 08/12 GR Bruna no lugar de Takeashi e Gustavo
 gvmap = {norm(k): v for k, v in json.load(open('tools/gv.json')).items()}
 # quem saiu e não deve mais aparecer (pedido de 01/12/2026: Ivan de Aguiar Nascimento, ex-GV)
-SAIRAM = {norm('Ivan de Aguiar Nascimento')}
+SAIRAM = {norm('Ivan de Aguiar Nascimento'), norm('Shirley do Nascimento Pina')}  # 22/12: usuário pediu excluir qualquer vínculo de Shirley Pina
 linhas, ignorados = [], []
 for l in sys.stdin.read().splitlines():
     m = re.match(r'\s*(.+?)\s+(\S+)\s+(\d{1,2})/(\d{1,2})/(\d{4})\s+(.+?)\s*$', l)
