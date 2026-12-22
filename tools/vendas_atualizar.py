@@ -54,15 +54,15 @@ for op, resto in partes['SW'].items():
         if gv in GR: mg['gr'] = 'Bruna' if mu >= '2026-12' and GR[gv] in ('Takeashi', 'Gustavo') else GR[gv]
         # 14/12: se virou comercial (Ativado + Fechado e ganho), conta como Comercial e sai das migradas
         _st = (partes.get('ST', {}).get(op, '') + ';;;').split(';')
-        if not (_st[0] == 'Ativado' and _st[1].lower().startswith('fechado e ganh') and mes(_st[2])):
+        if not (_st[0] == 'Ativado' and mes(_st[2])):
             migradas.append(mg)
     # REGRA NOVA (usuário 08/12/2026 12:31/12:46), quando há a seção ## ST ("OP Status;Fase;Data de ativação;G"):
-    # Comercial = Status "Ativado" + Fase "Fechado e ganho" + Data de ativação -> conta no mês da ATIVAÇÃO.
+    # Comercial = Status "Ativado" + Data de ativação (22/12 usuário: "se está ativada, ela conta como comercial") -> conta no mês da ATIVAÇÃO.
     # Facilitada = coluna G "Venda facilitada" verdadeira e não comercial -> mês da confirmação (W) ou da venda (U).
     # O resto (distratadas, rascunho/proposta não facilitada) não conta.
     if 'ST' in partes:
         stt = (partes['ST'].get(op, '') + ';;;;').split(';')
-        if stt[0] == 'Ativado' and stt[1].lower().startswith('fechado e ganh') and mes(stt[2]):
+        if stt[0] == 'Ativado' and mes(stt[2]):
             tipo, ym = 'Comercial', mes(stt[2])
         elif stt[4] == 'H' and fid and stt[0] != 'Distratado':
             # 19/12 (usuário): coluna H "Venda Comercial?" verdadeira + FID = COMERCIAL (mês da Confirmação 2.0 / venda)
