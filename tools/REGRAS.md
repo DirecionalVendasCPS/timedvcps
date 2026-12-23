@@ -482,3 +482,4 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
   * Migrada do Cláudio (OP-006814184) conta em dez — já entrou como comercial (Ativado em 22/12).
 - (22/12 10:34) Usuário: 'se está ativada, ela conta como comercial' → Comercial = Status Ativado (com data de ativação), sem exigir a fase Fechado e ganho; inclusive migrada que foi ativada.
 - (22/12 10:42) Usuário: hoje (terça 22/12) NÃO há roleta (festa de confraternização). Não cobrar folhas de 22/12.
+- (23/12 09:40) Roleta 23/12 manhã publicada. 'Marcos' (Ícaro, CRECI 236127) não está na base → não lançado, perguntado. Fabiana (Mada, CRECI 326901) riscada na folha da Paty → não lançada, perguntado.
