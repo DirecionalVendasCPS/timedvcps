@@ -1,6 +1,6 @@
 // Dados da Roleta do Stand (usados por index.html e semana.html)
 // ===== Dados: uma linha por folha fotografada (data, turno M/T/I = integral em feriado, GR da folha, nomes do squad e de fora do squad) =====
-const ATUALIZADO = "23/12/2026 12:15";
+const ATUALIZADO = "23/12/2026 14:00";
 const REGISTROS = [
   {data: "2026-11-16", turno: "M", gr: "Takeashi", squad: ["Roseli Martim Tibiriça", "Luciana Lemes", "Teresinha Aparecida Crivelaro Lopes", "Isabella Garcia Silva"], fora: []},
   {data: "2026-11-16", turno: "T", gr: "Takeashi", squad: ["Ex-corretor 76", "Isabella Garcia Silva", "Roseli Martim Tibiriça", "Teresinha Aparecida Crivelaro Lopes"], fora: ["Mauro de Pinho Micaela", "Paola Cassanelli da Rocha"]},
@@ -148,7 +148,9 @@ const REGISTROS = [
   {data: "2026-12-21", turno: "T", gr: "Bruna", squad: ["Luciana Lemes", "Teresinha Aparecida Crivelaro Lopes", "Antonio Duarte Lobo Neto", "Luis Fernando Maestro", "José Eleno Martins Filho", "Roseli Sampaio Bastos Ferreira"], fora: ["Ronaldo Luis de Souza Chaves", "Mauro de Pinho Micaela", "Paola Cassanelli da Rocha"]},
   {data: "2026-12-21", turno: "T", gr: "Patricia", squad: ["Claudio Sena Borges", "Flavia Maria Ramos", "Guilherme Garcia", "Sonia Maria de Oliveira Maruki"], fora: ["João Gabriel Campos Carvalho da Silva", "Aloisio Antonio Mache Tavares", "Márcio Antônio Custódio", "Lucas Lacerda Pereira de Brito", "José Paulo Salvador Júnior", "Jonathan Pereira da Silva"]},
   {data: "2026-12-23", turno: "M", gr: "Bruna", squad: ["Ana Lucia Menezes de Paula", "Roseli Sampaio Bastos Ferreira", "Teresinha Aparecida Crivelaro Lopes", "Marcelo Vicentini Coelho"], fora: ["Maria Guilhermina dos Santos"]},
-  {data: "2026-12-23", turno: "M", gr: "Patricia", squad: ["Flavia Maria Ramos", "Fabio Carlo da Silva", "Claudio Sena Borges", "Sonia Maria de Oliveira Maruki"], fora: []}
+  {data: "2026-12-23", turno: "M", gr: "Patricia", squad: ["Flavia Maria Ramos", "Fabio Carlo da Silva", "Claudio Sena Borges", "Sonia Maria de Oliveira Maruki"], fora: []},
+  {data: "2026-12-23", turno: "T", gr: "Bruna", squad: ["Roseli Sampaio Bastos Ferreira", "Marcelo Vicentini Coelho", "José Eleno Martins Filho", "Teresinha Aparecida Crivelaro Lopes"], fora: ["Maria Guilhermina dos Santos", "José Raimundo da Silva", "Vanderlucia de Oliveira Batista Pereira"]},
+  {data: "2026-12-23", turno: "T", gr: "Patricia", squad: ["Sonia Maria de Oliveira Maruki", "Fabio Carlo da Silva", "Fabiana Sertori de Oliveira", "Claudio Sena Borges"], fora: ["Lucas Lacerda Pereira de Brito", "João Gabriel Campos Carvalho da Silva", "Márcio Antônio Custódio", "Clarice Pereira", "José Paulo Salvador Júnior"]}
 ];
 const EQUIPE = [
     {nome: "Ana Luiza Martins", gv: "Aldinei", gr: "Bruna"},
