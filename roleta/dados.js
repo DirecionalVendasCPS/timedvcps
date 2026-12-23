@@ -1,6 +1,6 @@
 // Dados da Roleta do Stand (usados por index.html e semana.html)
 // ===== Dados: uma linha por folha fotografada (data, turno M/T/I = integral em feriado, GR da folha, nomes do squad e de fora do squad) =====
-const ATUALIZADO = "23/12/2026 09:40";
+const ATUALIZADO = "23/12/2026 12:15";
 const REGISTROS = [
   {data: "2026-11-16", turno: "M", gr: "Takeashi", squad: ["Roseli Martim Tibiriça", "Luciana Lemes", "Teresinha Aparecida Crivelaro Lopes", "Isabella Garcia Silva"], fora: []},
   {data: "2026-11-16", turno: "T", gr: "Takeashi", squad: ["Ex-corretor 76", "Isabella Garcia Silva", "Roseli Martim Tibiriça", "Teresinha Aparecida Crivelaro Lopes"], fora: ["Mauro de Pinho Micaela", "Paola Cassanelli da Rocha"]},
@@ -191,7 +191,7 @@ const EQUIPE = [
     {nome: "Fernanda Guilherme dos Santos", gv: "Mada", gr: "Patricia"},
     {nome: "Flavia Maria Ramos", gv: "Mada", gr: "Patricia"},
     {nome: "Jorge Luiz de Lima", gv: "Mada", gr: "Patricia"},
-    {nome: "Layane Silva Santos Bispo", gv: "Mada", gr: "Bruna"},
+    {nome: "Layane Silva Santos Bispo", gv: "Mada", gr: "Patricia"},
     {nome: "Sonia Maria de Oliveira Maruki", gv: "Mada", gr: "Patricia"}
 ];
 // nomes da folha que não estão na base de corretores ativos: GV/GR como escrito na folha
