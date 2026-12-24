@@ -485,3 +485,5 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - (23/12 09:40) Roleta 23/12 manhã publicada. 'Marcos' (Ícaro, CRECI 236127) não está na base → não lançado, perguntado. Fabiana (Mada, CRECI 326901) riscada na folha da Paty → não lançada, perguntado.
 - (23/12 12:15) roleta EQUIPE: GR segue o GV (Mada/Bruno = Patricia; Aldinei/Ícaro/Débora = Bruna). Layane (Mada) estava em GR Bruna por causa do nome duplicado na base — corrigido.
 - (23/12 14:00) Roleta 23/12 tarde publicada (Bruna e Patricia). Fabiana entrou na TARDE da Paty (na manhã estava riscada). Lúcia = Vanderlucia; José Raimundo (Ícaro). Marcos (Ícaro, CRECI 236127) segue fora (não está na base).
+
+- 24/12 02:05: José Luis Gomes de Araujo (Ícaro) saiu da BaseAtivos (46). Tirado de tools/ativos.txt, tools/gv.json, base_ativos e EQUIPE da roleta (dados.js?v=69).

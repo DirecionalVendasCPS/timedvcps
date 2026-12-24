@@ -75,7 +75,7 @@ const COMP = {
    "gr": "Bruna"
   },
   {
-   "nome": "José Luis Gomes de Araujo",
+   "nome": "Ex-corretor 76",
    "gv": "Pina",
    "gr": "Bruna"
   },
