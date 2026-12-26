@@ -487,3 +487,5 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - (23/12 14:00) Roleta 23/12 tarde publicada (Bruna e Patricia). Fabiana entrou na TARDE da Paty (na manhã estava riscada). Lúcia = Vanderlucia; José Raimundo (Ícaro). Marcos (Ícaro, CRECI 236127) segue fora (não está na base).
 
 - 24/12 02:05: José Luis Gomes de Araujo (Ícaro) saiu da BaseAtivos (46). Tirado de tools/ativos.txt, tools/gv.json, base_ativos e EQUIPE da roleta (dados.js?v=69).
+
+- 26/12 10:05: semana_recontar passou a dar 623 para 13/12 (a aba OPs2°Sem tem limite de 900 linhas e as OPs antigas saem). MANTER 13/12 = 632 no calc; só atualizar a linha 20/12 (e, depois da virada, só a semana nova).
