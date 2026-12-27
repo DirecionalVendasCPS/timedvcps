@@ -489,3 +489,5 @@ Substitui as duas planilhas abaixo (as seções antigas ficam como referência).
 - 24/12 02:05: José Luis Gomes de Araujo (Ícaro) saiu da BaseAtivos (46). Tirado de tools/ativos.txt, tools/gv.json, base_ativos e EQUIPE da roleta (dados.js?v=69).
 
 - 26/12 10:05: semana_recontar passou a dar 623 para 13/12 (a aba OPs2°Sem tem limite de 900 linhas e as OPs antigas saem). MANTER 13/12 = 632 no calc; só atualizar a linha 20/12 (e, depois da virada, só a semana nova).
+
+- **Virada 27/12 (feita na 02:05 de 27/12):** blocos ## AG/## VIS 2026-12-27 criados em /tmp/a/semanas.txt (OPS/PAS 2026-12-27 criados pelo semana_recontar), linha "27/12 0 0 0 0 0" no calc, run_cj.sh com agh27. Semana 27/12 = coluna I da aba 'Dezembro/26' (cabeçalho C24:AY24: E=29/11, F=06/12, G=13/12, H=20/12, I=27/12, J=03/01). semana_recontar agora SÓ com 2026-12-27 (reconta 27/12 e 20/12); 20/12 fechou em 306; 13/12 fixa em 632.
