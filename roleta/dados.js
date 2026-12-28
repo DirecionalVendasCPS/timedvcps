@@ -1,6 +1,6 @@
 // Dados da Roleta do Stand (usados por index.html e semana.html)
 // ===== Dados: uma linha por folha fotografada (data, turno M/T/I = integral em feriado, GR da folha, nomes do squad e de fora do squad) =====
-const ATUALIZADO = "28/12/2026 15:15";
+const ATUALIZADO = "28/12/2026 15:20";
 const REGISTROS = [
   {data: "2026-11-16", turno: "M", gr: "Takeashi", squad: ["Roseli Martim Tibiriça", "Luciana Lemes", "Teresinha Aparecida Crivelaro Lopes", "Isabella Garcia Silva"], fora: []},
   {data: "2026-11-16", turno: "T", gr: "Takeashi", squad: ["Ex-corretor 76", "Isabella Garcia Silva", "Roseli Martim Tibiriça", "Teresinha Aparecida Crivelaro Lopes"], fora: ["Mauro de Pinho Micaela", "Paola Cassanelli da Rocha"]},
@@ -151,6 +151,7 @@ const REGISTROS = [
   {data: "2026-12-23", turno: "M", gr: "Patricia", squad: ["Flavia Maria Ramos", "Fabio Carlo da Silva", "Claudio Sena Borges", "Sonia Maria de Oliveira Maruki"], fora: []},
   {data: "2026-12-23", turno: "T", gr: "Bruna", squad: ["Roseli Sampaio Bastos Ferreira", "Marcelo Vicentini Coelho", "José Eleno Martins Filho", "Teresinha Aparecida Crivelaro Lopes"], fora: ["Maria Guilhermina dos Santos", "José Raimundo da Silva", "Vanderlucia de Oliveira Batista Pereira"]},
   {data: "2026-12-23", turno: "T", gr: "Patricia", squad: ["Sonia Maria de Oliveira Maruki", "Fabio Carlo da Silva", "Fabiana Sertori de Oliveira", "Claudio Sena Borges"], fora: ["Lucas Lacerda Pereira de Brito", "João Gabriel Campos Carvalho da Silva", "Márcio Antônio Custódio", "Clarice Pereira", "José Paulo Salvador Júnior"]},
+  {data: "2026-12-26", turno: "I", gr: "Patricia", squad: ["João Gabriel Campos Carvalho da Silva", "Aloisio Antonio Mache Tavares", "Flavia Maria Ramos", "Jorge Luiz de Lima", "Clarice Pereira"], fora: []},
   {data: "2026-12-28", turno: "M", gr: "Bruna", squad: ["Teresinha Aparecida Crivelaro Lopes", "Luciana Lemes", "Roseli Martim Tibiriça", "Isabella Garcia Silva", "Marcelo Vicentini Coelho"], fora: ["Maria Guilhermina dos Santos", "Ademir Renaldini"]},
   {data: "2026-12-28", turno: "M", gr: "Patricia", squad: ["Amekion Ferreira Cruz", "Claudio Sena Borges", "Guilherme Garcia", "Flavia Maria Ramos", "Fabio Carlo da Silva", "Aloisio Antonio Mache Tavares"], fora: []},
   {data: "2026-12-28", turno: "T", gr: "Bruna", squad: ["Luciana Lemes", "Teresinha Aparecida Crivelaro Lopes", "Maria Guilhermina dos Santos", "Isabella Garcia Silva", "Roseli Martim Tibiriça", "Marcelo Vicentini Coelho"], fora: []},
