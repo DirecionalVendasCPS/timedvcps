@@ -1,6 +1,6 @@
 // Dados da Roleta do Stand (usados por index.html e semana.html)
 // ===== Dados: uma linha por folha fotografada (data, turno M/T/I = integral em feriado, GR da folha, nomes do squad e de fora do squad) =====
-const ATUALIZADO = "28/12/2026 15:20";
+const ATUALIZADO = "29/12/2026 02:05";
 const REGISTROS = [
   {data: "2026-11-16", turno: "M", gr: "Takeashi", squad: ["Roseli Martim Tibiriça", "Luciana Lemes", "Teresinha Aparecida Crivelaro Lopes", "Isabella Garcia Silva"], fora: []},
   {data: "2026-11-16", turno: "T", gr: "Takeashi", squad: ["Ex-corretor 76", "Isabella Garcia Silva", "Roseli Martim Tibiriça", "Teresinha Aparecida Crivelaro Lopes"], fora: ["Mauro de Pinho Micaela", "Paola Cassanelli da Rocha"]},
@@ -160,6 +160,7 @@ const REGISTROS = [
   {data: "2026-12-28", turno: "T", gr: "Patricia", squad: ["Aloisio Antonio Mache Tavares", "Amekion Ferreira Cruz", "Sonia Maria de Oliveira Maruki", "Jonathan Pereira da Silva", "Flavia Maria Ramos", "José Paulo Salvador Júnior", "João Gabriel Campos Carvalho da Silva", "Lucas Lacerda Pereira de Brito", "Clarice Pereira", "Guilherme Garcia", "Fabio Carlo da Silva", "Claudio Sena Borges"], fora: []}
 ];
 const EQUIPE = [
+    {nome: "Ana Arlete de Jesus Abreu", gv: "Aldinei", gr: "Bruna"},
     {nome: "Ana Luiza Martins", gv: "Aldinei", gr: "Bruna"},
     {nome: "Isabella Garcia Silva", gv: "Aldinei", gr: "Bruna"},
     {nome: "José Eleno Martins Filho", gv: "Aldinei", gr: "Bruna"},
@@ -171,6 +172,7 @@ const EQUIPE = [
     {nome: "Ana Lucia Menezes de Paula", gv: "Ícaro", gr: "Bruna"},
     {nome: "José Raimundo da Silva", gv: "Ícaro", gr: "Bruna"},
     {nome: "Luciana Lemes", gv: "Ícaro", gr: "Bruna"},
+    {nome: "Marcos William da Paz", gv: "Ícaro", gr: "Bruna"},
     {nome: "Roseli Martim Tibiriça", gv: "Ícaro", gr: "Bruna"},
     {nome: "Teresinha Aparecida Crivelaro Lopes", gv: "Ícaro", gr: "Bruna"},
     {nome: "Vanderlucia de Oliveira Batista Pereira", gv: "Ícaro", gr: "Bruna"},
